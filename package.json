@@ -1,0 +1,25 @@
+{
+  "name": "sjn-open-tools",
+  "private": true,
+  "description": "Free, open-source tools for operations teams by SJN Solutions.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "lint": "eslint . && prettier --check . && html-validate \"site/**/*.html\" && tsc -p tsconfig.json",
+    "format": "prettier --write . && eslint --fix .",
+    "test": "playwright test",
+    "check": "npm run lint && npm test",
+    "serve": "python3 -m http.server 8080 --directory site"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.2",
+    "eslint": "10.16.0",
+    "globals": "17.15.0",
+    "html-validate": "11.28.0",
+    "prettier": "3.10.2",
+    "typescript": "7.0.2"
+  }
+}
