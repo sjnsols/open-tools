@@ -49,7 +49,7 @@ Don't pick a language for novelty. If two fit, take the one with the simpler set
 ## Dependencies
 
 - Runtime dependencies: none unless the tool can't reasonably exist without one; then justify it in the README.
-- Development tools: the latest stable version at the time of the change, pinned exactly: npm packages in `package.json` with `package-lock.json` committed, Go modules in `go.mod`/`go.sum` (a Go tool with no dependencies has no `go.sum`), the Go version in each tool's `go.mod`, and the CI linters (staticcheck, govulncheck, ruff, mypy, Pester, PSScriptAnalyzer) in the `env` block of `.github/workflows/ci.yml`. Dependabot opens weekly updates for npm and GitHub Actions; when a Go or Python tool lands, add its folder to `.github/dependabot.yml` (and its language to `.github/workflows/codeql.yml`) in the same pull request. Merge updates once CI is green.
+- Development tools: the latest stable version at the time of the change, pinned exactly: npm packages in `package.json` with `package-lock.json` committed, Go modules in `go.mod`/`go.sum` (a Go tool with no dependencies has no `go.sum`), the Go version in each tool's `go.mod`, and the CI linters (staticcheck, govulncheck, ruff, mypy, Pester, PSScriptAnalyzer) in the `env` block of `.github/workflows/ci.yml`. Dependabot opens weekly updates for npm and GitHub Actions; when a Go or Python tool lands, add its folder to `.github/dependabot.yml` in the same pull request. Merge updates once CI is green.
 
 ## Security
 

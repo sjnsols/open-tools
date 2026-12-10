@@ -13,7 +13,8 @@ concurrency:
   cancel-in-progress: true
 
 # Tool versions used by CI, pinned. The monthly maintenance pass moves them to
-# the latest stable releases (Dependabot covers npm, Go modules and actions).
+# the latest stable releases (Dependabot covers npm, actions, and each Go or Python
+# tool once its folder is added to dependabot.yml).
 env:
   STATICCHECK_VERSION: 2026.2.2
   GOVULNCHECK_VERSION: v1.10.0

@@ -56,4 +56,4 @@ jobs:
         run: |
           flags=(); [ "$PRERELEASE" = true ] && flags+=(--prerelease)
           gh release create "$TAG" "tools/$TOOL"/dist/* "${flags[@]}" --title "$TOOL $VERSION" \
-            --notes "$TOOL $VERSION for Windows, macOS and Linux (amd64 and arm64). Check downloads against SHA256SUMS.txt. Changes: see tools/$TOOL/CHANGELOG.md."
+            --notes "$TOOL $VERSION for Windows, macOS and Linux (amd64 and arm64). Check downloads against SHA256SUMS.txt. Changes: see CHANGELOG.md at the repository root."

@@ -17,8 +17,9 @@ jobs:
       languages: ${{ steps.find.outputs.codeql }}
     steps:
       - uses: actions/checkout@v6
+      # An unclassified tool folder fails CI, not the security scan of everything else.
       - id: find
-        run: python3 .github/scripts/discover.py
+        run: python3 .github/scripts/discover.py || true
 
   analyze:
     needs: discover
