@@ -30,7 +30,7 @@ jobs:
           fi
           prerelease=false; [[ "$version" == *-* ]] && prerelease=true
           { echo "tool=$tool"; echo "version=$version"; echo "prerelease=$prerelease"; } >> "$GITHUB_OUTPUT"
-      - uses: actions/setup-go@v6
+      - uses: actions/setup-go@v7
         with:
           go-version-file: tools/${{ steps.tag.outputs.tool }}/go.mod
       - name: Test and build
