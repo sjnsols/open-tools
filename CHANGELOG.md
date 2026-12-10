@@ -1,0 +1,12 @@
+# Changelog
+
+## 2026-12-10
+
+- Repo standards: one published folder (`site/`), tools in `tools/<tool>/`, a language chosen per tool, setup kept minimal on Windows, macOS and Linux.
+- Quality gate in CI: Prettier, ESLint, html-validate, TypeScript checks and Playwright for the web; gofmt, go vet, staticcheck, govulncheck and tests for Go; ruff, mypy and unittest for Python; PSScriptAnalyzer and Pester for PowerShell. Tests run on Linux, macOS and Windows.
+- Go release workflow (6 platform builds with checksums), CodeQL, Dependabot.
+- Hub page: no inline code, Content-Security-Policy and security headers, booking link tagged.
+
+## 2026-12-09
+
+- Hub page and FieldCheck listing.

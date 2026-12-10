@@ -1,0 +1,19 @@
+# Keeps every tool's dependencies, the dev tools and the CI actions on their latest versions.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      dev-tools:
+        patterns: ['*']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  # When a Go or Python tool lands, add an entry for its folder, e.g.
+  # - package-ecosystem: gomod
+  #   directory: /tools/<tool>
+  #   schedule:
+  #     interval: weekly

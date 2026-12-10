@@ -1,26 +1,31 @@
 # SJN open tools
 
-Free, open-source tools for operations teams: getting data out of old systems, moving between tools, cleaning messy lists, and small apps that replace paper. Each tool lives in its own folder, runs in the browser or as one small script, and keeps your data on your machine.
+Free, open-source tools for operations teams: getting data out of old systems, moving between tools, cleaning messy lists, and small apps that replace paper. Each tool runs in the browser or as one small program for Windows, macOS and Linux, and keeps your data on your machine.
 
 [Français plus bas](#outils-libres-sjn)
 
-| Tool | What it does | Try it |
-|---|---|---|
+| Tool                                                | What it does                                                          | Try it                                 |
+| --------------------------------------------------- | --------------------------------------------------------------------- | -------------------------------------- |
 | [FieldCheck](https://github.com/sjnsols/fieldcheck) | Offline checklists for field crews, with photos and a manager summary | [Demo](https://fieldcheck.sjnsols.com) |
 
 New tools are added regularly. Live demos: https://labs.sjnsols.com
 
+## How the tools are built
+
+Each tool uses the language that fits the job: JavaScript for browser tools, Go for programs you download and run, Python for data scripts, PowerShell for Microsoft 365 admin. Every change passes linting, type checks, security scans and tests on Linux, macOS and Windows before it ships. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+
 ## Need it adapted to your systems?
 
-SJN Solutions connects your tools so they talk to each other, automates the manual work, and builds what's missing. [Book a free 30-minute call](https://calendly.com/sjnsols/30-minute-intro-call) · [sjnsols.com](https://sjnsols.com)
+SJN Solutions connects your tools so they talk to each other, automates the manual work, and builds what's missing. [Book a free 30-minute call](https://calendly.com/sjnsols/30-minute-intro-call?utm_source=github&utm_medium=readme&utm_campaign=hub) · [sjnsols.com](https://sjnsols.com)
 
 MIT license.
 
 ---
 
 <a id="outils-libres-sjn"></a>
+
 ## Outils libres SJN
 
-Des outils gratuits et libres pour les équipes d'opérations : sortir les données de vieux systèmes, passer d'un outil à l'autre, nettoyer des listes, et de petites applications qui remplacent le papier. Chaque outil fonctionne dans le navigateur ou en un petit script, et vos données restent chez vous.
+Des outils gratuits et libres pour les équipes d'opérations : sortir les données de vieux systèmes, passer d'un outil à l'autre, nettoyer des listes, et de petites applications qui remplacent le papier. Chaque outil fonctionne dans le navigateur ou en un petit programme pour Windows, macOS et Linux, et vos données restent chez vous.
 
-Besoin d'une version adaptée à vos systèmes? [Réservez un appel gratuit de 30 minutes](https://calendly.com/sjnsols/30-minute-intro-call) avec Solutions SJN.
+Besoin d'une version adaptée à vos systèmes? [Réservez un appel gratuit de 30 minutes](https://calendly.com/sjnsols/30-minute-intro-call?utm_source=github&utm_medium=readme&utm_campaign=hub) avec Solutions SJN.
