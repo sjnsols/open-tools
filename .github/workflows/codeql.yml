@@ -16,7 +16,7 @@ jobs:
     outputs:
       languages: ${{ steps.find.outputs.codeql }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       # An unclassified tool folder fails CI, not the security scan of everything else.
       - id: find
         run: python3 .github/scripts/discover.py || true
@@ -33,7 +33,7 @@ jobs:
         # Go and Python are added automatically when the first tool in that language lands.
         language: ${{ fromJSON(needs.discover.outputs.languages) }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: github/codeql-action/init@v4
         with:
           languages: ${{ matrix.language }}
