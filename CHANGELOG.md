@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-10 (later)
+
+- labs.sjnsols.com keeps counting page views: the security policy allows Cloudflare Web Analytics (no cookies) and nothing else from outside.
+
 ## 2026-12-10
 
 - Repo standards: one published folder (`site/`), tools in `tools/<tool>/`, a language chosen per tool, setup kept minimal on Windows, macOS and Linux.
