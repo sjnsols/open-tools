@@ -1,6 +1,6 @@
 # Security policy
 
-Every tool here works on your own machine: no server, no account, no network calls. Browser tools are bound by a Content-Security-Policy that blocks connections to other sites; command-line tools only read and write the files you give them.
+Every tool here works on your own machine: no server, no account, no network calls. Browser tools are bound by a Content-Security-Policy that blocks every outside script and connection except Cloudflare Web Analytics, which counts page views on labs.sjnsols.com without cookies and never sees what you enter; command-line tools only read and write the files you give them.
 
 ## Reporting a problem
 

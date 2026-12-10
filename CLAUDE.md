@@ -53,7 +53,7 @@ Don't pick a language for novelty. If two fit, take the one with the simpler set
 
 ## Security
 
-- Data never leaves the user's machine: no network calls, analytics, accounts or external CDNs. Browser pages are bound by the Content-Security-Policy in `site/_headers`.
+- Data never leaves the user's machine: tools make no network calls and use no accounts or external CDNs. The only outside script the site allows is Cloudflare Web Analytics, which Cloudflare injects to count page views without cookies (Serge, 2026-12-10); a tool never loads or calls anything else. Browser pages are bound by the Content-Security-Policy in `site/_headers`.
 - Treat every input file as hostile: validate it, cap sizes, never evaluate it, never build HTML from it (use `textContent`), and neutralize spreadsheet formulas in CSV output (`=`, `+`, `-`, `@`).
 - No secrets in the repo, ever. Releases carry checksums.
 
