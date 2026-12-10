@@ -6,8 +6,10 @@ updates:
     schedule:
       interval: weekly
     groups:
+      # Minor and patch updates together; each major update gets its own PR.
       dev-tools:
         patterns: ['*']
+        update-types: [minor, patch]
   - package-ecosystem: github-actions
     directory: /
     schedule:

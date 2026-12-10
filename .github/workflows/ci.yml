@@ -12,6 +12,16 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+# Tool versions used by CI, pinned. The monthly maintenance pass moves them to
+# the latest stable releases (Dependabot covers npm, Go modules and actions).
+env:
+  STATICCHECK_VERSION: 2026.2.2
+  GOVULNCHECK_VERSION: v1.10.0
+  RUFF_VERSION: 0.17.6
+  MYPY_VERSION: 2.4.1
+  PESTER_VERSION: 6.3.0
+  PSSCRIPTANALYZER_VERSION: 1.25.0
+
 jobs:
   discover:
     runs-on: ubuntu-latest
@@ -24,8 +34,8 @@ jobs:
       - id: find
         run: python3 .github/scripts/discover.py
 
-  web:
-    name: Web (lint, types, browser tests)
+  web-lint:
+    name: Web lint and types
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -36,6 +46,25 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm audit --audit-level=high
+
+  web-test:
+    name: Web tests (${{ matrix.os }})
+    needs: web-lint
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 26
+          cache: npm
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.x'
+      - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm test
 
@@ -51,22 +80,21 @@ jobs:
     runs-on: ${{ matrix.os }}
     defaults:
       run:
+        shell: bash
         working-directory: ${{ matrix.tool }}
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-go@v6
         with:
-          go-version: stable
-          cache-dependency-path: ${{ matrix.tool }}/go.sum
-      - name: gofmt
-        if: runner.os == 'Linux'
-        run: test -z "$(gofmt -l .)"
-      - run: go vet ./...
-      - name: staticcheck and govulncheck
+          go-version-file: ${{ matrix.tool }}/go.mod
+          cache-dependency-path: ${{ matrix.tool }}/go.mod
+      - name: gofmt, staticcheck, govulncheck
         if: runner.os == 'Linux'
         run: |
-          go run honnef.co/go/tools/cmd/staticcheck@latest ./...
-          go run golang.org/x/vuln/cmd/govulncheck@latest ./...
+          test -z "$(gofmt -l .)"
+          go run "honnef.co/go/tools/cmd/staticcheck@${STATICCHECK_VERSION}" ./...
+          go run "golang.org/x/vuln/cmd/govulncheck@${GOVULNCHECK_VERSION}" ./...
+      - run: go vet ./...
       - run: go test -race ./...
 
   python:
@@ -81,6 +109,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     defaults:
       run:
+        shell: bash
         working-directory: ${{ matrix.tool }}
     steps:
       - uses: actions/checkout@v6
@@ -90,9 +119,9 @@ jobs:
       - name: ruff and mypy
         if: runner.os == 'Linux'
         run: |
-          pipx run ruff format --check .
-          pipx run ruff check .
-          pipx run mypy --strict .
+          pipx run "ruff==${RUFF_VERSION}" format --check .
+          pipx run "ruff==${RUFF_VERSION}" check .
+          pipx run "mypy==${MYPY_VERSION}" --strict .
       - run: python -m unittest discover -v
 
   powershell:
@@ -111,10 +140,17 @@ jobs:
         working-directory: ${{ matrix.tool }}
     steps:
       - uses: actions/checkout@v6
-      - name: PSScriptAnalyzer and Pester
+      - name: Install Pester and PSScriptAnalyzer
         run: |
-          Install-Module PSScriptAnalyzer, Pester -Force -Scope CurrentUser
+          # Windows ships an old, differently signed Pester 3, hence -SkipPublisherCheck.
+          Install-Module Pester -RequiredVersion $env:PESTER_VERSION -Force -SkipPublisherCheck -Scope CurrentUser
+          Install-Module PSScriptAnalyzer -RequiredVersion $env:PSSCRIPTANALYZER_VERSION -Force -Scope CurrentUser
+      - name: Lint and strict mode
+        run: |
           $issues = Invoke-ScriptAnalyzer -Path . -Recurse -Severity Warning, Error
           $issues | Format-Table -AutoSize
-          if ($issues) { exit 1 }
-          Invoke-Pester -CI
+          $loose = Get-ChildItem -Recurse -Include *.ps1, *.psm1 |
+            Where-Object { $_.Name -notlike '*.Tests.ps1' -and -not (Select-String -Path $_ -Pattern 'Set-StrictMode -Version Latest' -Quiet) }
+          $loose | ForEach-Object { "Missing Set-StrictMode -Version Latest: $($_.Name)" }
+          if ($issues -or $loose) { exit 1 }
+      - run: Invoke-Pester -CI

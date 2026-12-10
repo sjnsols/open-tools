@@ -6,8 +6,14 @@ module.exports = [
   { ignores: ['node_modules/', 'test-results/', 'playwright-report/', 'tools/'] },
   js.configs.recommended,
   {
+    // Browser tools are ES modules (<script type="module">).
     files: ['site/**/*.js'],
-    languageOptions: { ecmaVersion: 2022, sourceType: 'script', globals: globals.browser },
+    languageOptions: { ecmaVersion: 2022, sourceType: 'module', globals: globals.browser },
+  },
+  {
+    // The hub's two small scripts load as classic scripts.
+    files: ['site/*.js'],
+    languageOptions: { sourceType: 'script' },
   },
   {
     files: ['eslint.config.js', 'playwright.config.js'],

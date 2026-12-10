@@ -9,16 +9,28 @@ on:
 
 permissions:
   contents: read
-  security-events: write
 
 jobs:
-  analyze:
+  discover:
     runs-on: ubuntu-latest
+    outputs:
+      languages: ${{ steps.find.outputs.codeql }}
+    steps:
+      - uses: actions/checkout@v6
+      - id: find
+        run: python3 .github/scripts/discover.py
+
+  analyze:
+    needs: discover
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
     strategy:
       fail-fast: false
       matrix:
-        # Add go and python here when the first tool in that language lands.
-        language: [javascript-typescript, actions]
+        # Go and Python are added automatically when the first tool in that language lands.
+        language: ${{ fromJSON(needs.discover.outputs.languages) }}
     steps:
       - uses: actions/checkout@v6
       - uses: github/codeql-action/init@v4

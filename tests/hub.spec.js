@@ -1,19 +1,12 @@
-const { test, expect } = require('@playwright/test');
-
-test.beforeEach(async ({ page }) => {
-  const errors = [];
-  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
-  page.on('pageerror', (e) => errors.push(String(e)));
-  page.errors = errors;
-});
-test.afterEach(async ({ page }) => {
-  expect(page.errors).toEqual([]);
-});
+const { test, expect } = require('./fixtures');
 
 test('hub lists the tools in both languages without overflow', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'SJN open tools' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'FieldCheck' })).toBeVisible();
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth),
+  ).toBe(0);
   await page.getByRole('button', { name: 'Français' }).click();
   await expect(page.getByRole('heading', { name: 'Outils libres SJN' })).toBeVisible();
   const overflow = await page.evaluate(

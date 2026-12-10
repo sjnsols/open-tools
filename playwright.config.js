@@ -12,6 +12,7 @@ module.exports = defineConfig({
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
     { name: 'phone', use: { ...devices['Pixel 7'] } },
+    { name: 'small', use: { ...devices['Desktop Chrome'], viewport: { width: 360, height: 740 } } },
   ],
   webServer: {
     // python on Windows runners, python3 elsewhere.
