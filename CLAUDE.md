@@ -62,7 +62,7 @@ Don't pick a language for novelty. If two fit, take the one with the simpler set
 - Written from scratch for this repo. No code, data or names from any client.
 - Each tool folder has a bilingual README.md (English, then French): what it does, what makes it different, how to run it on Windows, macOS and Linux, limits, then the free-call link with UTM tags (`?utm_source=github&utm_medium=readme&utm_campaign=<tool>`; on pages, `utm_source=labs&utm_medium=tool`).
 - Plain English and clean standard Québec French. No hype.
-- When adding a tool, add it to the table in README.md and to the list in `site/index.html`, and add a CHANGELOG entry.
+- When adding a tool, add it to the table in README.md, to the list in `site/index.html` and to `site/sitemap.xml` (its page URL and date), and add a CHANGELOG entry. `site/robots.txt` points search engines to the sitemap; keep both (Serge, 2026-12-14: the tools must be findable).
 
 ## Maintenance
 

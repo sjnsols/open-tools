@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-14
+
+- labs.sjnsols.com has a robots.txt and a sitemap so search engines can find the hub, and its footer links to sjnsols.com.
+
 ## 2026-12-10 (later)
 
 - labs.sjnsols.com keeps counting page views: the security policy allows Cloudflare Web Analytics (no cookies) and nothing else from outside.
