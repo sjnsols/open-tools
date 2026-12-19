@@ -1,0 +1,116 @@
+/* Revenue leak finder: builds on ../hub.css (colours, type, language switch). */
+main {
+  max-width: 960px;
+}
+[hidden] {
+  display: none !important;
+}
+.crumb {
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem 1.1rem 1.2rem;
+  margin: 0 0 1rem;
+}
+h2 {
+  font-size: 1.2rem;
+  margin: 0 0 0.75rem;
+}
+h3 {
+  font-size: 1.05rem;
+  margin: 1.75rem 0 0.25rem;
+}
+.files {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 1rem;
+}
+fieldset {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin: 0;
+  padding: 0.6rem 0.9rem 0.9rem;
+  min-width: 0;
+}
+legend {
+  font-weight: 700;
+  padding: 0 0.3rem;
+}
+label {
+  display: block;
+  font-weight: 600;
+  margin: 0.6rem 0 0.25rem;
+}
+label.check {
+  font-weight: 400;
+}
+input[type='file'],
+select {
+  font: inherit;
+  max-width: 100%;
+  width: 100%;
+  box-sizing: border-box;
+}
+select {
+  padding: 0.35rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+}
+button:not(.lang) {
+  font: inherit;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 0.5rem 0.9rem;
+  border: 1.5px solid var(--accent);
+  background: var(--accent);
+  color: var(--surface);
+  cursor: pointer;
+}
+button.secondary {
+  background: none;
+  color: var(--accent);
+}
+.status {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin: 0.35rem 0 0;
+  overflow-wrap: anywhere;
+}
+.status.error {
+  color: var(--ink);
+  font-weight: 700;
+}
+.summary {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.note {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.scroll {
+  overflow-x: auto;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.95rem;
+}
+th,
+td {
+  text-align: left;
+  padding: 0.4rem 0.6rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
