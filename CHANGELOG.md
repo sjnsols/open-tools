@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-19
+
+- New tool: Revenue leak finder (Travaux non facturés). Compare a jobs export with an invoices export in the browser and list the jobs that were never billed, plus invoices that match no job. Reads English and French exports (semicolons, comma decimals, Windows-1252, UTF-16), downloads the lists as CSV with formulas neutralized. Live at https://labs.sjnsols.com/revenue-leak-finder/
+- The security policy test now checks every page under `site/`.
+
 ## 2026-12-14
 
 - labs.sjnsols.com has a robots.txt and a sitemap so search engines can find the hub, and its footer links to sjnsols.com.

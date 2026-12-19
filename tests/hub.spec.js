@@ -4,6 +4,7 @@ test('hub lists the tools in both languages without overflow', async ({ page }) 
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'SJN open tools' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'FieldCheck' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Revenue leak finder' })).toBeVisible();
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth),
   ).toBe(0);
@@ -15,10 +16,12 @@ test('hub lists the tools in both languages without overflow', async ({ page }) 
   expect(overflow).toBe(0);
 });
 
-test('booking links carry UTM tags', async ({ page }) => {
-  await page.goto('/');
-  const links = page.locator('a[href^="https://calendly.com/sjnsols/"]');
-  for (const href of await links.evaluateAll((as) => as.map((a) => a.getAttribute('href')))) {
-    expect(href).toContain('utm_source=labs');
-  }
-});
+for (const url of ['/', '/revenue-leak-finder/']) {
+  test(`booking links carry UTM tags on ${url}`, async ({ page }) => {
+    await page.goto(url);
+    const links = page.locator('a[href^="https://calendly.com/sjnsols/"], a[href^="https://sjnsols.com"]');
+    const hrefs = await links.evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+    expect(hrefs.length).toBeGreaterThan(0);
+    for (const href of hrefs) expect(href).toContain('utm_source=labs');
+  });
+}

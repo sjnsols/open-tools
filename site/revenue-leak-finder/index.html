@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; style-src 'self'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revenue leak finder · Travaux non facturés</title>
+<meta name="description" content="Compare your completed jobs with your invoices and list the work that was never billed. Free, in your browser; your files stay on your computer.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../hub.css">
+<link rel="stylesheet" href="tool.css">
+<script src="../lang.js"></script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+<button class="lang" type="button" id="lang"><span lang="en">Français</span><span lang="fr">English</span></button>
+<p class="crumb"><a href="../"><span lang="en">SJN open tools</span><span lang="fr">Outils libres SJN</span></a></p>
+<h1><span lang="en">Revenue leak finder</span><span lang="fr">Travaux non facturés</span></h1>
+<p class="lead"><span lang="en">Compare the jobs your crews finished with the invoices you sent, and see which jobs were never billed. Your files are read by your browser and never leave your computer.</span><span lang="fr">Comparez les travaux terminés par vos équipes avec les factures envoyées, et voyez quels travaux n'ont jamais été facturés. Vos fichiers sont lus par votre navigateur et ne quittent jamais votre ordinateur.</span></p>
+
+<section class="card" aria-labelledby="step1">
+<h2 id="step1"><span lang="en">1. Choose your two exports (CSV)</span><span lang="fr">1. Choisissez vos deux exports (CSV)</span></h2>
+<div class="files">
+<div>
+<label for="jobs-file"><span lang="en">Jobs done (job or work order app)</span><span lang="fr">Travaux terminés (application de gestion des travaux)</span></label>
+<input type="file" id="jobs-file" accept=".csv,.txt,text/csv">
+<p class="status" id="jobs-status"></p>
+</div>
+<div>
+<label for="invoices-file"><span lang="en">Invoices (accounting software)</span><span lang="fr">Factures (logiciel comptable)</span></label>
+<input type="file" id="invoices-file" accept=".csv,.txt,text/csv">
+<p class="status" id="invoices-status"></p>
+</div>
+</div>
+<p><button type="button" class="secondary" id="sample"><span lang="en">Try it with sample files</span><span lang="fr">Essayer avec des fichiers d'exemple</span></button></p>
+</section>
+
+<section class="card" id="columns" aria-labelledby="step2" hidden>
+<h2 id="step2"><span lang="en">2. Check the columns</span><span lang="fr">2. Vérifiez les colonnes</span></h2>
+<div class="files">
+<fieldset>
+<legend><span lang="en">Jobs file</span><span lang="fr">Fichier des travaux</span></legend>
+<label for="job-ref"><span lang="en">Job or work order number</span><span lang="fr">Numéro de travail ou de bon</span></label>
+<select id="job-ref"></select>
+<label for="job-customer"><span lang="en">Customer (optional)</span><span lang="fr">Client (facultatif)</span></label>
+<select id="job-customer"></select>
+<label for="job-date"><span lang="en">Date (optional)</span><span lang="fr">Date (facultatif)</span></label>
+<select id="job-date"></select>
+<label for="job-amount"><span lang="en">Amount (optional)</span><span lang="fr">Montant (facultatif)</span></label>
+<select id="job-amount"></select>
+</fieldset>
+<fieldset>
+<legend><span lang="en">Invoices file</span><span lang="fr">Fichier des factures</span></legend>
+<label for="invoice-ref"><span lang="en">Column that holds the job number</span><span lang="fr">Colonne qui contient le numéro de travail</span></label>
+<select id="invoice-ref"></select>
+<label class="check"><input type="checkbox" id="search-text" checked> <span lang="en">The number can be inside a sentence (memo or description)</span><span lang="fr">Le numéro peut être dans une phrase (note ou description)</span></label>
+<label for="invoice-number"><span lang="en">Invoice number (optional)</span><span lang="fr">Numéro de facture (facultatif)</span></label>
+<select id="invoice-number"></select>
+<label for="invoice-amount"><span lang="en">Amount (optional)</span><span lang="fr">Montant (facultatif)</span></label>
+<select id="invoice-amount"></select>
+</fieldset>
+</div>
+</section>
+
+<section class="card" id="results" aria-labelledby="step3" aria-live="polite" hidden>
+<h2 id="step3"><span lang="en">3. Jobs with no invoice</span><span lang="fr">3. Travaux sans facture</span></h2>
+<p class="summary" id="summary"></p>
+<p><button type="button" id="download-unbilled"><span lang="en">Download the list (CSV)</span><span lang="fr">Télécharger la liste (CSV)</span></button></p>
+<div class="scroll" id="unbilled-table"></div>
+<h3><span lang="en">Invoices that match no job</span><span lang="fr">Factures liées à aucun travail</span></h3>
+<p class="note" id="orphan-summary"></p>
+<p><button type="button" class="secondary" id="download-orphans"><span lang="en">Download these invoices (CSV)</span><span lang="fr">Télécharger ces factures (CSV)</span></button></p>
+<div class="scroll" id="orphan-table"></div>
+</section>
+
+<footer><span lang="en">Need it adapted to your systems? <a href="https://calendly.com/sjnsols/30-minute-intro-call?utm_source=labs&amp;utm_medium=tool&amp;utm_campaign=revenue-leak-finder">Book a free 30-minute call</a> with <a href="https://sjnsols.com/?utm_source=labs&amp;utm_medium=tool&amp;utm_campaign=revenue-leak-finder">SJN Solutions</a> · <a href="https://github.com/sjnsols/open-tools/tree/main/site/revenue-leak-finder">Source on GitHub</a> (MIT)</span><span lang="fr">Besoin d'une version adaptée à vos systèmes? <a href="https://calendly.com/sjnsols/30-minute-intro-call?utm_source=labs&amp;utm_medium=tool&amp;utm_campaign=revenue-leak-finder">Réservez un appel gratuit de 30 minutes</a> avec <a href="https://sjnsols.com/?utm_source=labs&amp;utm_medium=tool&amp;utm_campaign=revenue-leak-finder">Solutions SJN</a> · <a href="https://github.com/sjnsols/open-tools/tree/main/site/revenue-leak-finder">Code sur GitHub</a> (MIT)</span></footer>
+</main>
+<script src="../hub.js"></script>
+</body>
+</html>

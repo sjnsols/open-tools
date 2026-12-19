@@ -15,12 +15,27 @@ function parse(policy) {
   return map;
 }
 
-test('the meta and header security policies match', () => {
+// Every page under site/, the hub and each tool.
+function htmlPages(dir = ROOT) {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) return htmlPages(full);
+    return entry.name.endsWith('.html') ? [full] : [];
+  });
+}
+
+test('the meta and header security policies match on every page', () => {
   const headers = fs.readFileSync(path.join(ROOT, '_headers'), 'utf8');
-  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   const fromHeaders = headers.match(/Content-Security-Policy:\s*(.+)/)[1];
-  const fromMeta = html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)[1];
-  expect(parse(fromMeta)).toEqual(parse(fromHeaders));
+  const pages = htmlPages();
+  expect(pages.length).toBeGreaterThan(1);
+  for (const page of pages) {
+    const fromMeta = fs
+      .readFileSync(page, 'utf8')
+      .match(/http-equiv="Content-Security-Policy" content="([^"]+)"/);
+    expect(fromMeta, path.relative(ROOT, page)).not.toBeNull();
+    expect(parse(fromMeta[1]), path.relative(ROOT, page)).toEqual(parse(fromHeaders));
+  }
 });
 
 test('only Cloudflare Web Analytics is allowed from outside', () => {
