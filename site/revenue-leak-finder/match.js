@@ -206,7 +206,9 @@ export function findUnbilled(jobs, jobCols, invoices, invoiceCols) {
   if (jobCols.amount > -1) {
     unbilledCents = 0;
     for (const job of unbilledJobs) {
-      const cents = parseCents(cellAt(job.row, jobCols.amount));
+      const cell = cellAt(job.row, jobCols.amount);
+      if (cell.trim() === '') continue;
+      const cents = parseCents(cell);
       if (cents === null) unreadableAmounts += 1;
       else unbilledCents += cents;
     }

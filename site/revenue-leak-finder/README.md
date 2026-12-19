@@ -37,7 +37,7 @@ Then open http://localhost:8080/revenue-leak-finder/.
 - Export only completed jobs (filter by status in your job app first). The tool compares every row of the jobs file.
 - A job counts as billed when any invoice mentions its number. A job billed for less than it should be still counts as billed.
 - If your job numbers share the same digits with different letter prefixes ("A100" and "B100"), an invoice that says only "100" counts for both. An invoice for "A100" never counts for "B100".
-- A number in a memo that isn't a job number (a quantity of 3 digits or more, a part number) can match a job with that number. Amounts and dates are ignored.
+- A number in a memo that isn't a job number (a quantity of 3 digits or more, a part or invoice number) can match a job with that number. Amounts and dates are ignored.
 - Separators inside a job number are ignored, so "12-345" and "123-45" are the same job.
 - Up to 25 MB and 200,000 rows per file. Export a shorter period if a file is bigger.
 - Amounts are added as written in the jobs file, with no tax or currency conversion. Amounts that can't be read are left out of the total, and the page says how many.
@@ -87,7 +87,7 @@ Ouvrez ensuite http://localhost:8080/revenue-leak-finder/.
 - Exportez seulement les travaux terminés (filtrez d'abord par statut dans votre application). L'outil compare toutes les lignes du fichier des travaux.
 - Un travail est considéré comme facturé dès qu'une facture mentionne son numéro. Un travail facturé pour moins que prévu compte quand même comme facturé.
 - Si vos numéros ont les mêmes chiffres avec des préfixes différents (« A100 » et « B100 »), une facture qui indique seulement « 100 » compte pour les deux. Une facture pour « A100 » ne compte jamais pour « B100 ».
-- Un nombre dans une note qui n'est pas un numéro de travail (une quantité de 3 chiffres ou plus, un numéro de pièce) peut correspondre à un travail portant ce numéro. Les montants et les dates sont ignorés.
+- Un nombre dans une note qui n'est pas un numéro de travail (une quantité de 3 chiffres ou plus, un numéro de pièce ou de facture) peut correspondre à un travail portant ce numéro. Les montants et les dates sont ignorés.
 - Les séparateurs à l'intérieur d'un numéro sont ignorés : « 12-345 » et « 123-45 » sont le même travail.
 - Jusqu'à 25 Mo et 200 000 lignes par fichier. Exportez une période plus courte si un fichier est plus gros.
 - Les montants sont additionnés tels qu'ils sont écrits dans le fichier des travaux, sans taxes ni conversion de devises. Les montants illisibles sont exclus du total, et la page indique combien.
