@@ -25,12 +25,12 @@
 <div>
 <label for="jobs-file"><span lang="en">Jobs done (job or work order app)</span><span lang="fr">Travaux terminés (application de gestion des travaux)</span></label>
 <input type="file" id="jobs-file" accept=".csv,.txt,text/csv">
-<p class="status" id="jobs-status"></p>
+<p class="status" id="jobs-status" role="status"></p>
 </div>
 <div>
 <label for="invoices-file"><span lang="en">Invoices (accounting software)</span><span lang="fr">Factures (logiciel comptable)</span></label>
 <input type="file" id="invoices-file" accept=".csv,.txt,text/csv">
-<p class="status" id="invoices-status"></p>
+<p class="status" id="invoices-status" role="status"></p>
 </div>
 </div>
 <p><button type="button" class="secondary" id="sample"><span lang="en">Try it with sample files</span><span lang="fr">Essayer avec des fichiers d'exemple</span></button></p>
@@ -41,7 +41,7 @@
 <div class="files">
 <fieldset>
 <legend><span lang="en">Jobs file</span><span lang="fr">Fichier des travaux</span></legend>
-<label for="job-ref"><span lang="en">Job or work order number</span><span lang="fr">Numéro de travail ou de bon</span></label>
+<label for="job-ref"><span lang="en">Job or work order number</span><span lang="fr">Numéro du bon de travail</span></label>
 <select id="job-ref"></select>
 <label for="job-customer"><span lang="en">Customer (optional)</span><span lang="fr">Client (facultatif)</span></label>
 <select id="job-customer"></select>
@@ -63,12 +63,12 @@
 </div>
 </section>
 
-<section class="card" id="results" aria-labelledby="step3" aria-live="polite" hidden>
+<section class="card" id="results" aria-labelledby="step3" hidden>
 <h2 id="step3"><span lang="en">3. Jobs with no invoice</span><span lang="fr">3. Travaux sans facture</span></h2>
-<p class="summary" id="summary"></p>
+<p class="summary" id="summary" aria-live="polite"></p>
 <p><button type="button" id="download-unbilled"><span lang="en">Download the list (CSV)</span><span lang="fr">Télécharger la liste (CSV)</span></button></p>
 <div class="scroll" id="unbilled-table"></div>
-<h3><span lang="en">Invoices that match no job</span><span lang="fr">Factures liées à aucun travail</span></h3>
+<h3><span lang="en">Invoices that match no job</span><span lang="fr">Factures sans travail correspondant</span></h3>
 <p class="note" id="orphan-summary"></p>
 <p><button type="button" class="secondary" id="download-orphans"><span lang="en">Download these invoices (CSV)</span><span lang="fr">Télécharger ces factures (CSV)</span></button></p>
 <div class="scroll" id="orphan-table"></div>

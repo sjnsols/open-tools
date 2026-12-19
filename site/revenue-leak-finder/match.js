@@ -13,6 +13,7 @@
  *   jobCount: number,
  *   jobsWithoutRef: number,
  *   unbilledCents: number | null,
+ *   unreadableAmounts: number,
  * }} Result
  */
 
@@ -42,16 +43,21 @@ export function looseKey(key) {
   return key.replace(/^[A-Z]+(?=\d+$)/, '');
 }
 
+/** Words in a memo that are amounts or dates, not job numbers: "420,00", "1285.50", "2026-11-03", "03/11/2026". */
+const NOT_A_JOB = /^(?:\$?\d+[.,]\d{2}\$?|\d{1,4}[-/.]\d{1,2}[-/.]\d{1,4})$/;
+
 /**
  * Splits free text (a memo such as "Bon 1042 - entretien") into keys that could be job numbers.
- * Only words with a digit and at least 3 characters count, so a quantity like "2" can't match job 2.
+ * Only words with a digit and at least 3 characters count, so a quantity like "2" can't match
+ * job 2; amounts and dates are skipped. A comma between digits stays inside the word ("420,00").
  * @param {string} text
  * @returns {string[]}
  */
 export function keysInText(text) {
   return text
-    .split(/[\s,;:/()[\]{}]+/)
-    .filter((word) => word.length >= 3 && /\d/.test(word))
+    .replace(/,(?!\d)|(?<!\d),/g, ' ')
+    .split(/[\s;:()[\]{}]+/)
+    .filter((word) => word.length >= 3 && /\d/.test(word) && !NOT_A_JOB.test(word))
     .map(normalizeKey)
     .filter(Boolean);
 }
@@ -162,8 +168,9 @@ export function findUnbilled(jobs, jobCols, invoices, invoiceCols) {
   const strictJobKeys = new Set(keyedJobs.map((job) => job.key));
   const looseJobKeys = new Set(keyedJobs.map((job) => looseKey(job.key)));
 
-  // An exact match wins; the number-only match is a fallback, so an invoice for "A100"
-  // never marks job "B100" as billed.
+  // Each candidate is matched exactly first. The number-only fallback applies only when one
+  // side has no letter prefix: invoice "1042" finds job "WO1042", invoice "WO1042" finds job
+  // "1042", but invoice "A100" never finds job "B100".
   /** @type {Set<string>} */
   const billedStrict = new Set();
   /** @type {Set<string>} */
@@ -174,22 +181,35 @@ export function findUnbilled(jobs, jobCols, invoices, invoiceCols) {
     const text = cellAt(row, invoiceCols.ref);
     const whole = normalizeKey(text);
     const candidates = (invoiceCols.searchText ? [whole, ...keysInText(text)] : [whole]).filter(Boolean);
-    const strictHits = candidates.filter((key) => strictJobKeys.has(key));
-    const looseHits = strictHits.length
-      ? []
-      : candidates.map(looseKey).filter((key) => looseJobKeys.has(key));
-    if (strictHits.length === 0 && looseHits.length === 0) orphanInvoices.push(row);
-    for (const key of strictHits) billedStrict.add(key);
-    for (const key of looseHits) billedLoose.add(key);
+    let matched = false;
+    for (const key of candidates) {
+      const numberOnly = looseKey(key);
+      if (strictJobKeys.has(key)) {
+        billedStrict.add(key);
+      } else if (numberOnly === key && looseJobKeys.has(key)) {
+        billedLoose.add(key);
+      } else if (numberOnly !== key && strictJobKeys.has(numberOnly)) {
+        billedStrict.add(numberOnly);
+      } else {
+        continue;
+      }
+      matched = true;
+    }
+    if (!matched) orphanInvoices.push(row);
   }
 
   const unbilledJobs = keyedJobs.filter(
     (job) => !billedStrict.has(job.key) && !billedLoose.has(looseKey(job.key)),
   );
   let unbilledCents = null;
+  let unreadableAmounts = 0;
   if (jobCols.amount > -1) {
     unbilledCents = 0;
-    for (const job of unbilledJobs) unbilledCents += parseCents(cellAt(job.row, jobCols.amount)) ?? 0;
+    for (const job of unbilledJobs) {
+      const cents = parseCents(cellAt(job.row, jobCols.amount));
+      if (cents === null) unreadableAmounts += 1;
+      else unbilledCents += cents;
+    }
   }
   return {
     unbilled: unbilledJobs.map((job) => job.row),
@@ -197,5 +217,6 @@ export function findUnbilled(jobs, jobCols, invoices, invoiceCols) {
     jobCount: keyedJobs.length,
     jobsWithoutRef,
     unbilledCents,
+    unreadableAmounts,
   };
 }

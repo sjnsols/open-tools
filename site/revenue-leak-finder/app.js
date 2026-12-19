@@ -108,6 +108,12 @@ function problem(code) {
       'Ce fichier a plus de 200 000 lignes. Exportez une période plus courte.',
     );
   }
+  if (code === 'unclosed-quote') {
+    return both(
+      'A quotation mark is never closed, so the rows after it would be lost. Check the file in a spreadsheet and export it again.',
+      "Un guillemet n'est jamais fermé : les lignes suivantes seraient perdues. Vérifiez le fichier dans un tableur et exportez-le de nouveau.",
+    );
+  }
   if (code === 'empty') {
     return both(
       'No data rows found. The file needs a header row and at least one row below it.',
@@ -191,6 +197,10 @@ function compare() {
     en += ` Their total in the jobs file: ${money(result.unbilledCents, 'en')}.`;
     fr += ` Leur total dans le fichier des travaux : ${money(result.unbilledCents, 'fr')}.`;
   }
+  if (result.unreadableAmounts > 0) {
+    en += ` ${count(result.unreadableAmounts, 'en')} amounts couldn't be read and are left out of that total.`;
+    fr += ` ${count(result.unreadableAmounts, 'fr')} montants illisibles ne sont pas inclus dans ce total.`;
+  }
   if (result.jobsWithoutRef > 0) {
     en += ` ${count(result.jobsWithoutRef, 'en')} rows had no job number and were skipped.`;
     fr += ` ${count(result.jobsWithoutRef, 'fr')} lignes sans numéro de travail ont été ignorées.`;
@@ -272,9 +282,12 @@ function renderTable(id, headers, columns, rows, amountColumn) {
  * @param {string} name
  * @param {string[]} headers
  * @param {string[][]} rows
+ * @param {string} delimiter the separator of the source file
  */
-function download(name, headers, rows) {
-  const url = URL.createObjectURL(new Blob([toCsv(headers, rows)], { type: 'text/csv;charset=utf-8' }));
+function download(name, headers, rows, delimiter) {
+  const url = URL.createObjectURL(
+    new Blob([toCsv(headers, rows, delimiter)], { type: 'text/csv;charset=utf-8' }),
+  );
   const link = document.createElement('a');
   link.href = url;
   link.download = name;
@@ -323,6 +336,7 @@ byId('download-unbilled', HTMLButtonElement).addEventListener('click', () => {
       isFrench() ? 'travaux-non-factures.csv' : 'unbilled-jobs.csv',
       loaded.jobs.headers,
       lastResult.unbilled,
+      loaded.jobs.delimiter,
     );
   }
 });
@@ -332,6 +346,7 @@ byId('download-orphans', HTMLButtonElement).addEventListener('click', () => {
       isFrench() ? 'factures-sans-travail.csv' : 'invoices-without-job.csv',
       loaded.invoices.headers,
       lastResult.orphanInvoices,
+      loaded.invoices.delimiter,
     );
   }
 });

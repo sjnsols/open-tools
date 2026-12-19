@@ -7,7 +7,7 @@ export const MAX_BYTES = 25 * 1024 * 1024;
 export const MAX_ROWS = 200_000;
 
 /**
- * @typedef {{ headers: string[], rows: string[][] }} Table
+ * @typedef {{ headers: string[], rows: string[][], delimiter: string }} Table
  */
 
 /**
@@ -54,7 +54,10 @@ export function detectDelimiter(text) {
  * @returns {Table}
  */
 export function parseCsv(text) {
-  const delimiter = detectDelimiter(text);
+  // Excel can write a first line such as "sep=;" that names the separator.
+  const sepLine = /^sep=(.)\r?\n/i.exec(text);
+  if (sepLine) text = text.slice(sepLine[0].length);
+  const delimiter = sepLine ? sepLine[1] : detectDelimiter(text);
   /** @type {string[][]} */
   const records = [];
   /** @type {string[]} */
@@ -99,10 +102,11 @@ export function parseCsv(text) {
     }
     i += 1;
   }
+  if (quoted) throw new SyntaxError('unclosed-quote');
   if (field !== '' || record.length > 0) endRecord();
 
   const [headerRow = [], ...rows] = records;
-  return { headers: uniqueHeaders(headerRow), rows };
+  return { headers: uniqueHeaders(headerRow), rows, delimiter };
 }
 
 /**
@@ -138,17 +142,19 @@ export function neutralize(value) {
 
 /**
  * Builds CSV text for download: UTF-8 with a byte-order mark and CRLF line ends,
- * which Excel on Windows and macOS opens with accents intact.
+ * which Excel on Windows and macOS opens with accents intact. Pass the separator of the
+ * source file, so a French Excel that expects semicolons opens it in columns.
  * @param {string[]} headers
  * @param {string[][]} rows
+ * @param {string} [delimiter]
  * @returns {string}
  */
-export function toCsv(headers, rows) {
+export function toCsv(headers, rows, delimiter = ',') {
   /** @param {string} value */
   const cell = (value) => {
     const safe = neutralize(value);
-    return /[",\r\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
+    return /["\r\n]/.test(safe) || safe.includes(delimiter) ? `"${safe.replace(/"/g, '""')}"` : safe;
   };
-  const lines = [headers, ...rows].map((row) => row.map(cell).join(','));
+  const lines = [headers, ...rows].map((row) => row.map(cell).join(delimiter));
   return `\uFEFF${lines.join('\r\n')}\r\n`;
 }

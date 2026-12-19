@@ -72,6 +72,37 @@ test('empty and header-only files get a clear message', async ({ page }) => {
   await expect(page.locator('#results')).toBeHidden();
 });
 
+test('a file with an unclosed quote is refused, and a UTF-16 Excel export is read', async ({ page }) => {
+  await page.goto(PAGE);
+  await page.locator('#jobs-file').setInputFiles(csvFile('broken.csv', 'Job,Customer\n1,"Café\n2,Garage\n'));
+  await expect(page.locator('#jobs-status')).toContainText('quotation mark is never closed');
+  const utf16 = Buffer.concat([
+    Buffer.from([0xff, 0xfe]),
+    Buffer.from('Job\tCustomer\r\n5001\tCafé Exemple\r\n', 'utf16le'),
+  ]);
+  await page.locator('#jobs-file').setInputFiles(csvFile('excel-unicode.txt', utf16));
+  await page.locator('#invoices-file').setInputFiles(csvFile('inv.csv', 'Invoice;Job\nA1;9999\n'));
+  await expect(page.locator('#summary')).toContainText('1 of 1 jobs has no matching invoice');
+  await expect(page.locator('#unbilled-table')).toContainText('Café Exemple');
+});
+
+test('a semicolon file downloads with semicolons, named in French on the French page', async ({ page }) => {
+  await page.goto(PAGE);
+  await page.getByRole('button', { name: 'Try it with sample files' }).click();
+  await expect(page.locator('#orphan-table tbody tr')).toHaveCount(1);
+  await page.getByRole('button', { name: 'Français' }).click();
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('button', { name: 'Télécharger ces factures (CSV)' }).click(),
+  ]);
+  expect(download.suggestedFilename()).toBe('factures-sans-travail.csv');
+  const chunks = [];
+  for await (const chunk of await download.createReadStream()) chunks.push(chunk);
+  expect(Buffer.concat(chunks).toString('utf8')).toBe(
+    '\uFEFFNo facture;Client;Date;Description;Montant\r\nF-2209;Garage Exemple;2026-11-28;Pièces seulement;95,00\r\n',
+  );
+});
+
 test('a file over 25 MB is refused', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'one size check is enough');
   await page.goto(PAGE);
@@ -118,6 +149,57 @@ test('matching and parsing rules', async ({ page }) => {
         amount: -1,
         searchText: false,
       }).unbilled,
+      otherPrefix: m.findUnbilled([['B100']], cols, [['A100']], {
+        ref: 0,
+        number: -1,
+        amount: -1,
+        searchText: false,
+      }).unbilled,
+      eachCandidate: m.findUnbilled([['1042'], ['1043']], cols, [['1042, WO-1043']], {
+        ref: 0,
+        number: -1,
+        amount: -1,
+        searchText: true,
+      }).unbilled,
+      amountsInMemo: m.findUnbilled(
+        [['420'], ['285'], ['2026']],
+        cols,
+        [['total 420,00 ; 1 285,50 le 2026-11-03']],
+        {
+          ref: 0,
+          number: -1,
+          amount: -1,
+          searchText: true,
+        },
+      ).unbilled,
+      unreadable: m.findUnbilled(
+        [
+          ['1', 'n/a'],
+          ['2', '10,00'],
+        ],
+        cols,
+        [],
+        { ref: 0, number: -1, amount: -1, searchText: false },
+      ),
+      sepLine: c.parseCsv('sep=;\r\nJob;Client\r\n1;A'),
+      unclosed: (() => {
+        try {
+          c.parseCsv('a,b\n"x,1\n2,3');
+          return 'parsed';
+        } catch (error) {
+          return error instanceof Error ? error.message : 'other';
+        }
+      })(),
+      tooMany: (() => {
+        try {
+          c.parseCsv('a\n' + '1\n'.repeat(c.MAX_ROWS + 1));
+          return 'parsed';
+        } catch (error) {
+          return error instanceof Error ? error.message : 'other';
+        }
+      })(),
+      atCap: c.parseCsv('a\n' + '1\n'.repeat(c.MAX_ROWS)).rows.length,
+      semicolons: c.toCsv(['a', 'b'], [['1;2', '3,5']], ';'),
       loose: m.findUnbilled([['1042', '10']], cols, [['Job WO-1042']], {
         ref: 0,
         number: -1,
@@ -134,7 +216,18 @@ test('matching and parsing rules', async ({ page }) => {
   expect(out.cents).toEqual([123450, 123450, -8500, -1200, 150, null, null, null]);
   expect(out.strict).toEqual([['B100']]);
   expect(out.loose).toEqual([]);
+  expect(out.otherPrefix).toEqual([['B100']]);
+  expect(out.eachCandidate).toEqual([]);
+  expect(out.amountsInMemo).toEqual([['420'], ['285'], ['2026']]);
+  expect(out.unreadable.unreadableAmounts).toBe(1);
+  expect(out.unreadable.unbilledCents).toBe(1000);
+  expect(out.sepLine).toEqual({ headers: ['Job', 'Client'], rows: [['1', 'A']], delimiter: ';' });
+  expect(out.unclosed).toBe('unclosed-quote');
+  expect(out.tooMany).toBe('too-many-rows');
+  expect(out.atCap).toBe(200000);
+  expect(out.semicolons).toBe('\uFEFFa;b\r\n"1;2";3,5\r\n');
   expect(out.csv).toEqual({
+    delimiter: ';',
     headers: ['a', 'b'],
     rows: [
       ['x;1', 'say "hi"'],
