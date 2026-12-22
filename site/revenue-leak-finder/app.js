@@ -206,6 +206,17 @@ function compare() {
     fr += ` ${count(result.jobsWithoutRef, 'fr')} lignes sans numéro de travail ont été ignorées.`;
   }
   summary.replaceChildren(both(en, fr));
+  // The large figure: the money at stake, or the number of jobs when no amount could be read.
+  // A total of zero falls back too: "0.00" would read as "nothing is missing".
+  const amount = n > 0 && result.unbilledCents ? result.unbilledCents : null;
+  byId('headline', HTMLParagraphElement).replaceChildren(
+    amount === null
+      ? both(`${count(n, 'en')} / ${count(total, 'en')}`, `${count(n, 'fr')} / ${count(total, 'fr')}`)
+      : both(money(amount, 'en'), money(amount, 'fr')),
+  );
+  const share = byId('share', HTMLProgressElement);
+  share.max = Math.max(1, total);
+  share.value = n;
   byId('download-unbilled', HTMLButtonElement).hidden = n === 0;
 
   const jobColumns = [jobCols.ref, jobCols.customer, jobCols.date, jobCols.amount].filter((i) => i > -1);

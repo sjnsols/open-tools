@@ -1,25 +1,95 @@
+/* Shared look of every page on labs.sjnsols.com. Same colours, type and drawing style as sjnsols.com:
+   wires run into an amber block; dashed is what people have today, solid is what they get. */
+/* Schibsted Grotesk, served from this site (SIL OFL 1.1, fonts/OFL.txt) */
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/schibsted-grotesk-latin-400-normal.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  font-weight: 500;
+  font-display: swap;
+  src: url('fonts/schibsted-grotesk-latin-500-normal.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  font-weight: 700;
+  font-display: swap;
+  src: url('fonts/schibsted-grotesk-latin-700-normal.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  font-weight: 800;
+  font-display: swap;
+  src: url('fonts/schibsted-grotesk-latin-800-normal.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/schibsted-grotesk-latin-ext-400-normal.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF,
+    U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  font-weight: 700;
+  font-display: swap;
+  src: url('fonts/schibsted-grotesk-latin-ext-700-normal.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF,
+    U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
 :root {
-  --bg: #f4f5f2;
-  --surface: #fff;
-  --ink: #16201c;
-  --muted: #5b6661;
-  --line: #dfe3df;
-  --accent: #1d6b5a;
+  --bg: #f2f4f1;
+  --surface: #e6eae5;
+  --ink: #1f2a26;
+  --muted: #5a6762;
+  --wire: #0e7c74;
+  --hub: #e3a21a;
+  --hub-ink: #1f2a26;
+  --line: #c9d1cc;
+  --panel: var(--ink);
+  --panel-ink: var(--bg);
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #111614;
-    --surface: #1a211e;
-    --ink: #e8ece9;
-    --muted: #9aa5a0;
-    --line: #2b3430;
-    --accent: #4fb39a;
+    --bg: #141b19;
+    --surface: #1c2522;
+    --ink: #e4ebe7;
+    --muted: #9aa8a2;
+    --wire: #3cc2b5;
+    --hub: #f0b84a;
+    --hub-ink: #141b19;
+    --line: #2e3a36;
+    --panel: var(--surface);
+    --panel-ink: var(--ink);
   }
+}
+* {
+  box-sizing: border-box;
 }
 body {
   margin: 0;
   font:
-    17px/1.55 system-ui,
+    1.0625rem/1.6 'Schibsted Grotesk',
+    system-ui,
     -apple-system,
     'Segoe UI',
     Roboto,
@@ -27,56 +97,216 @@ body {
   background: var(--bg);
   color: var(--ink);
 }
-main {
-  max-width: 760px;
-  margin: 0 auto;
-  padding: 2.5rem 1.25rem;
-}
-h1 {
-  font-size: clamp(1.8rem, 5vw, 2.4rem);
-  margin: 0 0 0.5rem;
-  overflow-wrap: break-word;
-}
-.lead {
-  color: var(--muted);
-  margin: 0 0 2rem;
-}
-ul {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  gap: 0.75rem;
-}
-li {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 1rem 1.1rem;
-}
-li b {
-  font-size: 1.15rem;
-}
-a {
-  color: var(--accent);
-  font-weight: 700;
-}
-.lang {
-  float: right;
-  font: inherit;
-  font-weight: 700;
-  background: none;
-  border: 1.5px solid var(--line);
-  border-radius: 8px;
-  padding: 0.35rem 0.7rem;
-  color: var(--ink);
-  cursor: pointer;
+[hidden] {
+  display: none !important;
 }
 html[lang='en'] [lang='fr'],
 html[lang='fr'] [lang='en'] {
   display: none;
 }
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--wire);
+  text-decoration-thickness: 2px;
+  font-weight: 600;
+}
+a:focus-visible,
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--wire);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+p {
+  max-width: 62ch;
+}
+
+/* Top bar */
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.9rem;
+  padding-bottom: 0.9rem;
+}
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+.logo svg {
+  width: 28px;
+  height: 28px;
+  flex: none;
+}
+.lang {
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: none;
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  padding: 0.3rem 0.7rem;
+  cursor: pointer;
+}
+.lang:hover {
+  border-color: var(--wire);
+}
+
+/* Opening band */
+.band {
+  background: var(--surface);
+  padding: 3rem 0 3.25rem;
+}
+.band .wrap {
+  display: grid;
+  gap: 2rem 4rem;
+  align-items: center;
+}
+h1 {
+  font-size: clamp(2.1rem, 5vw, 3.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  margin: 0 0 1rem;
+  max-width: 18ch;
+  overflow-wrap: break-word;
+}
+.lead {
+  font-size: 1.2rem;
+  margin: 0;
+}
+.crumb {
+  margin: 0 0 1.25rem;
+}
+.crumb a {
+  color: var(--muted);
+  text-decoration-color: var(--line);
+}
+
+/* Tools on the hub */
+#tools {
+  list-style: none;
+  margin: 0;
+  padding: 1rem 1.25rem 2rem;
+}
+#tools li {
+  position: relative;
+  display: grid;
+  gap: 1.25rem 4rem;
+  align-items: center;
+  padding: 2.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+#tools h2 {
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  margin: 0 0 0.6rem;
+}
+#tools h2 a {
+  font-weight: 800;
+  text-decoration: none;
+}
+#tools h2 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+#tools li:hover h2 a {
+  color: var(--wire);
+}
+#tools p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
 footer {
   color: var(--muted);
-  font-size: 0.95rem;
-  margin-top: 2.5rem;
+  padding: 2.5rem 0 3rem;
+}
+footer .cta {
+  color: var(--ink);
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  margin: 0 0 1rem;
+  max-width: 44ch;
+}
+footer p {
+  margin: 0;
+}
+
+/* Drawings */
+.art {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 27rem;
+}
+.art text {
+  font-size: 15px;
+  fill: var(--ink);
+}
+.art .soft {
+  fill: var(--muted);
+}
+.art .strong {
+  font-weight: 700;
+  fill: var(--hub-ink);
+}
+.art .in {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+.art .out {
+  fill: var(--bg);
+  stroke: var(--wire);
+  stroke-width: 2;
+}
+.art .hub {
+  fill: var(--hub);
+}
+.art .wire {
+  fill: none;
+  stroke: var(--wire);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.art .rule {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.art .check {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 2;
+}
+@media (min-width: 860px) {
+  .band .wrap,
+  #tools li {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+  }
+  .art {
+    justify-self: end;
+  }
 }
