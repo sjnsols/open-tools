@@ -4,6 +4,9 @@
 
 - New look for labs.sjnsols.com, matching sjnsols.com: same type and colours, a drawing for each tool, light and dark.
 - Revenue leak finder: large drop areas for the two files, and the unbilled total shown first with the share of jobs it covers.
+- Revenue leak finder, reworked so anyone can use it without help: what it is for, three steps, what each list must contain with a sample of it, where to export it, and an example result in one click.
+- It now reads Excel files (.xlsx, several sheets included) and pasted cells as well as CSV, and skips the titles, group headings and totals of report exports such as QuickBooks Online's.
+- New checks: jobs billed for less than their amount, a status filter so unfinished jobs are left out, and a warning when the result looks like a wrong column.
 - Design rules for new tools in CLAUDE.md.
 - Fixed: people who had visited before saw the new pages with the old styles for up to four hours. Pages now ask for the exact version of each stylesheet and script they link to (`npm run stamp`).
 

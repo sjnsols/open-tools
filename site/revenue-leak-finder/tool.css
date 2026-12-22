@@ -14,7 +14,184 @@ h2 {
 }
 h3 {
   font-size: 1.2rem;
-  margin: 2.5rem 0 0.25rem;
+  line-height: 1.25;
+  margin: 0 0 0.35rem;
+}
+#results section {
+  margin-top: 3rem;
+}
+#results:focus {
+  outline: none;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  margin: 1.75rem 0 0;
+}
+
+/* The three steps are a real sequence, so they are numbered. */
+.steps {
+  list-style: none;
+  counter-reset: step;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.75rem 3rem;
+}
+.steps li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 3.25rem;
+}
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: -0.15rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--wire);
+  border-radius: 6px;
+  font-weight: 800;
+}
+.steps p,
+.fit p {
+  margin: 0;
+}
+.fit {
+  display: grid;
+  gap: 1rem 3rem;
+  margin-top: 2.25rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--line);
+}
+@media (min-width: 860px) {
+  .steps,
+  .fit {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* One list to add: what it needs, what it looks like, where to drop it. */
+.source {
+  min-width: 0;
+  margin-top: 1rem;
+}
+.source > p {
+  margin: 0;
+}
+.need {
+  font-weight: 600;
+}
+.source .drop {
+  margin: 1.25rem 0 0.75rem;
+}
+.mini {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+}
+.mini caption {
+  text-align: left;
+  color: var(--muted);
+  padding-bottom: 0.35rem;
+}
+.mini th,
+.mini td {
+  padding: 0.45rem 0.9rem;
+  white-space: nowrap;
+}
+.mini td:first-child {
+  font-weight: 400;
+}
+.mini .key {
+  background: color-mix(in srgb, var(--wire) 14%, var(--bg));
+  color: var(--ink);
+}
+.mini td.key:first-child,
+mark {
+  font-weight: 700;
+}
+mark {
+  background: none;
+  color: inherit;
+}
+details {
+  border-bottom: 1px solid var(--line);
+}
+summary {
+  cursor: pointer;
+  padding: 0.75rem 0;
+  font-weight: 600;
+}
+summary:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--wire);
+  outline-offset: 3px;
+}
+details[open] {
+  padding-bottom: 1.25rem;
+}
+dl {
+  margin: 0;
+}
+dt {
+  font-weight: 700;
+}
+dd {
+  margin: 0 0 0.9rem;
+  color: var(--muted);
+}
+textarea {
+  font: inherit;
+  display: block;
+  width: 100%;
+  padding: 0.6rem 0.7rem;
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+}
+.next {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 1.5rem 0 0;
+}
+.next:empty {
+  display: none;
+}
+.example,
+.warning {
+  max-width: none;
+  margin: 0 0 1.25rem;
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  border-radius: 6px;
+}
+.example {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+.warning {
+  border: 2px solid var(--hub);
+}
+.columns {
+  margin-bottom: 1rem;
+}
+.columns .change {
+  text-decoration: underline;
+  text-decoration-color: var(--wire);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.group-label {
+  font-weight: 600;
+  margin: 0.9rem 0 0;
 }
 .files {
   display: grid;
@@ -207,11 +384,38 @@ th {
 td:first-child {
   font-weight: 700;
 }
+th.num,
 td.num {
+  text-align: right;
   white-space: nowrap;
+}
+th.num:last-child,
+td.num:last-child {
+  padding-right: 0;
 }
 
 .headline-label {
   margin: 0 0 0.4rem;
   font-weight: 700;
+}
+
+@media (max-width: 560px) {
+  .source + .source {
+    margin-top: 2rem;
+  }
+  table {
+    font-size: 0.95rem;
+  }
+  th,
+  td {
+    padding-right: 0.65rem;
+  }
+  .mini {
+    font-size: 0.85rem;
+  }
+  .mini th,
+  .mini td {
+    padding: 0.4rem 0.5rem;
+    white-space: normal;
+  }
 }

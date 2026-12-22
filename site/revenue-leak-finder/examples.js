@@ -1,6 +1,7 @@
 // Made-up sample files so people can see the result before using their own data.
 // The jobs file is in English; the invoices file is a French accounting export
 // (semicolons, comma decimals, job numbers written inside the description).
+// Job 1047 is billed for less than its amount, and job 1050 isn't done yet.
 
 export const SAMPLE_JOBS = `Job #,Customer,Completed,Status,Total
 1038,Boulangerie Démo,2026-11-02,Completed,420.00
@@ -12,9 +13,10 @@ export const SAMPLE_JOBS = `Job #,Customer,Completed,Status,Total
 1044,Garage Exemple,2026-11-13,Completed,145.00
 1045,Clinique Exemple,2026-11-17,Completed,530.25
 1046,Sample Property Group,2026-11-19,Completed,1720.00
-1047,Demo Dental Clinic,2026-11-21,Completed,275.00
+1047,Demo Dental Clinic,2026-11-21,Completed,350.00
 1048,Entrepôt Exemple,2026-11-24,Completed,890.00
 1049,Clinique Exemple,2026-11-26,Completed,415.00
+1050,Garage Exemple,2026-12-04,Scheduled,600.00
 `;
 
 export const SAMPLE_INVOICES = `No facture;Client;Date;Description;Montant

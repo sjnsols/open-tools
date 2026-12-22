@@ -1,4 +1,4 @@
-// Reading and writing CSV files exported by job apps and accounting software.
+// Turning exported files (CSV text here, Excel in xlsx.js) into tables, and writing CSV files.
 // Everything here works on bytes the browser already holds; nothing is sent anywhere.
 
 /** Largest file accepted, so a wrong pick (a video, a backup) can't freeze the tab. */
@@ -27,20 +27,33 @@ export function decode(bytes) {
   }
 }
 
+/** Lines looked at to find the separator and the header row: reports can start with a few title lines. */
+const TOP_LINES = 15;
+
 /**
- * Picks the separator used on the header line: comma, semicolon (French Excel), tab or pipe.
+ * Picks the separator: comma, semicolon (French Excel), tab or pipe. The right one appears the same
+ * number of times on most lines, title lines and commas inside sentences aside.
  * @param {string} text
  * @returns {string}
  */
 export function detectDelimiter(text) {
-  const firstLine = text.split(/\r\n|\n|\r/, 1)[0].replace(/"[^"]*"/g, '');
+  const lines = text.slice(0, 100_000).split(/\r\n|\n|\r/, TOP_LINES);
   let best = ',';
+  let bestLines = 0;
   let bestCount = 0;
   for (const candidate of [',', ';', '\t', '|']) {
-    const count = firstLine.split(candidate).length - 1;
-    if (count > bestCount) {
-      best = candidate;
-      bestCount = count;
+    /** @type {Map<number, number>} */
+    const seen = new Map();
+    for (const line of lines) {
+      const count = line.replace(/"[^"]*"/g, '').split(candidate).length - 1;
+      if (count > 0) seen.set(count, (seen.get(count) ?? 0) + 1);
+    }
+    for (const [count, times] of seen) {
+      if (times > bestLines || (times === bestLines && count > bestCount)) {
+        best = candidate;
+        bestLines = times;
+        bestCount = count;
+      }
     }
   }
   return best;
@@ -48,8 +61,6 @@ export function detectDelimiter(text) {
 
 /**
  * Parses CSV text (RFC 4180 quoting, any line ending). Blank lines are skipped.
- * The first row becomes the headers; blank or repeated header names get a unique name
- * so every column can be picked.
  * @param {string} text
  * @returns {Table}
  */
@@ -105,8 +116,39 @@ export function parseCsv(text) {
   if (quoted) throw new SyntaxError('unclosed-quote');
   if (field !== '' || record.length > 0) endRecord();
 
-  const [headerRow = [], ...rows] = records;
-  return { headers: uniqueHeaders(headerRow), rows, delimiter };
+  return { ...toTable(records), delimiter };
+}
+
+/** @param {string[]} record */
+const filled = (record) => record.filter((value) => value.trim() !== '');
+
+/**
+ * Finds the header row and drops what a report adds around the data: the title lines above it, group
+ * headings, totals and the footer. QuickBooks, for one, puts its company name and dates on top.
+ * @param {string[][]} records rows with at least one filled cell
+ * @returns {{ headers: string[], rows: string[][] }}
+ */
+export function toTable(records) {
+  const top = records.slice(0, TOP_LINES);
+  const widest = Math.max(0, ...top.map((record) => filled(record).length));
+  const headerIndex = Math.max(
+    0,
+    top.findIndex((record) => filled(record).length >= Math.max(2, widest / 2)),
+  );
+  const headers = uniqueHeaders(records[headerIndex] ?? []);
+  const rows = records.slice(headerIndex + 1).filter((record) => !isReportLine(record, headers.length));
+  return { headers, rows };
+}
+
+/**
+ * @param {string[]} record
+ * @param {number} width
+ */
+function isReportLine(record, width) {
+  const cells = filled(record);
+  if (/^(grand )?total( |$)/i.test(cells[0].trim())) return true;
+  // A lone cell in a wide table is a group heading or a footer, unless it looks like a job number.
+  return width > 2 && cells.length === 1 && (!/\d/.test(cells[0]) || cells[0].length > 25);
 }
 
 /**

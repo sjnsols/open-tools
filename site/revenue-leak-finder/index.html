@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; style-src 'self'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Revenue leak finder · Travaux non facturés</title>
-<meta name="description" content="Compare your completed jobs with your invoices and list the work that was never billed. Free, in your browser; your files stay on your computer.">
+<title>Find finished jobs you never billed · Travaux jamais facturés</title>
+<meta name="description" content="Compare your finished jobs with your invoices (Excel or CSV) and list the work that was never billed. Free, in your browser; your files stay on your computer.">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../hub.css?v=d2d38579">
-<link rel="stylesheet" href="tool.css?v=9baf7afe">
+<link rel="stylesheet" href="tool.css?v=c5fb747d">
 <script src="../lang.js?v=54fa066b"></script>
-<script type="module" src="app.js?v=a29b5502"></script>
+<script type="module" src="app.js?v=8f23c724"></script>
 </head>
 <body>
 <header class="wrap bar">
@@ -21,79 +21,166 @@
 <div class="band">
 <div class="wrap">
 <div>
-<h1><span lang="en">Revenue leak finder</span><span lang="fr">Travaux non facturés</span></h1>
-<p class="lead"><span lang="en">Compare the jobs your crews finished with the invoices you sent, and see which jobs were never billed. Your files are read by your browser and never leave your computer.</span><span lang="fr">Comparez les travaux terminés par vos équipes avec les factures envoyées, et voyez quels travaux n'ont jamais été facturés. Vos fichiers sont lus par votre navigateur et ne quittent jamais votre ordinateur.</span></p>
+<p class="crumb"><a href="../"><span lang="en">All tools</span><span lang="fr">Tous les outils</span></a></p>
+<h1><span lang="en">Find finished jobs you never billed</span><span lang="fr">Trouvez les travaux terminés jamais facturés</span></h1>
+<p class="lead"><span lang="en">Give this page two lists: the jobs you finished and the invoices you sent. It shows every job that no invoice mentions, and what those jobs were worth.</span><span lang="fr">Donnez deux listes à cette page : les travaux terminés et les factures envoyées. Elle montre chaque travail qu'aucune facture ne mentionne, et combien ces travaux valaient.</span></p>
+<p class="actions"><button type="button" id="sample"><span lang="en">See an example</span><span lang="fr">Voir un exemple</span></button> <a href="#start"><span lang="en">Use my own lists</span><span lang="fr">Utiliser mes listes</span></a></p>
 </div>
 <svg class="art" viewBox="-2 0 464 280" aria-hidden="true"><text x="0" y="18" class="soft" text-anchor="start" lang="en">Jobs done</text><text x="0" y="18" class="soft" text-anchor="start" lang="fr">Travaux terminés</text><text x="460" y="18" class="soft" text-anchor="end" lang="en">Invoices</text><text x="460" y="18" class="soft" text-anchor="end" lang="fr">Factures</text><rect class="out" x="0" y="34" width="200" height="46" rx="6"/><text x="16" y="62" class="">1041</text><path class="wire" d="M200 57H280"/><rect class="out" x="280" y="34" width="180" height="46" rx="6"/><path class="rule" d="M296 57H380"/><path class="wire" d="M424 56l6 6 11-13"/><rect class="out" x="0" y="96" width="200" height="46" rx="6"/><text x="16" y="124" class="">1043</text><path class="wire" d="M200 119H280"/><rect class="out" x="280" y="96" width="180" height="46" rx="6"/><path class="rule" d="M296 119H380"/><path class="wire" d="M424 118l6 6 11-13"/><rect class="hub" x="0" y="158" width="200" height="46" rx="6"/><text x="16" y="186" class="strong">1044</text><text x="460" y="186" class="" text-anchor="end" lang="en">Never billed</text><text x="460" y="186" class="" text-anchor="end" lang="fr">Jamais facturé</text><text x="184" y="186" class="strong" text-anchor="end" lang="en">?</text><text x="184" y="186" class="strong" text-anchor="end" lang="fr">?</text><rect class="out" x="0" y="220" width="200" height="46" rx="6"/><text x="16" y="248" class="">1045</text><path class="wire" d="M200 243H280"/><rect class="out" x="280" y="220" width="180" height="46" rx="6"/><path class="rule" d="M296 243H380"/><path class="wire" d="M424 242l6 6 11-13"/></svg>
 </div>
 </div>
 <div class="wrap">
-<section class="card" aria-labelledby="step1">
-<h2 id="step1"><span lang="en">1. Choose your two exports (CSV)</span><span lang="fr">1. Choisissez vos deux exports (CSV)</span></h2>
+<section class="card" aria-labelledby="how" id="how-section">
+<h2 id="how"><span lang="en">How it works</span><span lang="fr">Comment ça marche</span></h2>
+<ol class="steps">
+<li><h3><span lang="en">Export two lists</span><span lang="fr">Exportez deux listes</span></h3><p><span lang="en">Jobs from wherever you track them, invoices from your accounting software, for the same months. Excel or CSV.</span><span lang="fr">Les travaux, de l'endroit où vous les suivez, et les factures, de votre logiciel comptable, pour les mêmes mois. En Excel ou en CSV.</span></p></li>
+<li><h3><span lang="en">Add them below</span><span lang="fr">Ajoutez-les ci-dessous</span></h3><p><span lang="en">The page looks for each job number in your invoices, even inside a sentence like “Job 1042, repair”.</span><span lang="fr">La page cherche chaque numéro de travail dans vos factures, même dans une phrase comme « Travail 1042, réparation ».</span></p></li>
+<li><h3><span lang="en">Bill what was missed</span><span lang="fr">Facturez ce qui manque</span></h3><p><span lang="en">You get the jobs never billed, largest first, and those billed for less than their amount. Download the list and send the invoices.</span><span lang="fr">Vous obtenez les travaux jamais facturés, du plus gros au plus petit, et ceux facturés pour moins que leur montant. Téléchargez la liste et envoyez les factures.</span></p></li>
+</ol>
+<div class="fit">
+<p><span lang="en"><strong>Useful when</strong> jobs live in one place (an app, a spreadsheet, paper) and invoices are made in another, by hand.</span><span lang="fr"><strong>Utile quand</strong> les travaux sont suivis à un endroit (application, tableur, papier) et les factures faites ailleurs, à la main.</span></p>
+<p><span lang="en"><strong>It needs one thing:</strong> the job number written somewhere on the invoice. Without it, there is nothing to match.</span><span lang="fr"><strong>Une seule condition :</strong> le numéro de travail doit être écrit quelque part sur la facture. Sans lui, il n'y a rien à comparer.</span></p>
+<p><span lang="en"><strong>Private:</strong> your files are read by your browser and never leave your computer. No account.</span><span lang="fr"><strong>Privé :</strong> vos fichiers sont lus par votre navigateur et ne quittent jamais votre ordinateur. Aucun compte.</span></p>
+</div>
+</section>
+
+<section class="card" aria-labelledby="start">
+<h2 id="start"><span lang="en">Add your two lists</span><span lang="fr">Ajoutez vos deux listes</span></h2>
+<p class="note"><span lang="en">Excel (.xlsx) or CSV, one row per job or invoice, columns in any order and with any names. Title lines at the top of a report are fine.</span><span lang="fr">Excel (.xlsx) ou CSV, une ligne par travail ou par facture, colonnes dans n'importe quel ordre et avec n'importe quel nom. Les lignes de titre en haut d'un rapport ne posent pas de problème.</span></p>
 <div class="files">
+<div class="source">
+<h3><span lang="en">Jobs done</span><span lang="fr">Travaux terminés</span></h3>
+<p class="need"><span lang="en">Must have: the job or work order number.</span><span lang="fr">Obligatoire : le numéro du travail ou du bon de travail.</span></p>
+<p class="note"><span lang="en">Helpful: amount, customer, date, status.</span><span lang="fr">Utile : montant, client, date, statut.</span></p>
+<div class="scroll"><table class="mini"><caption><span lang="en">Looks something like this</span><span lang="fr">Ressemble à ceci</span></caption><thead><tr><th scope="col" class="key"><span lang="en">Job #</span><span lang="fr">N° de travail</span></th><th scope="col"><span lang="en">Customer</span><span lang="fr">Client</span></th><th scope="col"><span lang="en">Status</span><span lang="fr">Statut</span></th><th scope="col"><span lang="en">Total</span><span lang="fr">Total</span></th></tr></thead><tbody><tr><td class="key">1041</td><td>Entrepôt Exemple</td><td><span lang="en">Completed</span><span lang="fr">Terminé</span></td><td><span lang="en">2,140.00</span><span lang="fr">2&nbsp;140,00</span></td></tr><tr><td class="key">1042</td><td>Boulangerie Démo</td><td><span lang="en">Completed</span><span lang="fr">Terminé</span></td><td><span lang="en">185.00</span><span lang="fr">185,00</span></td></tr></tbody></table></div>
 <div class="drop">
-<label for="jobs-file"><span lang="en">Jobs done (job or work order app)</span><span lang="fr">Travaux terminés (application de gestion des travaux)</span></label>
-<p class="hint"><span lang="en">Drop the file here, or click to choose it</span><span lang="fr">Déposez le fichier ici ou cliquez pour le choisir</span></p>
-<input type="file" id="jobs-file" accept=".csv,.txt,text/csv">
+<label for="jobs-file"><span lang="en">Drop your Excel or CSV file here</span><span lang="fr">Déposez votre fichier Excel ou CSV ici</span></label>
+<p class="hint"><span lang="en">or click to choose it</span><span lang="fr">ou cliquez pour le choisir</span></p>
+<input type="file" id="jobs-file" accept=".xlsx,.xlsm,.csv,.tsv,.txt">
 <p class="status" id="jobs-status" role="status"></p>
 </div>
+<div id="jobs-sheet-field" hidden>
+<label for="jobs-sheet"><span lang="en">Sheet to use</span><span lang="fr">Feuille à utiliser</span></label>
+<select id="jobs-sheet"></select>
+</div>
+<details>
+<summary><span lang="en">Or paste the rows from a spreadsheet</span><span lang="fr">Ou coller les lignes d'un tableur</span></summary>
+<label for="jobs-paste"><span lang="en">Copy the cells, headers included, and paste them here</span><span lang="fr">Copiez les cellules, en-têtes compris, et collez-les ici</span></label>
+<textarea id="jobs-paste" rows="5" spellcheck="false"></textarea>
+<p><button type="button" class="secondary" id="jobs-paste-use"><span lang="en">Use these rows</span><span lang="fr">Utiliser ces lignes</span></button></p>
+</details>
+<details>
+<summary><span lang="en">Where do I find this file?</span><span lang="fr">Où trouver ce fichier?</span></summary>
+<dl>
+<dt>Jobber</dt><dd><span lang="en">Insights, Reports, One-off jobs (or Recurring jobs), then export with all columns. Jobber emails you the CSV file.</span><span lang="fr">Insights, Reports, One-off jobs (ou Recurring jobs), puis exportez avec toutes les colonnes. Jobber vous envoie le fichier CSV par courriel.</span></dd>
+<dt>Housecall Pro</dt><dd><span lang="en">Jobs, Actions, Export, Send file. The CSV file arrives by email.</span><span lang="fr">Jobs, Actions, Export, Send file. Le fichier CSV arrive par courriel.</span></dd>
+<dt><span lang="en">A spreadsheet or a paper log</span><span lang="fr">Un tableur ou un registre papier</span></dt><dd><span lang="en">Use the Excel file as it is. From paper, type one job per row with its number and amount.</span><span lang="fr">Utilisez le fichier Excel tel quel. À partir du papier, entrez un travail par ligne avec son numéro et son montant.</span></dd>
+<dt><span lang="en">Another app</span><span lang="fr">Une autre application</span></dt><dd><span lang="en">Look for Export or Download on the list of jobs or work orders.</span><span lang="fr">Cherchez Exporter ou Télécharger dans la liste des travaux ou des bons de travail.</span></dd>
+</dl>
+</details>
+</div>
+<div class="source">
+<h3><span lang="en">Invoices sent</span><span lang="fr">Factures envoyées</span></h3>
+<p class="need"><span lang="en">Must have: the column where the job number is written.</span><span lang="fr">Obligatoire : la colonne où le numéro de travail est écrit.</span></p>
+<p class="note"><span lang="en">Helpful: invoice number, amount.</span><span lang="fr">Utile : numéro de facture, montant.</span></p>
+<div class="scroll"><table class="mini"><caption><span lang="en">Looks something like this</span><span lang="fr">Ressemble à ceci</span></caption><thead><tr><th scope="col"><span lang="en">Invoice</span><span lang="fr">Facture</span></th><th scope="col" class="key"><span lang="en">Description</span><span lang="fr">Description</span></th><th scope="col"><span lang="en">Amount</span><span lang="fr">Montant</span></th></tr></thead><tbody><tr><td>F-2204</td><td class="key"><span lang="en">Job <mark>1041</mark>, dock repair</span><span lang="fr">Travail <mark>1041</mark>, réparation du quai</span></td><td><span lang="en">2,140.00</span><span lang="fr">2&nbsp;140,00</span></td></tr><tr><td>F-2209</td><td class="key"><span lang="en">Parts only</span><span lang="fr">Pièces seulement</span></td><td><span lang="en">95.00</span><span lang="fr">95,00</span></td></tr></tbody></table></div>
 <div class="drop">
-<label for="invoices-file"><span lang="en">Invoices (accounting software)</span><span lang="fr">Factures (logiciel comptable)</span></label>
-<p class="hint"><span lang="en">Drop the file here, or click to choose it</span><span lang="fr">Déposez le fichier ici ou cliquez pour le choisir</span></p>
-<input type="file" id="invoices-file" accept=".csv,.txt,text/csv">
+<label for="invoices-file"><span lang="en">Drop your Excel or CSV file here</span><span lang="fr">Déposez votre fichier Excel ou CSV ici</span></label>
+<p class="hint"><span lang="en">or click to choose it</span><span lang="fr">ou cliquez pour le choisir</span></p>
+<input type="file" id="invoices-file" accept=".xlsx,.xlsm,.csv,.tsv,.txt">
 <p class="status" id="invoices-status" role="status"></p>
 </div>
+<div id="invoices-sheet-field" hidden>
+<label for="invoices-sheet"><span lang="en">Sheet to use</span><span lang="fr">Feuille à utiliser</span></label>
+<select id="invoices-sheet"></select>
 </div>
-<p><button type="button" class="secondary" id="sample"><span lang="en">Try it with sample files</span><span lang="fr">Essayer avec des fichiers d'exemple</span></button></p>
+<details>
+<summary><span lang="en">Or paste the rows from a spreadsheet</span><span lang="fr">Ou coller les lignes d'un tableur</span></summary>
+<label for="invoices-paste"><span lang="en">Copy the cells, headers included, and paste them here</span><span lang="fr">Copiez les cellules, en-têtes compris, et collez-les ici</span></label>
+<textarea id="invoices-paste" rows="5" spellcheck="false"></textarea>
+<p><button type="button" class="secondary" id="invoices-paste-use"><span lang="en">Use these rows</span><span lang="fr">Utiliser ces lignes</span></button></p>
+</details>
+<details>
+<summary><span lang="en">Where do I find this file?</span><span lang="fr">Où trouver ce fichier?</span></summary>
+<dl>
+<dt>QuickBooks Online</dt><dd><span lang="en">Reports, Invoice List, then Export to Excel. Customize the report first so it shows the column where you write the job number, such as the memo.</span><span lang="fr">Rapports, liste des factures (Invoice List), puis Exporter vers Excel. Personnalisez d'abord le rapport pour afficher la colonne où vous écrivez le numéro de travail, comme la note.</span></dd>
+<dt>Wave</dt><dd><span lang="en">Settings, Data export. The files arrive by email.</span><span lang="fr">Settings, Data export. Les fichiers arrivent par courriel.</span></dd>
+<dt><span lang="en">Another program</span><span lang="fr">Un autre logiciel</span></dt><dd><span lang="en">Look for a list or report of invoices that shows the memo, description or reference, then Export.</span><span lang="fr">Cherchez une liste ou un rapport de factures qui montre la note, la description ou la référence, puis Exporter.</span></dd>
+</dl>
+</details>
+</div>
+</div>
+<p class="next" id="next" role="status"></p>
 </section>
 
-<section class="card" id="columns" aria-labelledby="step2" hidden>
-<h2 id="step2"><span lang="en">2. Check the columns</span><span lang="fr">2. Vérifiez les colonnes</span></h2>
-<div class="files">
-<fieldset>
-<legend><span lang="en">Jobs file</span><span lang="fr">Fichier des travaux</span></legend>
-<label for="job-ref"><span lang="en">Job or work order number</span><span lang="fr">Numéro du bon de travail</span></label>
-<select id="job-ref"></select>
-<label for="job-customer"><span lang="en">Customer (optional)</span><span lang="fr">Client (facultatif)</span></label>
-<select id="job-customer"></select>
-<label for="job-date"><span lang="en">Date (optional)</span><span lang="fr">Date (facultatif)</span></label>
-<select id="job-date"></select>
-<label for="job-amount"><span lang="en">Amount (optional)</span><span lang="fr">Montant (facultatif)</span></label>
-<select id="job-amount"></select>
-</fieldset>
-<fieldset>
-<legend><span lang="en">Invoices file</span><span lang="fr">Fichier des factures</span></legend>
-<label for="invoice-ref"><span lang="en">Column that holds the job number</span><span lang="fr">Colonne qui contient le numéro de travail</span></label>
-<select id="invoice-ref"></select>
-<label class="check"><input type="checkbox" id="search-text" checked> <span lang="en">The number can be inside a sentence (memo or description)</span><span lang="fr">Le numéro peut être dans une phrase (note ou description)</span></label>
-<label for="invoice-number"><span lang="en">Invoice number (optional)</span><span lang="fr">Numéro de facture (facultatif)</span></label>
-<select id="invoice-number"></select>
-<label for="invoice-amount"><span lang="en">Amount (optional)</span><span lang="fr">Montant (facultatif)</span></label>
-<select id="invoice-amount"></select>
-</fieldset>
-</div>
-</section>
-
-<section class="card" id="results" aria-labelledby="step3" hidden>
-<h2 id="step3"><span lang="en">3. Jobs with no invoice</span><span lang="fr">3. Travaux sans facture</span></h2>
+<section class="card" id="results" aria-labelledby="result-title" tabindex="-1" hidden>
+<h2 id="result-title"><span lang="en">Your result</span><span lang="fr">Votre résultat</span></h2>
+<p class="example" id="example-note" hidden><span lang="en">This is an example with made-up jobs and invoices.</span><span lang="fr">Ceci est un exemple avec des travaux et des factures fictifs.</span> <button type="button" class="secondary" id="clear"><span lang="en">Clear it and use my own lists</span><span lang="fr">L'effacer et utiliser mes listes</span></button></p>
+<p class="warning" id="warning" role="status" hidden></p>
 <div class="panel">
 <p class="headline-label"><span lang="en">Never billed</span><span lang="fr">Jamais facturé</span></p>
 <p class="headline" id="headline"></p>
 <progress id="share" value="0" max="1" aria-hidden="true"></progress>
 <p class="summary" id="summary" aria-live="polite"></p>
 </div>
-<p><button type="button" id="download-unbilled"><span lang="en">Download the list (CSV)</span><span lang="fr">Télécharger la liste (CSV)</span></button></p>
+<details class="columns" id="columns">
+<summary><span id="columns-summary"></span> <span class="change"><span lang="en">Change</span><span lang="fr">Modifier</span></span></summary>
+<div class="files">
+<fieldset>
+<legend><span lang="en">In your jobs</span><span lang="fr">Dans vos travaux</span></legend>
+<label for="job-ref"><span lang="en">Job or work order number</span><span lang="fr">Numéro du travail ou du bon de travail</span></label>
+<select id="job-ref"></select>
+<label for="job-amount"><span lang="en">Amount (optional)</span><span lang="fr">Montant (facultatif)</span></label>
+<select id="job-amount"></select>
+<label for="job-customer"><span lang="en">Customer (optional)</span><span lang="fr">Client (facultatif)</span></label>
+<select id="job-customer"></select>
+<label for="job-date"><span lang="en">Date (optional)</span><span lang="fr">Date (facultatif)</span></label>
+<select id="job-date"></select>
+<label for="job-status"><span lang="en">Status (optional)</span><span lang="fr">Statut (facultatif)</span></label>
+<select id="job-status"></select>
+<div id="statuses" role="group" aria-labelledby="statuses-label" hidden>
+<p id="statuses-label" class="group-label"><span lang="en">Statuses that mean the work is done</span><span lang="fr">Statuts qui signifient que le travail est terminé</span></p>
+<div id="status-list"></div>
+</div>
+</fieldset>
+<fieldset>
+<legend><span lang="en">In your invoices</span><span lang="fr">Dans vos factures</span></legend>
+<label for="invoice-ref"><span lang="en">Column where the job number is written</span><span lang="fr">Colonne où le numéro de travail est écrit</span></label>
+<select id="invoice-ref"></select>
+<label class="check"><input type="checkbox" id="search-text" checked> <span lang="en">The number can be inside a sentence (memo or description)</span><span lang="fr">Le numéro peut être dans une phrase (note ou description)</span></label>
+<label for="invoice-amount"><span lang="en">Amount (optional)</span><span lang="fr">Montant (facultatif)</span></label>
+<select id="invoice-amount"></select>
+<label for="invoice-number"><span lang="en">Invoice number (optional)</span><span lang="fr">Numéro de facture (facultatif)</span></label>
+<select id="invoice-number"></select>
+</fieldset>
+</div>
+</details>
+
+<section id="unbilled" aria-labelledby="unbilled-title">
+<h3 id="unbilled-title"><span lang="en">Jobs with no invoice</span><span lang="fr">Travaux sans facture</span></h3>
+<p class="note"><span lang="en">Largest amounts first. Before you send an invoice, check the job wasn't billed under another number.</span><span lang="fr">Les plus gros montants d'abord. Avant d'envoyer une facture, vérifiez que le travail n'a pas été facturé sous un autre numéro.</span></p>
 <div class="scroll" id="unbilled-table"></div>
-<h3><span lang="en">Invoices that match no job</span><span lang="fr">Factures sans travail correspondant</span></h3>
+<p><button type="button" id="download-unbilled"><span lang="en">Download the list (CSV)</span><span lang="fr">Télécharger la liste (CSV)</span></button></p>
+</section>
+
+<section id="short" aria-labelledby="short-title">
+<h3 id="short-title"><span lang="en">Jobs billed for less than their amount</span><span lang="fr">Travaux facturés pour moins que leur montant</span></h3>
+<p class="note"><span lang="en">A deposit, a discount or taxes counted on one side only can explain a gap.</span><span lang="fr">Un acompte, un rabais ou des taxes comptées d'un seul côté peuvent expliquer un écart.</span></p>
+<div class="scroll" id="short-table"></div>
+</section>
+
+<section id="orphans" aria-labelledby="orphans-title">
+<h3 id="orphans-title"><span lang="en">Invoices that match no job</span><span lang="fr">Factures sans travail correspondant</span></h3>
 <p class="note" id="orphan-summary"></p>
-<p><button type="button" class="secondary" id="download-orphans"><span lang="en">Download these invoices (CSV)</span><span lang="fr">Télécharger ces factures (CSV)</span></button></p>
 <div class="scroll" id="orphan-table"></div>
+<p><button type="button" class="secondary" id="download-orphans"><span lang="en">Download these invoices (CSV)</span><span lang="fr">Télécharger ces factures (CSV)</span></button></p>
+</section>
 </section>
 </div>
 </main>
 <footer>
 <div class="wrap">
-<p class="cta"><span lang="en">Need it adapted to your systems? <a href="https://calendly.com/sjnsols/30-minute-intro-call?utm_source=labs&amp;utm_medium=tool&amp;utm_campaign=revenue-leak-finder">Book a free 30-minute call</a> with <a href="https://sjnsols.com/?utm_source=labs&amp;utm_medium=tool&amp;utm_campaign=revenue-leak-finder">SJN Solutions</a>.</span><span lang="fr">Besoin d'une version adaptée à vos systèmes? <a href="https://calendly.com/sjnsols/30-minute-intro-call?utm_source=labs&amp;utm_medium=tool&amp;utm_campaign=revenue-leak-finder">Réservez un appel gratuit de 30 minutes</a> avec <a href="https://sjnsols.com/?utm_source=labs&amp;utm_medium=tool&amp;utm_campaign=revenue-leak-finder">Solutions SJN</a>.</span></p>
+<p class="cta"><span lang="en">Tired of checking by hand? We can connect your job app and your accounting so every finished job gets its invoice. <a href="https://calendly.com/sjnsols/30-minute-intro-call?utm_source=labs&amp;utm_medium=tool&amp;utm_campaign=revenue-leak-finder">Book a free 30-minute call</a> with <a href="https://sjnsols.com/?utm_source=labs&amp;utm_medium=tool&amp;utm_campaign=revenue-leak-finder">SJN Solutions</a>.</span><span lang="fr">Assez de vérifier à la main? Nous pouvons relier votre application de travaux et votre comptabilité pour que chaque travail terminé ait sa facture. <a href="https://calendly.com/sjnsols/30-minute-intro-call?utm_source=labs&amp;utm_medium=tool&amp;utm_campaign=revenue-leak-finder">Réservez un appel gratuit de 30 minutes</a> avec <a href="https://sjnsols.com/?utm_source=labs&amp;utm_medium=tool&amp;utm_campaign=revenue-leak-finder">Solutions SJN</a>.</span></p>
 <p><span lang="en"><a href="https://github.com/sjnsols/open-tools/tree/main/site/revenue-leak-finder">Source on GitHub</a> (MIT)</span><span lang="fr"><a href="https://github.com/sjnsols/open-tools/tree/main/site/revenue-leak-finder">Code sur GitHub</a> (MIT)</span></p>
 </div>
 </footer>
