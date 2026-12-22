@@ -1,6 +1,7 @@
 // Reading Excel workbooks (.xlsx) with what the browser already has: an .xlsx file is a zip of XML files.
 // Only cell values are read. Formulas, macros and links in the file are never run or followed.
 import { MAX_ROWS } from './table.js';
+import { all, parseXml } from './xml.js';
 
 /** Most unpacked data read from one file, so a tiny file that unpacks to gigabytes can't freeze the tab. */
 const MAX_UNPACKED = 80 * 1024 * 1024;
@@ -8,6 +9,7 @@ const MAX_UNPACKED = 80 * 1024 * 1024;
 const MAX_COLUMNS = 16_384;
 
 /**
+ * @typedef {import('./xml.js').Node} Node
  * @typedef {{ method: number, start: number, size: number }} Entry a file inside the zip
  * @typedef {{ name: string, records: string[][] }} Sheet
  */
@@ -40,23 +42,26 @@ export async function readWorkbook(bytes) {
   if (!workbook) throw new Error('not-excel');
   const links = await xml('xl/_rels/workbook.xml.rels');
   const targets = new Map(
-    all(links, 'Relationship').map((link) => [link.getAttribute('Id'), link.getAttribute('Target') ?? '']),
+    all(links, 'Relationship').map((link) => [
+      link.attributes.get('Id') ?? '',
+      link.attributes.get('Target') ?? '',
+    ]),
   );
   const strings = all(await xml('xl/sharedStrings.xml'), 'si').map(textOf);
   const dateStyles = findDateStyles(await xml('xl/styles.xml'));
   const from1904 = all(workbook, 'workbookPr').some((node) =>
-    ['1', 'true'].includes(node.getAttribute('date1904') ?? ''),
+    ['1', 'true'].includes(node.attributes.get('date1904') ?? ''),
   );
 
   /** @type {Sheet[]} */
   const sheets = [];
   for (const node of all(workbook, 'sheet')) {
-    if ((node.getAttribute('state') ?? 'visible') !== 'visible') continue;
-    const id = [...node.attributes].find((attribute) => attribute.localName === 'id')?.value ?? '';
+    if ((node.attributes.get('state') ?? 'visible') !== 'visible') continue;
+    const id = node.attributes.get('id') ?? '';
     const target = targets.get(id) ?? '';
     const sheet = await xml(target.startsWith('/') ? target.slice(1) : `xl/${target}`);
     const records = readRows(sheet, strings, dateStyles, from1904);
-    if (records.length > 1) sheets.push({ name: node.getAttribute('name') ?? '', records });
+    if (records.length > 1) sheets.push({ name: node.attributes.get('name') ?? '', records });
   }
   return sheets;
 }
@@ -127,54 +132,37 @@ async function unpack(bytes, entry, budget) {
   return out;
 }
 
-/** @param {string} text */
-function parseXml(text) {
-  // Excel never writes a DOCTYPE; one could define entities that grow without end.
-  if (text.includes('<!DOCTYPE')) throw new Error('not-excel');
-  const doc = new DOMParser().parseFromString(text, 'application/xml');
-  if (doc.getElementsByTagName('parsererror').length > 0) throw new Error('not-excel');
-  return doc;
-}
-
-/**
- * Elements by name, whatever prefix the program that wrote the file used.
- * @param {Document | Element | null} node
- * @param {string} name
- * @returns {Element[]}
- */
-const all = (node, name) => (node ? [...node.getElementsByTagNameNS('*', name)] : []);
-
-/** Text of a cell, without the phonetic hints Japanese files carry. @param {Element} node */
+/** Text of a cell, without the phonetic hints Japanese files carry. @param {Node} node */
 const textOf = (node) =>
   all(node, 't')
-    .filter((t) => t.parentElement?.localName !== 'rPh')
-    .map((t) => t.textContent ?? '')
+    .filter((t) => t.parent?.name !== 'rPh')
+    .map((t) => t.text)
     .join('');
 
 /**
  * Excel stores a date as a day count; only the cell's style says it is a date.
- * @param {Document | null} styles
+ * @param {Node | null} styles
  * @returns {Set<number>} the style numbers that show a date
  */
 function findDateStyles(styles) {
   const custom = new Set(
     all(styles, 'numFmt')
       .filter((format) =>
-        /[ymd]/i.test((format.getAttribute('formatCode') ?? '').replace(/"[^"]*"|\[[^\]]*\]|\\./g, '')),
+        /[ymd]/i.test((format.attributes.get('formatCode') ?? '').replace(/"[^"]*"|\[[^\]]*\]|\\./g, '')),
       )
-      .map((format) => Number(format.getAttribute('numFmtId'))),
+      .map((format) => Number(format.attributes.get('numFmtId'))),
   );
   /** @type {Set<number>} */
   const found = new Set();
-  all(all(styles, 'cellXfs')[0] ?? null, 'xf').forEach((style, index) => {
-    const format = Number(style.getAttribute('numFmtId'));
+  all(all(styles, 'cellXfs')[0], 'xf').forEach((style, index) => {
+    const format = Number(style.attributes.get('numFmtId'));
     if ((format >= 14 && format <= 17) || format === 22 || custom.has(format)) found.add(index);
   });
   return found;
 }
 
 /**
- * @param {Document | null} sheet
+ * @param {Node | null} sheet
  * @param {string[]} strings
  * @param {Set<number>} dateStyles
  * @param {boolean} from1904 older Mac workbooks count days from 1904
@@ -187,7 +175,7 @@ function readRows(sheet, strings, dateStyles, from1904) {
     /** @type {string[]} */
     const record = [];
     for (const cell of row.children) {
-      const column = columnIndex(cell.getAttribute('r')) ?? record.length;
+      const column = columnIndex(cell.attributes.get('r')) ?? record.length;
       if (column >= MAX_COLUMNS) throw new Error('not-excel');
       while (record.length < column) record.push('');
       record[column] = cellText(cell, strings, dateStyles, from1904);
@@ -198,7 +186,7 @@ function readRows(sheet, strings, dateStyles, from1904) {
   return records;
 }
 
-/** "C7" → 2. @param {string | null} reference */
+/** "C7" → 2. @param {string | undefined} reference */
 function columnIndex(reference) {
   const letters = /^[A-Z]{1,3}/.exec(reference ?? '')?.[0];
   if (!letters) return null;
@@ -206,20 +194,20 @@ function columnIndex(reference) {
 }
 
 /**
- * @param {Element} cell
+ * @param {Node} cell
  * @param {string[]} strings
  * @param {Set<number>} dateStyles
  * @param {boolean} from1904
  */
 function cellText(cell, strings, dateStyles, from1904) {
-  const type = cell.getAttribute('t');
+  const type = cell.attributes.get('t');
   if (type === 'inlineStr') return textOf(cell);
-  const value = all(cell, 'v')[0]?.textContent ?? '';
+  const value = all(cell, 'v')[0]?.text ?? '';
   if (type === 's') return strings[Number(value)] ?? '';
-  if ((type !== null && type !== 'n') || value === '') return value;
+  if ((type !== undefined && type !== 'n') || value === '') return value;
   const number = Number(value);
   if (!Number.isFinite(number)) return value;
-  if (dateStyles.has(Number(cell.getAttribute('s') ?? 0))) {
+  if (dateStyles.has(Number(cell.attributes.get('s') ?? 0))) {
     const days = Math.floor(number) - (from1904 ? 24_107 : 25_569);
     const date = new Date(days * 86_400_000);
     return Number.isNaN(date.getTime()) ? value : date.toISOString().slice(0, 10);

@@ -406,3 +406,31 @@ test('billed-for-less rules', async ({ page }) => {
     unknownStatuses: ['X', 'Y'],
   });
 });
+
+test('the XML reader handles prefixes, entities and quotes, and refuses broken files', async ({ page }) => {
+  await page.goto(PAGE);
+  const out = await page.evaluate(async () => {
+    const { all, parseXml } = await import('/revenue-leak-finder/xml.js');
+    const doc = parseXml(
+      `<?xml version="1.0"?><!-- <x> --><x:a><x:b n="1 > 0" r:id='q&quot;'>caf&#233; &amp;lt; &#x41;</x:b><b/><![CDATA[<raw>]]></x:a>`,
+    );
+    const refused = (/** @type {string} */ text) => {
+      try {
+        parseXml(text);
+        return false;
+      } catch {
+        return true;
+      }
+    };
+    return {
+      b: all(doc, 'b').map((node) => [node.text, ...node.attributes.entries()]),
+      cdata: all(doc, 'a')[0].text,
+      refused: ['', 'text', '<a>', '</a>', '<a', '<a b="1>', '<a b=1/>', '<!DOCTYPE a><a/>', '<!-- '].map(
+        refused,
+      ),
+    };
+  });
+  expect(out.b).toEqual([['café &lt; A', ['n', '1 > 0'], ['id', 'q"']], ['']]);
+  expect(out.cdata).toBe('<raw>');
+  expect(out.refused).toEqual(Array(9).fill(true));
+});
