@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; style-src 'self'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clean up a Canadian contact list · Nettoyer une liste de contacts</title>
+<meta name="description" content="Fix postal codes, phones, provinces, Québec city names and broken accents in an Excel or CSV contact list, and check NEQ, GST and QST numbers. Free, in your browser.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../hub.css?v=d2d38579">
+<link rel="stylesheet" href="../revenue-leak-finder/tool.css?v=c5fb747d">
+<link rel="stylesheet" href="tool.css?v=eda93001">
+<script src="../lang.js?v=54fa066b"></script>
+<script type="module" src="app.js?v=ee1eedd3"></script>
+</head>
+<body>
+<header class="wrap bar">
+<a class="logo" href="../"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="var(--wire)" stroke-width="4.5" stroke-linecap="round"><path d="M5 9 C17 9 17 24 29 24"/><path d="M5 24 L29 24"/><path d="M5 39 C17 39 17 24 29 24"/></g><rect x="28" y="15" width="18" height="18" rx="5" fill="var(--hub)"/></svg><span><span lang="en">SJN open tools</span><span lang="fr">Outils libres SJN</span></span></a>
+<button class="lang" type="button" id="lang"><span lang="en">Français</span><span lang="fr">English</span></button>
+</header>
+<main>
+<div class="band">
+<div class="wrap">
+<div>
+<p class="crumb"><a href="../"><span lang="en">All tools</span><span lang="fr">Tous les outils</span></a></p>
+<h1><span lang="en">Clean up a Canadian contact list</span><span lang="fr">Nettoyez une liste de contacts canadienne</span></h1>
+<p class="lead"><span lang="en">Postal codes, phones, provinces, city names and accents, all written the same way. NEQ, GST and QST numbers checked. Possible duplicates found.</span><span lang="fr">Codes postaux, téléphones, provinces, villes et accents, tous écrits de la même façon. Numéros NEQ, TPS et TVQ vérifiés. Doublons possibles repérés.</span></p>
+<p class="actions"><button type="button" id="sample"><span lang="en">See an example</span><span lang="fr">Voir un exemple</span></button> <a href="#start"><span lang="en">Use my own list</span><span lang="fr">Utiliser ma liste</span></a></p>
+</div>
+<svg class="art" viewBox="-2 0 464 280" aria-hidden="true"><text x="0" y="18" class="soft" text-anchor="start" lang="en">As typed</text><text x="0" y="18" class="soft" text-anchor="start" lang="fr">Tel que saisi</text><text x="460" y="18" class="soft" text-anchor="end" lang="en">As it should be</text><text x="460" y="18" class="soft" text-anchor="end" lang="fr">Comme il se doit</text><rect class="in" x="0" y="34" width="150" height="46" rx="6"/><text x="14" y="62" class="" text-anchor="start">h2x1y4</text><rect class="out" x="310" y="34" width="150" height="46" rx="6"/><text x="326" y="62" class="" text-anchor="start">H2X 1Y4</text><rect class="in" x="0" y="96" width="150" height="46" rx="6"/><text x="14" y="124" class="" text-anchor="start">(514)5550123</text><rect class="out" x="310" y="96" width="150" height="46" rx="6"/><text x="326" y="124" class="" text-anchor="start">514-555-0123</text><rect class="in" x="0" y="158" width="150" height="46" rx="6"/><text x="14" y="186" class="" text-anchor="start">MontrÃ©al</text><rect class="out" x="310" y="158" width="150" height="46" rx="6"/><text x="326" y="186" class="" text-anchor="start">Montréal</text><rect class="in" x="0" y="220" width="150" height="46" rx="6"/><text x="14" y="248" class="" text-anchor="start">P.Q.</text><rect class="out" x="310" y="220" width="150" height="46" rx="6"/><text x="326" y="248" class="" text-anchor="start">QC</text><path class="wire" d="M150 57C186 57 176 132 206 132M150 119C176 119 180 142 206 142M150 181C176 181 180 158 206 158M150 243C186 243 176 168 206 168M254 132C284 132 274 57 310 57M254 142C280 142 284 119 310 119M254 158C280 158 284 181 310 181M254 168C284 168 274 243 310 243"/><rect class="hub" x="204" y="124" width="52" height="52" rx="10"/><path fill="none" stroke="var(--hub-ink)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M218 150l8 8 16-18"/></svg>
+</div>
+</div>
+<div class="wrap">
+<section class="card" aria-labelledby="how">
+<h2 id="how"><span lang="en">How it works</span><span lang="fr">Comment ça marche</span></h2>
+<ol class="steps">
+<li><h3><span lang="en">Add your list</span><span lang="fr">Ajoutez votre liste</span></h3><p><span lang="en">An export from your CRM, accounting software or mailing tool, or your own Excel file. Any columns, in any order.</span><span lang="fr">Une exportation de votre CRM, de votre logiciel comptable ou de votre outil d'envoi, ou votre propre fichier Excel. Peu importe les colonnes et leur ordre.</span></p></li>
+<li><h3><span lang="en">See what changed</span><span lang="fr">Voyez ce qui a changé</span></h3><p><span lang="en">Safe fixes are done for you and listed one by one. Doubtful cells are left as they are and pointed out.</span><span lang="fr">Les corrections sûres sont faites et listées une à une. Les cellules douteuses restent telles quelles et vous sont signalées.</span></p></li>
+<li><h3><span lang="en">Download the clean list</span><span lang="fr">Téléchargez la liste nettoyée</span></h3><p><span lang="en">Same rows, same columns, ready to import. Two columns are added at the end: what to check, and possible duplicates.</span><span lang="fr">Mêmes lignes, mêmes colonnes, prête à importer. Deux colonnes s'ajoutent à la fin : quoi vérifier et les doublons possibles.</span></p></li>
+</ol>
+<div class="fit">
+<p><span lang="en"><strong>Useful when</strong> you move to a new CRM or accounting system, merge two lists, or prepare a mailing.</span><span lang="fr"><strong>Utile quand</strong> vous changez de CRM ou de logiciel comptable, fusionnez deux listes ou préparez un envoi.</span></p>
+<p><span lang="en"><strong>Nothing changes in silence:</strong> every fix is listed, before and after. Your original file is never touched.</span><span lang="fr"><strong>Rien ne change en silence :</strong> chaque correction est listée, avant et après. Votre fichier d'origine reste intact.</span></p>
+<p><span lang="en"><strong>Private:</strong> your list is read by your browser and never leaves your computer. No account.</span><span lang="fr"><strong>Privé :</strong> votre liste est lue par votre navigateur et ne quitte jamais votre ordinateur. Aucun compte.</span></p>
+</div>
+</section>
+
+<section class="card" aria-labelledby="start">
+<h2 id="start"><span lang="en">Add your list</span><span lang="fr">Ajoutez votre liste</span></h2>
+<div class="files">
+<div class="source">
+<p class="need"><span lang="en">One row per contact, with at least one of the columns named in “What it fixes”.</span><span lang="fr">Une ligne par contact, avec au moins une des colonnes de « Ce que l'outil corrige ».</span></p>
+<p class="note"><span lang="en">Excel (.xlsx) or CSV. Column names can be in English or French; other columns are kept as they are.</span><span lang="fr">Excel (.xlsx) ou CSV. Les noms de colonnes peuvent être en français ou en anglais; les autres colonnes sont conservées telles quelles.</span></p>
+<div class="drop">
+<label for="list-file"><span lang="en">Drop your Excel or CSV file here</span><span lang="fr">Déposez votre fichier Excel ou CSV ici</span></label>
+<p class="hint"><span lang="en">or click to choose it</span><span lang="fr">ou cliquez pour le choisir</span></p>
+<input type="file" id="list-file" accept=".xlsx,.xlsm,.csv,.tsv,.txt">
+<p class="status" id="list-status" role="status"></p>
+</div>
+<div id="list-sheet-field" hidden>
+<label for="list-sheet"><span lang="en">Sheet to use</span><span lang="fr">Feuille à utiliser</span></label>
+<select id="list-sheet"></select>
+</div>
+<details>
+<summary><span lang="en">Or paste the rows from a spreadsheet</span><span lang="fr">Ou coller les lignes d'un tableur</span></summary>
+<label for="list-paste"><span lang="en">Copy the cells, column names included, and paste them here</span><span lang="fr">Copiez les cellules, noms de colonnes compris, et collez-les ici</span></label>
+<textarea id="list-paste" rows="5" spellcheck="false"></textarea>
+<p><button type="button" class="secondary" id="list-paste-use"><span lang="en">Use these rows</span><span lang="fr">Utiliser ces lignes</span></button></p>
+</details>
+<details>
+<summary><span lang="en">Where do I find this file?</span><span lang="fr">Où trouver ce fichier?</span></summary>
+<p><span lang="en">In your CRM, accounting or mailing tool, open the list of customers, contacts or suppliers and look for Export or Download. Choose Excel or CSV. An Excel file you keep by hand works as it is.</span><span lang="fr">Dans votre CRM, votre logiciel comptable ou votre outil d'envoi, ouvrez la liste des clients, des contacts ou des fournisseurs et cherchez Exporter ou Télécharger. Choisissez Excel ou CSV. Un fichier Excel tenu à la main fonctionne tel quel.</span></p>
+</details>
+</div>
+<div class="source">
+<div class="scroll"><table class="what"><caption><span lang="en">What it fixes</span><span lang="fr">Ce que l'outil corrige</span></caption><thead><tr><th scope="col"><span lang="en">Column</span><span lang="fr">Colonne</span></th><th scope="col"><span lang="en">Before</span><span lang="fr">Avant</span></th><th scope="col"><span lang="en">After</span><span lang="fr">Après</span></th></tr></thead><tbody><tr><th scope="row"><span lang="en">Postal codes</span><span lang="fr">Codes postaux</span></th><td class="was">h2x1y4</td><td>H2X 1Y4</td></tr><tr><th scope="row"><span lang="en">Phones</span><span lang="fr">Téléphones</span></th><td class="was">(514)5550123</td><td>514-555-0123</td></tr><tr><th scope="row">Provinces</th><td class="was">Qué., C.-B.</td><td>QC, BC</td></tr><tr><th scope="row"><span lang="en">Cities</span><span lang="fr">Villes</span></th><td class="was">st-jerome</td><td>Saint-Jérôme</td></tr><tr><th scope="row"><span lang="en">Broken accents</span><span lang="fr">Accents brisés</span></th><td class="was">MontrÃ©al</td><td>Montréal</td></tr><tr><th scope="row"><span lang="en">Emails</span><span lang="fr">Courriels</span></th><td class="was">Ana@Example.ca</td><td>ana@example.ca</td></tr><tr><th scope="row"><span lang="en">GST, QST</span><span lang="fr">TPS, TVQ</span></th><td class="was">123456782rt0001</td><td>123456782 RT0001</td></tr><tr><th scope="row">NEQ</th><td class="was">11 0000 0009</td><td>1100000009</td></tr></tbody></table></div>
+</div>
+</div>
+</section>
+
+<section class="card" id="results" aria-labelledby="result-title" tabindex="-1" hidden>
+<h2 id="result-title"><span lang="en">Your clean list</span><span lang="fr">Votre liste nettoyée</span></h2>
+<p class="example" id="example-note" hidden><span lang="en">This is an example with made-up contacts.</span><span lang="fr">Ceci est un exemple avec des contacts fictifs.</span> <button type="button" class="secondary" id="clear"><span lang="en">Clear it and use my own list</span><span lang="fr">L'effacer et utiliser ma liste</span></button></p>
+<p class="warning" id="warning" role="status" hidden></p>
+<div class="panel">
+<p class="headline-label"><span lang="en">Fixed</span><span lang="fr">Corrigé</span></p>
+<p class="headline" id="headline"></p>
+<p class="summary" id="summary" aria-live="polite"></p>
+<p class="get"><button type="button" id="download-list"><span lang="en">Download the cleaned list (CSV)</span><span lang="fr">Télécharger la liste nettoyée (CSV)</span></button></p>
+</div>
+<div class="tally" id="tally"></div>
+<details class="columns" id="columns">
+<summary><span id="columns-summary"></span> <span class="change"><span lang="en">Change</span><span lang="fr">Modifier</span></span></summary>
+<div class="picks" id="picks"></div>
+</details>
+<fieldset class="formats">
+<legend><span lang="en">How to write them</span><span lang="fr">Comment les écrire</span></legend>
+<div><label for="phone-format"><span lang="en">Phone numbers</span><span lang="fr">Téléphones</span></label>
+<select id="phone-format"><option>514-555-0123</option><option>514 555-0123</option><option>(514) 555-0123</option><option>5145550123</option></select></div>
+<div><label for="province-format"><span lang="en">Provinces</span><span lang="fr">Provinces</span></label>
+<select id="province-format"><option value="code">QC, ON, BC</option><option value="en">Quebec, Ontario, British Columbia</option><option value="fr">Québec, Ontario, Colombie-Britannique</option></select></div>
+<label class="check"><input type="checkbox" id="drop-copies" checked> <span lang="en">Remove rows that are exact copies of another</span><span lang="fr">Retirer les lignes qui sont la copie exacte d'une autre</span></label>
+</fieldset>
+
+<section id="checks" aria-labelledby="checks-title">
+<h3 id="checks-title"><span lang="en">Cells only you can fix</span><span lang="fr">Cellules à corriger vous-même</span></h3>
+<p class="note"><span lang="en">Left as they are in the cleaned list, and named in its “To check” column. Row numbers are those of the cleaned file.</span><span lang="fr">Laissées telles quelles dans la liste nettoyée et nommées dans sa colonne « À vérifier ». Les numéros de ligne sont ceux du fichier nettoyé.</span></p>
+<div class="scroll" id="checks-table"></div>
+<p class="note" id="lookup" hidden><span lang="en">The page checks how a number is written, not that it belongs to this contact. To be sure, look it up: <a href="https://www.businessregistration-inscriptionentreprise.gc.ca/ebci/brom/registry/">GST/HST registry</a>, <a href="https://www.revenuquebec.ca/en/online-services/tools/application-programming-interface-api-used-to-validate-a-qst-registration-number/">QST validation</a>.</span><span lang="fr">La page vérifie la forme d'un numéro, pas qu'il appartient à ce contact. Pour en être sûr, consultez le <a href="https://www.businessregistration-inscriptionentreprise.gc.ca/ebci/brom/registry/">registre de la TPS/TVH</a> et la <a href="https://www.revenuquebec.ca/fr/services-en-ligne/outils/interface-de-programmation-dapplications-api-servant-a-verifier-la-validite-dun-numero-dinscription-au-fichier-de-la-tvq">validation de la TVQ</a>.</span></p>
+</section>
+
+<section id="duplicates" aria-labelledby="duplicates-title">
+<h3 id="duplicates-title"><span lang="en">Rows that may be the same contact</span><span lang="fr">Lignes qui sont peut-être le même contact</span></h3>
+<p class="note"><span lang="en">Nothing is merged or removed: only you know which row to keep.</span><span lang="fr">Rien n'est fusionné ni retiré : à vous de choisir la ligne à garder.</span></p>
+<ul id="duplicates-list" class="groups"></ul>
+<div id="duplicates-more"></div>
+</section>
+
+<section id="changes" aria-labelledby="changes-title">
+<h3 id="changes-title"><span lang="en">Everything that was fixed</span><span lang="fr">Tout ce qui a été corrigé</span></h3>
+<div class="scroll" id="changes-table"></div>
+<p><button type="button" class="secondary" id="download-changes"><span lang="en">Download the changes (CSV)</span><span lang="fr">Télécharger les corrections (CSV)</span></button></p>
+</section>
+</section>
+</div>
+</main>
+<footer>
+<div class="wrap">
+<p class="cta"><span lang="en">Does the same mess come back every month? We can clean it where it starts and keep your systems in step. <a href="https://calendly.com/sjnsols/30-minute-intro-call?utm_source=labs&amp;utm_medium=tool&amp;utm_campaign=contact-list-fixer">Book a free 30-minute call</a> with <a href="https://sjnsols.com/?utm_source=labs&amp;utm_medium=tool&amp;utm_campaign=contact-list-fixer">SJN Solutions</a>.</span><span lang="fr">Le même désordre revient chaque mois? Nous pouvons le régler à la source et garder vos systèmes au même pas. <a href="https://calendly.com/sjnsols/30-minute-intro-call?utm_source=labs&amp;utm_medium=tool&amp;utm_campaign=contact-list-fixer">Réservez un appel gratuit de 30 minutes</a> avec <a href="https://sjnsols.com/?utm_source=labs&amp;utm_medium=tool&amp;utm_campaign=contact-list-fixer">Solutions SJN</a>.</span></p>
+<p><span lang="en"><a href="https://github.com/sjnsols/open-tools/tree/main/site/contact-list-fixer">Source on GitHub</a> (MIT). City names: Répertoire des municipalités du Québec, CC-BY 4.0.</span><span lang="fr"><a href="https://github.com/sjnsols/open-tools/tree/main/site/contact-list-fixer">Code sur GitHub</a> (MIT). Noms de villes : Répertoire des municipalités du Québec, CC-BY 4.0.</span></p>
+</div>
+</footer>
+<script src="../hub.js?v=8642dec1"></script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+/* Contact list fixer: builds on ../hub.css and the shared tool styles in ../revenue-leak-finder/tool.css. */
+/* What the page fixes, before and after. Dashed is what people have today. */
+.what caption {
+  text-align: left;
+  font-weight: 700;
+  font-size: 1.15rem;
+  padding-bottom: 0.5rem;
+}
+.what tbody th {
+  color: var(--ink);
+}
+.what td:first-child {
+  font-weight: 400;
+}
+.was {
+  color: var(--muted);
+}
+
+.get {
+  margin: 1.75rem 0 0;
+}
+.panel button:not(.lang):hover {
+  background: var(--panel-ink);
+  color: var(--panel);
+}
+
+/* One bar per type of data, on one scale: solid is fixed, dashed is left to check. */
+.tally ul {
+  list-style: none;
+  margin: 2rem 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+.tally li {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr) 12.5rem;
+  gap: 0.2rem 1.25rem;
+  align-items: center;
+  font-weight: 600;
+}
+.track {
+  display: flex;
+  gap: 2px;
+  height: 16px;
+}
+.track i {
+  min-width: 6px;
+  border-radius: 0 4px 4px 0;
+}
+.track .fixed {
+  background: var(--wire);
+}
+.track .check {
+  border: 2px dashed var(--muted);
+}
+.numbers {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+/* What each column holds */
+.picks {
+  display: grid;
+}
+.picks > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 0.2rem 1.25rem;
+  align-items: center;
+  padding: 0.5rem 0;
+}
+.picks label {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.value {
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.formats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 0 2.5rem;
+  align-items: end;
+  margin-top: 2rem;
+}
+.formats .check {
+  align-self: center;
+}
+
+.aside {
+  color: var(--muted);
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+/* A long value wraps; a normal one stays whole, and the table scrolls on a phone if it must. */
+#checks-table td,
+#changes-table td {
+  max-width: 24rem;
+  overflow-wrap: break-word;
+}
+.headline {
+  margin-bottom: 1rem;
+}
+
+/* Rows that may be the same contact, tied by a dashed line until someone decides */
+.groups {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 1.75rem;
+}
+.groups p {
+  margin: 0 0 0.4rem;
+  font-weight: 700;
+}
+.groups ol {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 1.1rem;
+  border-left: 3px dashed var(--muted);
+  display: grid;
+  gap: 0.4rem;
+}
+.groups li li {
+  overflow-wrap: anywhere;
+  color: var(--muted);
+}
+.groups b {
+  color: var(--ink);
+  margin-right: 0.4rem;
+}
+@media (max-width: 700px) {
+  .what {
+    font-size: 0.88rem;
+  }
+  .tally li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .tally .track {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .picks > div {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .picks select {
+    grid-column: 1 / -1;
+  }
+}
