@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-22, QuickBooks Desktop export cleaner
+
+- New tool: QuickBooks Desktop export cleaner (Nettoyeur d'exportations QuickBooks Desktop). It reads a trial balance, an account listing (CSV or Excel) or an IIF chart of accounts, separates the number, name and parent of each account, writes balances with one sign, checks the totals and lists every change. Python, one file, nothing to install besides Python.
+
 ## 2026-12-22
 
 - New look for labs.sjnsols.com, matching sjnsols.com: same type and colours, a drawing for each tool, light and dark.

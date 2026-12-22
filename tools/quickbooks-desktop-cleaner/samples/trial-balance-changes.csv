@@ -1,0 +1,16 @@
+﻿Line,Account,What,Before,After
+1,,Line left out,"Dec 31, 26",
+2,,Line left out,Debit Credit,
+3,Chequing,Account split,1000 · Chequing,1000 | Chequing
+4,Accounts Receivable,Account split,1200 · Accounts Receivable,1200 | Accounts Receivable
+5,Truck,Account split,1500 · Vehicles:1510 · Truck,1510 | Truck | under 1500 Vehicles
+6,Accumulated Depreciation,Account split,1500 · Vehicles:1520 · Accumulated Depreciation,1520 | Accumulated Depreciation | under 1500 Vehicles
+7,Accounts Payable,Account split,2000 · Accounts Payable,2000 | Accounts Payable
+8,GST,Account split,2200 · Taxes Payable:2210 · GST,2210 | GST | under 2200 Taxes Payable
+9,QST,Account split,2200 · Taxes Payable:2220 · QST,2220 | QST | under 2200 Taxes Payable
+10,Owner's Equity,Account split,3000 · Owner's Equity,3000 | Owner's Equity
+11,Repairs,Account split,4000 · Sales:4010 · Repairs,4010 | Repairs | under 4000 Sales
+12,Parts,Account split,4000 · Sales:4020 · Parts,4020 | Parts | under 4000 Sales
+13,Wages,Account split,6000 · Wages,6000 | Wages
+14,Fuel,Account split,6100 · Vehicle:6110 · Fuel,6110 | Fuel | under 6100 Vehicle
+16,,Line left out,"TOTAL 120,899.80 120,899.80",

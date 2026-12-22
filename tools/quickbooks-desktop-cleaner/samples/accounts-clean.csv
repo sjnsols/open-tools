@@ -1,0 +1,6 @@
+﻿Number,Name,Full name,Parent number,Parent,Level,Type,Description,Active,Balance
+1000,Compte chèques,Compte chèques,,,1,Bank,Compte d'exploitation,Yes,18250.40
+1500,Vehicles,Vehicles,,,1,Fixed asset,,Yes,0.00
+1510,Truck,Vehicles:Truck,1500,Vehicles,2,Fixed asset,,Yes,32000.00
+2000,Accounts Payable,Accounts Payable,,,1,Accounts payable,,Yes,-4115.25
+2700,Old Loan,Old Loan,,,1,Long-term liability,,No,0.00
