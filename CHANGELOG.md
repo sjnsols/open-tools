@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-22, Contact list fixer
+
+- New tool: Contact list fixer (Nettoyeur de liste de contacts). Give it a contact list in Excel or CSV: it writes postal codes, phones, provinces and Québec city names one way, repairs broken accents, checks the form of NEQ, GST and QST numbers, and points out possible duplicates. Every change is listed, doubtful cells are left as they are, and nothing is merged.
+- City names come from the Répertoire des municipalités du Québec (open data, CC-BY 4.0).
+
 ## 2026-12-22
 
 - New look for labs.sjnsols.com, matching sjnsols.com: same type and colours, a drawing for each tool, light and dark.
