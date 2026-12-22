@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-22, Bank CSV converter
+
+- New tool: Bank CSV converter (Convertisseur de fichiers bancaires). Turns the CSV or Excel file of a Canadian bank into the file QuickBooks Online or Wave accepts: one file per account, the right columns, dates and signs, and parts of 1,000 lines for QuickBooks. When the bank gives balances, every amount is checked against them.
+
 ## 2026-12-22
 
 - New look for labs.sjnsols.com, matching sjnsols.com: same type and colours, a drawing for each tool, light and dark.
