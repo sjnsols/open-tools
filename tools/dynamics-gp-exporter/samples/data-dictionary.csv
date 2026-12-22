@@ -1,0 +1,22 @@
+﻿File,Column,GP table,GP column,SQL type,Codes,Name from
+,(left out),RM00101,CRCRDNUM,char,,
+customers.csv,Customer Number,RM00101,CUSTNMBR,char,,Microsoft
+customers.csv,Customer Name,RM00101,CUSTNAME,char,,Microsoft
+customers.csv,Customer Class,RM00101,CUSTCLAS,char,,SJN
+customers.csv,Address 1,RM00101,ADDRESS1,char,,Microsoft
+customers.csv,City,RM00101,CITY,char,,SJN
+customers.csv,State or Province,RM00101,STATE,char,,SJN
+customers.csv,Zip Code,RM00101,ZIP,char,,SJN
+customers.csv,Phone 1,RM00101,PHONE1,char,,Microsoft
+customers.csv,First Invoice Date,RM00101,FRSTINDT,datetime,,SJN
+customers.csv,Inactive,RM00101,INACTIVE,tinyint,,SJN
+customers.csv,Credit Limit Amount,RM00101,CRLMTAMT,numeric,,Microsoft
+customers.csv,KPDSTHST,RM00101,KPDSTHST,tinyint,,"Not confirmed, GP name kept"
+ledger-open-years.csv,Open Year,GL20000,OPENYEAR,smallint,,SJN
+ledger-open-years.csv,Journal Entry,GL20000,JRNENTRY,int,,SJN
+ledger-open-years.csv,Reference,GL20000,REFRENCE,char,,Microsoft
+ledger-open-years.csv,Transaction Date,GL20000,TRXDATE,datetime,,SJN
+ledger-open-years.csv,Account Index,GL20000,ACTINDX,int,,Microsoft
+ledger-open-years.csv,Account Number,GL20000,ACTINDX,int,Looked up in GL00105,
+ledger-open-years.csv,Debit Amount,GL20000,DEBITAMT,numeric,,Microsoft
+ledger-open-years.csv,Credit Amount,GL20000,CRDTAMNT,numeric,,Microsoft

@@ -14,8 +14,8 @@ updates:
     directory: /
     schedule:
       interval: weekly
-  # When a Go or Python tool lands, add an entry for its folder, e.g.
-  # - package-ecosystem: gomod
-  #   directory: /tools/<tool>
-  #   schedule:
-  #     interval: weekly
+  # When a Go or Python tool lands, add an entry for its folder.
+  - package-ecosystem: gomod
+    directory: /tools/dynamics-gp-exporter
+    schedule:
+      interval: weekly

@@ -1,0 +1,24 @@
+Table,File,Description,Area
+RM00101,customers,Customers,Receivables
+RM00102,customer-addresses,Customer addresses,Receivables
+RM20101,receivables-open,Customer transactions still open,Receivables
+RM30101,receivables-history,Customer transactions in history,Receivables
+PM00200,vendors,Vendors,Payables
+PM00300,vendor-addresses,Vendor addresses,Payables
+PM20000,payables-open,Vendor transactions still open,Payables
+PM30200,payables-history,Vendor transactions in history,Payables
+GL00100,accounts,Chart of accounts,Ledger
+GL20000,ledger-open-years,"General ledger entries, open years",Ledger
+GL30000,ledger-history,"General ledger entries, closed years",Ledger
+IV00101,items,Items,Inventory
+IV00102,item-quantities,Item quantities by site,Inventory
+SOP10100,sales-documents-open,"Quotes, orders and invoices not yet posted",Sales
+SOP10200,sales-lines-open,Lines of the sales documents not yet posted,Sales
+SOP30200,sales-documents-history,Posted and past sales documents,Sales
+SOP30300,sales-lines-history,Lines of the posted and past sales documents,Sales
+POP10100,purchase-orders-open,Open purchase orders,Purchasing
+POP10110,purchase-order-lines-open,Lines of the open purchase orders,Purchasing
+POP30100,purchase-orders-history,Past purchase orders,Purchasing
+POP30110,purchase-order-lines-history,Lines of the past purchase orders,Purchasing
+SY03300,payment-terms,Payment terms,Setup
+CM00100,checkbooks,Bank accounts (checkbooks),Setup
