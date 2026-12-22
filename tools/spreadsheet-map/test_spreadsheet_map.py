@@ -293,6 +293,9 @@ class BadFileTest(MapTest):
     def test_files_that_cannot_be_read_are_listed_with_the_reason(self) -> None:
         self.file("old.xls", b"\xd0\xcf\x11\xe0" + b"\0" * 100)
         self.file("broken.xlsx", b"PK\x03\x04 broken")
+        damaged = bytearray(xlsx({"A": [[f"v{i}", str(i * 7919)] for i in range(500)]}))
+        damaged[400:-900] = bytes(len(damaged) - 1300)
+        self.file("damaged.xlsx", bytes(damaged))
         self.file(
             "entities.xlsx",
             zip_of(
@@ -314,12 +317,13 @@ class BadFileTest(MapTest):
             {name: reason[0].split(":")[0] for name, reason in result.unread.items()},
             {
                 "old.xls": "Older Excel format, or a password",
+                "damaged.xlsx": "Damaged, or not a spreadsheet",
                 "broken.xlsx": "Damaged, or not a spreadsheet",
                 "entities.xlsx": "Damaged, or not a spreadsheet",
                 "bomb.xlsx": "Too large",
             },
         )
-        self.assertEqual(result.files, 6)
+        self.assertEqual(result.files, 7)
 
     def test_encodings_and_accents(self) -> None:
         text = "\n".join(["Employé", *PEOPLE])
