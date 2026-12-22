@@ -84,6 +84,10 @@ const PROBLEMS = {
     "Un guillemet n'est jamais fermé : les lignes suivantes seraient perdues. Vérifiez le fichier dans un tableur et exportez-le de nouveau.",
   ],
   empty: ['No data rows found in this file.', 'Aucune ligne de données dans ce fichier.'],
+  pdf: [
+    "This is a PDF, which can't be read here. Download the same list as CSV or Excel.",
+    'Ce fichier est un PDF, qui ne peut pas être lu ici. Téléchargez la même liste en CSV ou en Excel.',
+  ],
   'old-excel': [
     'This is an older Excel file (.xls) or one with a password. Open it in Excel, save it as .xlsx without a password, and add it again.',
     "C'est un ancien fichier Excel (.xls) ou un fichier avec mot de passe. Ouvrez-le dans Excel, enregistrez-le en .xlsx sans mot de passe et ajoutez-le de nouveau.",
@@ -155,6 +159,7 @@ export function fileSource(id, options) {
       if (picked.size > MAX_BYTES) throw new Error('too-big');
       const bytes = new Uint8Array(await picked.arrayBuffer());
       if (isOldExcel(bytes)) throw new Error('old-excel');
+      if (new TextDecoder().decode(bytes.subarray(0, 5)) === '%PDF-') throw new Error('pdf');
       if (!isZip(bytes)) {
         const { records, delimiter } = parseRecords(decode(bytes));
         read(records, delimiter, [fileName, fileName]);

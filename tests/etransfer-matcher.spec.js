@@ -385,6 +385,8 @@ test('files with nothing to match say what is wrong and what to do', async ({ pa
   const add = (content) => page.locator('#bank-file').setInputFiles(file('bank.csv', content));
   await add('');
   await expect(bank).toContainText('No data rows');
+  await add('%PDF-1.7\n"');
+  await expect(bank).toContainText('This is a PDF');
   await add('Name,Phone\nDemo,555\n');
   await expect(bank).toContainText('date, a description and an amount');
   await add('Date,Description,Amount\n2026-11-01,PAYROLL,5\n');
