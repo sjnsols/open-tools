@@ -4,10 +4,11 @@ Free, open-source tools for operations teams: getting data out of old systems, m
 
 [Français plus bas](#outils-libres-sjn)
 
-| Tool                                                | What it does                                                                 | Try it                                                   |
-| --------------------------------------------------- | ---------------------------------------------------------------------------- | -------------------------------------------------------- |
-| [FieldCheck](https://github.com/sjnsols/fieldcheck) | Offline checklists for field crews, with photos and a manager summary        | [Demo](https://fieldcheck.sjnsols.com)                   |
-| [Revenue leak finder](site/revenue-leak-finder/)    | Compare completed jobs with invoices and list the work that was never billed | [Open it](https://labs.sjnsols.com/revenue-leak-finder/) |
+| Tool                                                     | What it does                                                                                  | Try it                                                   |
+| -------------------------------------------------------- | --------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| [FieldCheck](https://github.com/sjnsols/fieldcheck)      | Offline checklists for field crews, with photos and a manager summary                         | [Demo](https://fieldcheck.sjnsols.com)                   |
+| [Revenue leak finder](site/revenue-leak-finder/)         | Compare completed jobs with invoices and list the work that was never billed                  | [Open it](https://labs.sjnsols.com/revenue-leak-finder/) |
+| [QuickBooks to Wave converter](site/quickbooks-to-wave/) | Move customers, products and opening balances from QuickBooks Online to Wave without retyping | [Open it](https://labs.sjnsols.com/quickbooks-to-wave/)  |
 
 New tools are added regularly. Live demos: https://labs.sjnsols.com
 
@@ -31,5 +32,6 @@ Des outils gratuits et libres pour les équipes d'opérations : sortir les donn�
 
 - [FieldCheck](https://github.com/sjnsols/fieldcheck) : des listes de contrôle hors ligne pour les équipes terrain ([démo](https://fieldcheck.sjnsols.com))
 - [Travaux non facturés](site/revenue-leak-finder/) : comparez les travaux terminés avec les factures et repérez ce qui n'a jamais été facturé ([ouvrir](https://labs.sjnsols.com/revenue-leak-finder/))
+- [De QuickBooks à Wave](site/quickbooks-to-wave/) : passez vos clients, vos produits et vos soldes d'ouverture de QuickBooks en ligne à Wave sans les retaper ([ouvrir](https://labs.sjnsols.com/quickbooks-to-wave/))
 
 Besoin d'une version adaptée à vos systèmes? [Réservez un appel gratuit de 30 minutes](https://calendly.com/sjnsols/30-minute-intro-call?utm_source=github&utm_medium=readme&utm_campaign=hub) avec Solutions SJN.

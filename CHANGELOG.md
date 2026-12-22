@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-22, QuickBooks to Wave converter
+
+- New tool: QuickBooks to Wave converter (De QuickBooks à Wave). Turns three exports of QuickBooks Online into what Wave takes: the customer list in the columns of Wave's own file, with addresses and phones taken apart; products and services; and the trial balance as an opening journal entry, checked to the cent.
+
 ## 2026-12-22
 
 - New look for labs.sjnsols.com, matching sjnsols.com: same type and colours, a drawing for each tool, light and dark.
