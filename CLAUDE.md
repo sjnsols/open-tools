@@ -43,6 +43,7 @@ A tool page is a sample of our work. One that only works is not finished.
 - Every tool gets its own drawing, used on its page and on the hub. Its text is in both languages.
 - Show the answer: one large result, a picture of the comparison, then the table. Large drop areas for files, never the browser's bare file button. Sample data so the result is visible before anyone uploads a file. Design the empty, error and finished states.
 - Hairlines and space instead of boxes in boxes. No grey shadows, gradients, all-caps labels or arrows on links.
+- After changing any CSS or JS under `site/`, run `npm run stamp`: browsers keep these files for hours, and the version it adds to their address is what makes returning visitors get the new ones. It covers the files a page links to, not the modules those scripts import (`csv.js`, `match.js`): when an imported module changes, rename it or keep it compatible with the previous version.
 - Before the pull request, take screenshots at 1280 and 390 px, in English and French, light and dark, look at them, and fix what looks cramped, empty or like a default. Passing tests say nothing about how a page looks.
 
 ## Quality gate (must pass before merge)

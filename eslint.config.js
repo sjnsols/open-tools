@@ -16,7 +16,7 @@ module.exports = [
     languageOptions: { sourceType: 'script' },
   },
   {
-    files: ['eslint.config.js', 'playwright.config.js'],
+    files: ['eslint.config.js', 'playwright.config.js', 'scripts/**/*.js'],
     languageOptions: { sourceType: 'commonjs', globals: globals.node },
   },
   {

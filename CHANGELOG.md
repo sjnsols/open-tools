@@ -5,6 +5,7 @@
 - New look for labs.sjnsols.com, matching sjnsols.com: same type and colours, a drawing for each tool, light and dark.
 - Revenue leak finder: large drop areas for the two files, and the unbilled total shown first with the share of jobs it covers.
 - Design rules for new tools in CLAUDE.md.
+- Fixed: people who had visited before saw the new pages with the old styles for up to four hours. Pages now ask for the exact version of each stylesheet and script they link to (`npm run stamp`).
 
 ## 2026-12-19
 
