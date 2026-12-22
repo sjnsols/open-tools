@@ -13,9 +13,12 @@ import { plain } from './text.js';
  *   balance: number | null,
  *   account: string,
  *   currency: string,
+ *   card: boolean,
+ *   source: string[],
  * }} Transaction
  * `date` is YYYY-MM-DD. `cents` is positive when money comes in. `detail` is the second
- * description some banks give: the other party, or the message of an Interac transfer.
+ * description some banks give: the other party, or the message of an Interac transfer. `card` is
+ * true for a credit card, and `source` holds the cells of the bank's line.
  * @typedef {{
  *   layout: string,
  *   columns: string[] | null,
@@ -36,6 +39,8 @@ import { plain } from './text.js';
  *   balance?: string,
  *   account?: string,
  *   currency?: string,
+ *   card?: boolean,
+ *   source: string[],
  * }} Line the cells of one line, still as text
  * @typedef {{ layout: string, columns: string[] | null, lines: Line[] }} Reading
  */
@@ -77,6 +82,8 @@ export function readBankRecords(records, order) {
       balance: line.balance ? parseCents(line.balance) : null,
       account: line.account ?? '',
       currency: line.currency ?? '',
+      card: line.card ?? false,
+      source: line.source,
     });
   }
   if (transactions.length === 0) throw new Error('not-bank');
@@ -104,6 +111,8 @@ function readAmount(line) {
   const moneyOut = parseCents(line.out ?? '') ?? 0;
   const moneyIn = parseCents(line.in ?? '') ?? 0;
   if ((moneyOut === 0) === (moneyIn === 0)) return null;
+  // With only one column, its sign says which way the money went.
+  if (line.in === undefined) return -moneyOut;
   return moneyOut === 0 ? Math.abs(moneyIn) : -Math.abs(moneyOut);
 }
 
@@ -138,6 +147,8 @@ function desjardinsCard(row) {
     out: cell(row, 11 + shift),
     in: cell(row, 12 + shift),
     account: cell(row, 0),
+    card: true,
+    source: row,
   };
 }
 
@@ -167,6 +178,7 @@ function desjardinsAccount(row) {
     in: cell(row, 8 + shift),
     balance: cell(row, 13 + shift) || cell(row, 14 + shift),
     account: [cell(row, 1), cell(row, 2)].filter(Boolean).join(' '),
+    source: row,
   };
 }
 
@@ -189,6 +201,7 @@ function readWithoutHeader(records) {
       amount: cell(row, 1),
       description: cell(row, 4) || cell(row, 3),
       detail: cell(row, 4) ? cell(row, 3) : '',
+      source: row,
     }));
     return { layout: 'no-header', columns: null, lines };
   }
@@ -201,6 +214,7 @@ function readWithoutHeader(records) {
       description: cell(row, 1),
       amount: cell(row, 2),
       balance: cell(row, 3),
+      source: row,
     }));
     return { layout: 'no-header', columns: null, lines };
   }
@@ -210,8 +224,11 @@ function readWithoutHeader(records) {
     description: cell(row, 1),
     out: cell(row, 2),
     in: cell(row, 3),
-    // CIBC puts the card number there, with stars; it isn't an amount.
     balance: isTd ? cell(row, 4) : '',
+    // CIBC puts the number of a credit card there, with stars.
+    card: cell(row, 4).includes('*'),
+    account: cell(row, 4).includes('*') ? cell(row, 4) : '',
+    source: row,
   }));
   return { layout: isTd ? 'td' : 'cibc', columns: null, lines };
 }
@@ -233,7 +250,8 @@ const NAMES = {
     /^description/,
     /(description|libelle|details?|payee|beneficiaire|operation|transaction|memo)/,
   ],
-  account: [/(account number|numero (de|du) compte|no de compte)/, /^(account|compte)$/],
+  accountType: [/^(account type|type de compte)$/],
+  account: [/(account number|numero (de|du) compte|no de compte)/, /^(account|compte|card #)$/],
 };
 
 /**
@@ -258,6 +276,8 @@ function readWithHeader(records) {
       : names.includes('sub-description')
         ? 'scotiabank'
         : 'headers';
+  // On a card, BMO writes purchases as positive amounts.
+  const isBmoCard = names.includes('item #') && names.includes('card #');
   const lines = records.slice(at + 1).map((row) => {
     const inUsd = cell(row, col.amount) === '' && cell(row, col.usd) !== '';
     /** @type {Line} */
@@ -269,8 +289,11 @@ function readWithHeader(records) {
       account: cell(row, col.account),
       type: cell(row, col.type),
       currency: col.usd > -1 ? (inUsd ? 'USD' : 'CAD') : '',
+      card: isBmoCard || /visa|mastercard|credit|carte/.test(plain(cell(row, col.accountType))),
+      source: row,
     };
-    if (col.amount > -1) line.amount = cell(row, inUsd ? col.usd : col.amount);
+    if (isBmoCard) line.out = cell(row, col.amount);
+    else if (col.amount > -1) line.amount = cell(row, inUsd ? col.usd : col.amount);
     else Object.assign(line, { out: cell(row, col.out), in: cell(row, col.in) });
     return line;
   });

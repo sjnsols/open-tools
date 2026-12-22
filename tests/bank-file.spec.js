@@ -150,3 +150,34 @@ test('a line with money in both columns, or none, is counted and never guessed',
   expect(short(file)).toEqual([['2026-11-02', 'Fine', '', 100]]);
   expect(file.unreadable).toBe(2);
 });
+
+test('credit cards are told apart, and purchases always count as money out', async () => {
+  const cards = async (text) => (await read(text)).transactions.map((t) => [t.card, t.cents]);
+  // BMO writes purchases on a card as positive amounts.
+  expect(
+    await cards(
+      'Item #,Card #,Transaction Date,Posting Date,Transaction Amount,Description\n' +
+        "1,'5191',20260701,20260702,42.50,DEMO SHOP\n2,'5191',20260703,20260704,-100.00,PAYMENT\n",
+    ),
+  ).toEqual([
+    [true, -4250],
+    [true, 10000],
+  ]);
+  expect(
+    await cards(
+      'Account Type,Account Number,Transaction Date,Cheque Number,Description 1,Description 2,CAD$,USD$\n' +
+        'Visa,4510,10/8/2026,,DEMO SHOP,,-63.27,\nChequing,0123,10/9/2026,,DEPOSIT,,5.00,\n',
+    ),
+  ).toEqual([
+    [true, -6327],
+    [false, 500],
+  ]);
+  expect(await cards('2026-10-14,"DEMO SHOP",63.27,,4500********0123\n')).toEqual([[true, -6327]]);
+  const desjardins = 'Visa Exemple **** 1234,,,2026/11/03,001,DEMO SHOP LAVAL QC,,,,,,12.00,\n';
+  expect(await cards(desjardins)).toEqual([[true, -1200]]);
+});
+
+test('each transaction keeps the bank line it came from', async () => {
+  const file = await read('Date,Description,Amount\n2026-11-01, Demo ,5\n');
+  expect(file.transactions[0].source).toEqual(['2026-11-01', ' Demo ', '5']);
+});
