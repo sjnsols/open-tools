@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-22, Spreadsheet map
+
+- New tool: Spreadsheet map (Carte des tableurs). It reads the Excel and CSV files of a folder, finds the lists kept in more than one file by comparing what the columns hold, the copies and the links between workbooks, and writes one page with a map. Python, one file, nothing to install besides Python. Files are only read.
+
 ## 2026-12-22
 
 - New look for labs.sjnsols.com, matching sjnsols.com: same type and colours, a drawing for each tool, light and dark.
