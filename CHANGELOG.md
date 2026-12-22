@@ -4,6 +4,7 @@
 
 - New tool: E-transfer payment matcher (Virements Interac et factures). Give it a bank file and a list of unpaid invoices; it reads who sent each Interac e-Transfer and shows the invoices it pays to the cent, one transfer for several invoices included. Sure matches are kept apart from those to check, with the reason for each. Downloads as CSV.
 - Reads the bank files of Desjardins, RBC, TD, CIBC, BMO and Scotiabank as they are, including those without column names, and any file with named columns in English or French.
+- Fixed in every tool that reads Excel: the figures of QuickBooks Online reports, which are saved as formulas, no longer risk being read as empty or 0.
 
 ## 2026-12-22
 
