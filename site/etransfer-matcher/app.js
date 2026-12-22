@@ -67,10 +67,22 @@ const REASONS = {
     'Moins que le montant dû : un acompte ou un premier paiement?',
   ],
   rest: ['Pays the rest after an earlier transfer.', 'Paie le reste après un virement précédent.'],
+  later: [
+    'This invoice is dated after the transfer. Does the transfer pay an earlier one, already marked as paid?',
+    'Cette facture est datée après le virement. Paie-t-il plutôt une facture précédente, déjà marquée comme payée?',
+  ],
   over: ['More than the invoice named in the message.', 'Plus que la facture nommée dans le message.'],
   'amount-only': [
     'Another name, but the only unpaid invoice at this amount. Someone paying for their company?',
     'Un autre nom, mais la seule facture impayée à ce montant. Une personne qui paie pour son entreprise?',
+  ],
+  'amount-no-name': [
+    'The bank gives no name. This is the only unpaid invoice at this amount.',
+    "La banque ne fournit pas de nom. C'est la seule facture impayée à ce montant.",
+  ],
+  'no-name-several': [
+    'The bank gives no name, and several unpaid invoices have this amount.',
+    'La banque ne fournit pas de nom, et plusieurs factures impayées ont ce montant.',
   ],
   'name-no-amount': [
     'This customer has unpaid invoices, but none add up to this amount.',
@@ -257,7 +269,9 @@ function showResult({ headers, columns, invoices: open }) {
     ),
   );
   const warning = byId('warning', HTMLParagraphElement);
-  warning.hidden = n / all >= SUSPICIOUS_SHARE;
+  const unnamed = pairs.filter(({ transfer }) => transfer.sender === '').length > all / 2;
+  byId('no-names', HTMLParagraphElement).hidden = !unnamed;
+  warning.hidden = unnamed || n / all >= SUSPICIOUS_SHARE;
 
   showPairs('ready', ready);
   showPairs('check', check);

@@ -28,11 +28,14 @@ export function senderOf({ description, detail, cents }) {
   return sender === '' ? { sender: cleanName(detail), message: '' } : { sender, message: detail };
 }
 
-/** Drops "- Autodeposit", "received", "from". @param {string} text */
+/** TD writes three letters or digits after stars where other banks write the name. */
+const TD_CODE = /^\*+[a-z0-9]*(?![\p{L}\d])/iu;
+
+/** Drops "- Autodeposit", "received", "from", TD's code. @param {string} text */
 function afterKind(text) {
   let rest = text.replace(EDGES, '');
   while (STATUS.test(rest)) rest = rest.replace(STATUS, '').replace(EDGES, '');
-  return rest.replace(FROM, '').replace(EDGES, '');
+  return rest.replace(FROM, '').replace(EDGES, '').replace(TD_CODE, '').replace(EDGES, '');
 }
 
 /**

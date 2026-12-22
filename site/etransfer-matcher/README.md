@@ -47,12 +47,12 @@ Then open http://localhost:8080/etransfer-matcher/.
 ## Limits
 
 - The bank layouts come from public descriptions and open-source readers of those files, not from the banks. They were tested with made-up files, not with a real file from each bank. If yours isn't recognized, add column names (Date, Description, Amount) and try again.
-- Some banks write no name on the line. Those transfers are matched only when a single unpaid invoice has exactly that amount, and always as "to check".
+- Some banks write no name on the line (TD writes a short code). Those transfers are matched only when a single unpaid invoice has exactly that amount, and always as "to check".
 - National Bank and Laurentian Bank: no public description of their CSV files was found. Any file with column names works.
 - PDF statements can't be read. Older Excel files (.xls) and files with a password must be saved as .xlsx first.
 - A transfer is compared with the invoices of one customer. One transfer that pays the invoices of two customers is not found, unless the message names them.
 - With many unpaid invoices for one customer (more than about 15), the search for a combination can stop before the end. The result is then marked "to check".
-- When a date such as 03/04/2026 can be read two ways, the page says how it read it. Dates don't change which invoices match, only which come first when there is a choice.
+- When a date such as 03/04/2026 can be read two ways, the page says how it read it. Dates don't change which invoices match, only which come first when there is a choice, and whether one dated after the transfer goes to "to check".
 - Up to 25 MB and 200,000 rows per file.
 
 ## Need it adapted to your systems?
@@ -110,12 +110,12 @@ Ouvrez ensuite http://localhost:8080/etransfer-matcher/.
 ### Limites
 
 - Les formats bancaires viennent de descriptions publiques et de lecteurs libres de ces fichiers, pas des banques. Ils ont été testés avec des fichiers fictifs, pas avec un vrai fichier de chaque banque. Si le vôtre n'est pas reconnu, ajoutez des noms de colonnes (Date, Description, Montant) et réessayez.
-- Certaines banques n'écrivent aucun nom sur la ligne. Ces virements ne sont associés que si une seule facture impayée a exactement ce montant, et toujours « à vérifier ».
+- Certaines banques n'écrivent aucun nom sur la ligne (TD écrit un code court). Ces virements ne sont associés que si une seule facture impayée a exactement ce montant, et toujours « à vérifier ».
 - Banque Nationale et Banque Laurentienne : aucune description publique de leurs fichiers CSV n'a été trouvée. Tout fichier avec des noms de colonnes convient.
 - Les relevés PDF ne peuvent pas être lus. Les anciens fichiers Excel (.xls) et ceux avec mot de passe doivent d'abord être enregistrés en .xlsx.
 - Un virement est comparé aux factures d'un seul client. Un virement qui paie les factures de deux clients n'est pas trouvé, sauf si le message les nomme.
 - Avec beaucoup de factures impayées pour un même client (plus d'environ 15), la recherche d'une combinaison peut s'arrêter avant la fin. Le résultat est alors marqué « à vérifier ».
-- Quand une date comme 03/04/2026 peut être lue de deux façons, la page indique comment elle l'a lue. Les dates ne changent pas les factures trouvées, seulement lesquelles passent en premier quand il y a un choix.
+- Quand une date comme 03/04/2026 peut être lue de deux façons, la page indique comment elle l'a lue. Les dates ne changent pas les factures trouvées, seulement lesquelles passent en premier quand il y a un choix, et si une facture datée après le virement est « à vérifier ».
 - Jusqu'à 25 Mo et 200 000 lignes par fichier.
 
 ### Besoin d'une version adaptée à vos systèmes?

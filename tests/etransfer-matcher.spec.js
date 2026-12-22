@@ -106,6 +106,58 @@ rule('several ways to reach the amount: shown as one to check, oldest invoices f
   expect(pairs[0].reason).toBe('several-ways');
 });
 
+rule('a sum that needs an invoice dated after the transfer is one to check', async () => {
+  const { pair } = await load();
+  // A monthly contract: the transfer pays November's invoice, already marked as paid, not December's.
+  const pairs = pair(
+    [
+      transfer('Demo Client', 459),
+      transfer('Exemple inc.', 300),
+      transfer('Someone', 80, { message: 'Invoice 1077' }),
+    ],
+    [
+      invoice('1071', 'Demo Client', 459, '2026-12-01'),
+      invoice('1072', 'Exemple inc.', 100, '2026-10-01'),
+      invoice('1073', 'Exemple inc.', 200, '2026-11-11'),
+      invoice('1074', 'Exemple inc.', 999, '2026-10-01'),
+      invoice('1077', 'Test ltée', 80, '2026-12-01'),
+    ],
+  );
+  expect(outcome(pairs)).toEqual([
+    ['check', ['1071']],
+    ['check', ['1072', '1073']],
+    ['match', ['1077']],
+  ]);
+  expect(pairs[0].reason).toBe('later');
+  // The same day, or a list without dates, stays sure.
+  const same = pair(
+    [transfer('Demo Client', 459), transfer('Exemple inc.', 300)],
+    [invoice('1', 'Demo Client', 459, '2026-11-10'), invoice('2', 'Exemple inc.', 300, '')],
+  );
+  expect(outcome(same)).toEqual([
+    ['match', ['1']],
+    ['match', ['2']],
+  ]);
+});
+
+rule("TD's code is not a name, and the reason says the bank gives none", async () => {
+  const { senderOf, pair } = await load();
+  expect(senderOf({ description: 'E-TRANSFER ***gpj', detail: '', cents: 100 }).sender).toBe('');
+  expect(senderOf({ description: 'E-TRANSFER ***Ab3 JANE EXAMPLE', detail: '', cents: 100 }).sender).toBe(
+    'JANE EXAMPLE',
+  );
+  const pairs = pair(
+    [transfer('', 50), transfer('', 75), transfer('', 12)],
+    [invoice('1', 'Demo', 50), invoice('2', 'Test', 75), invoice('3', 'Exemple', 75)],
+  );
+  expect(outcome(pairs)).toEqual([
+    ['check', ['1']],
+    ['none', []],
+    ['none', []],
+  ]);
+  expect(pairs.map((p) => p.reason)).toEqual(['amount-no-name', 'no-name-several', 'nothing']);
+});
+
 rule('an invoice number in the message wins over names and amounts', async () => {
   const { pair } = await load();
   const open = [
@@ -436,4 +488,16 @@ test('pasted rows work, and real files replace the example', async ({ page }) =>
   await expect(page.locator('#invoices-status')).toContainText('Pasted rows: 2 unpaid invoices');
   await expect(page.locator('#bank-status')).toBeEmpty();
   await expect(page.locator('#results')).toBeHidden();
+});
+
+test('a bank file without names says so instead of blaming the invoices', async ({ page }) => {
+  await page.goto(PAGE);
+  const names = { name: 'td.csv', mimeType: 'text/csv' };
+  const bank = '11/02/2026,E-TRANSFER ***gpj,,75.00,100.00\n11/03/2026,E-TRANSFER ***k94,,75.00,175.00\n';
+  await page.setInputFiles('#bank-file', { ...names, buffer: Buffer.from(bank) });
+  const open = 'Num,Customer,Date,Open balance\n1,Demo,2026-10-01,75.00\n2,Test,2026-10-02,75.00\n';
+  await page.setInputFiles('#invoices-file', { ...names, name: 'open.csv', buffer: Buffer.from(open) });
+  await expect(page.locator('#warning')).toBeHidden();
+  await expect(page.locator('#no-names')).toBeVisible();
+  await expect(page.locator('#none-table')).not.toContainText('gpj');
 });

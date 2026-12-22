@@ -8,7 +8,8 @@ import { compareNames, readName } from '../shared/names.js';
  * @typedef {{ date: string, sender: string, message: string, cents: number }} Transfer
  * @typedef {'match' | 'check' | 'none'} Certainty
  * @typedef {'number' | 'name-amount' | 'name-sum' | 'several-ways' | 'similar-name' | 'part' | 'rest'
- *   | 'over' | 'amount-only' | 'name-no-amount' | 'nothing'} Reason
+ *   | 'later' | 'over' | 'amount-only' | 'amount-no-name' | 'name-no-amount' | 'no-name-several'
+ *   | 'nothing'} Reason
  * @typedef {{ invoice: Invoice, cents: number, left: number }} Line
  * What a transfer pays on an invoice, and what is left to pay after it.
  * @typedef {{ transfer: Transfer, certainty: Certainty, reason: Reason, lines: Line[], customer: string }} Pair
@@ -55,7 +56,7 @@ export function pair(transfers, invoices) {
     }
   }
   return transfers.map(
-    (transfer) => settled.get(transfer) ?? explain(transfer, candidatesFor(transfer.sender)),
+    (transfer) => settled.get(transfer) ?? explain(transfer, candidatesFor(transfer.sender), open),
   );
 }
 
@@ -115,14 +116,16 @@ function settle(transfer, { certainty, reason, picks }) {
  * Why nothing fits: the customer may be known even when the amount isn't.
  * @param {Transfer} transfer
  * @param {Candidate[]} candidates
+ * @param {Open[]} open
  * @returns {Pair}
  */
-function explain(transfer, candidates) {
+function explain(transfer, candidates, open) {
   const known = candidates.find(({ score }) => score >= SAME_NAME)?.customer;
+  const unnamed = transfer.sender === '' && unpaid(open).some((item) => item.left === transfer.cents);
   return {
     transfer,
     certainty: 'none',
-    reason: known ? 'name-no-amount' : 'nothing',
+    reason: known ? 'name-no-amount' : unnamed ? 'no-name-several' : 'nothing',
     lines: [],
     customer: known?.label ?? '',
   };
@@ -177,6 +180,9 @@ function byName(transfer, candidates) {
       return { certainty: 'check', reason: 'rest', picks: found.picks };
     if (!found.only) return { certainty: 'check', reason: 'several-ways', picks: found.picks };
     if (!sure) return { certainty: 'check', reason: 'similar-name', picks: found.picks };
+    // With a monthly contract, the transfer may pay last month's invoice, already marked as paid.
+    if (found.picks.some((item) => item.invoice.date > transfer.date))
+      return { certainty: 'check', reason: 'later', picks: found.picks };
     const reason = found.picks.length === 1 ? 'name-amount' : 'name-sum';
     return { certainty: 'match', reason, picks: found.picks };
   }
@@ -233,7 +239,9 @@ function byTotal(invoices, cents) {
  */
 function byAmountAlone(transfer, open) {
   const same = unpaid(open).filter((item) => item.left === transfer.cents);
-  return same.length === 1 ? { certainty: 'check', reason: 'amount-only', picks: same } : null;
+  if (same.length !== 1) return null;
+  const reason = transfer.sender === '' ? 'amount-no-name' : 'amount-only';
+  return { certainty: 'check', reason, picks: same };
 }
 
 /** @param {Open[]} items */
