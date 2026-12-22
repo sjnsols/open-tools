@@ -313,6 +313,26 @@ test('Excel files are read: dates, a QuickBooks-style report with titles and tot
   await noOverflow(page);
 });
 
+test('amounts QuickBooks saves as formulas are read, with or without a saved result', async ({ page }) => {
+  await page.goto(PAGE);
+  const sheet = (/** @type {string} */ rows) =>
+    zip({
+      'xl/workbook.xml': '<workbook><sheets><sheet name="S" id="r1"/></sheets></workbook>',
+      'xl/_rels/workbook.xml.rels': '<Relationships><Relationship Id="r1" Target="s.xml"/></Relationships>',
+      'xl/s.xml': `<worksheet><sheetData>${rows}</sheetData></worksheet>`,
+    });
+  const cell = (/** @type {string} */ text) => `<c t="inlineStr"><is><t>${text}</t></is></c>`;
+  const jobs = sheet(
+    `<row>${cell('Job')}${cell('Amount')}</row>` +
+      '<row><c><v>7101</v></c><c><f>1285.50</f></c></row>' +
+      '<row><c><v>7102</v></c><c><f>=100.25</f><v>0</v></c></row>' +
+      '<row><c><v>7103</v></c><c><f>SUM(B2:B3)</f><v>4.5</v></c></row>',
+  );
+  await page.locator('#jobs-file').setInputFiles(excelFile('jobs.xlsx', jobs));
+  await page.locator('#invoices-file').setInputFiles(csvFile('invoices.csv', 'Invoice,Job\nA1,9999\n'));
+  await expect(page.locator('#headline')).toHaveText(/1,390\.25/);
+});
+
 test('files that only look like Excel get a clear message', async ({ page }) => {
   await page.goto(PAGE);
   const status = page.locator('#jobs-status');

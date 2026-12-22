@@ -209,7 +209,10 @@ function columnIndex(reference) {
 function cellText(cell, strings, dateStyles, from1904) {
   const type = cell.attributes.get('t');
   if (type === 'inlineStr') return textOf(cell);
-  const value = all(cell, 'v')[0]?.text ?? '';
+  // QuickBooks Online saves each figure of a report as a formula that is only a number, and its result
+  // may be missing or 0. Any other formula counts for its saved result.
+  const figure = /^=?(-?\d+(?:\.\d+)?)$/.exec(all(cell, 'f')[0]?.text.trim() ?? '')?.[1];
+  const value = figure ?? all(cell, 'v')[0]?.text ?? '';
   if (type === 's') return strings[Number(value)] ?? '';
   if ((type !== undefined && type !== 'n') || value === '') return value;
   const number = Number(value);

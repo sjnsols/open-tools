@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-22, Time sheet to invoices
+
+- New tool: Time sheet to invoices (De la feuille de temps à la facture). Reads a crew's hours however they are written (7.5, 7,5, 7:30, 7h30, Excel durations), makes one invoice per customer or per job, works out GST and QST to the cent, and writes the file QuickBooks Online imports, or rows for Wave Connect.
+- Fixed in every tool that reads Excel: the figures of QuickBooks Online reports, which are saved as formulas, no longer risk being read as empty or 0.
+
 ## 2026-12-22
 
 - New look for labs.sjnsols.com, matching sjnsols.com: same type and colours, a drawing for each tool, light and dark.
