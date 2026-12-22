@@ -1,18 +1,32 @@
-// Page logic: read the two files, let people confirm the columns, show and download the result.
+// Page logic: read the two lists, compare them, and explain the result.
 // Text from the files is only ever placed with textContent, never as HTML.
-import { MAX_BYTES, decode, parseCsv, toCsv } from './csv.js';
-import { findUnbilled, guessColumn, parseCents } from './match.js';
-import { SAMPLE_INVOICES, SAMPLE_JOBS } from './samples.js';
+import { MAX_BYTES, decode, parseCsv, toCsv, toTable } from './table.js';
+import { findUnbilled, finishedStatuses, guessColumn, parseCents } from './matching.js';
+import { SAMPLE_INVOICES, SAMPLE_JOBS } from './examples.js';
+import { isOldExcel, isZip, readWorkbook } from './xlsx.js';
 
 /** Rows shown on screen; the download always has them all. */
 const SHOWN_ROWS = 300;
 
-/** @typedef {import('./csv.js').Table} Table */
+/** More different values than this and the column isn't really a status. */
+const MAX_STATUSES = 15;
+/** Above this share of unbilled jobs, a wrong column is more likely than that many missed invoices. */
+const SUSPICIOUS_SHARE = 0.6;
+
+/**
+ * @typedef {import('./table.js').Table} Table
+ * @typedef {'jobs' | 'invoices'} Which
+ * @typedef {{ label: string | Node, value: string | Node, amount?: boolean }} Cell
+ */
 
 /** @type {{ jobs: Table | null, invoices: Table | null }} */
 const loaded = { jobs: null, invoices: null };
-/** @type {import('./match.js').Result | null} */
+/** @type {import('./matching.js').Result | null} */
 let lastResult = null;
+/** @type {Record<Which, import('./xlsx.js').Sheet[]>} */
+const sheets = { jobs: [], invoices: [] };
+/** Set while the made-up example is on screen. */
+let example = false;
 
 /**
  * @template {HTMLElement} T
@@ -63,32 +77,115 @@ const money = (cents, lang) =>
   });
 
 /**
+ * Shows an amount in each language, or the cell as it is when it isn't an amount.
+ * @param {string} value
+ */
+function amountCell(value) {
+  const cents = parseCents(value);
+  return cents === null ? value : both(money(cents, 'en'), money(cents, 'fr'));
+}
+
+/**
  * Reads a picked file and reports problems in plain words instead of failing silently.
- * @param {'jobs' | 'invoices'} which
+ * @param {Which} which
  * @param {File} file
  */
 async function readFile(which, file) {
-  const status = byId(`${which}-status`, HTMLParagraphElement);
-  loaded[which] = null;
-  status.classList.remove('error');
+  leaveExample();
+  sheets[which] = [];
   try {
-    if (file.size > MAX_BYTES) {
-      throw new Error('too-big');
+    if (file.size > MAX_BYTES) throw new Error('too-big');
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    if (isOldExcel(bytes)) throw new Error('old-excel');
+    if (!isZip(bytes)) {
+      useTable(which, parseCsv(decode(bytes)), file.name);
+      return;
     }
-    const table = parseCsv(decode(new Uint8Array(await file.arrayBuffer())));
-    if (table.rows.length === 0) throw new Error('empty');
-    loaded[which] = table;
-    status.replaceChildren(
-      both(
-        `${file.name}: ${count(table.rows.length, 'en')} rows, ${table.headers.length} columns`,
-        `${file.name} : ${count(table.rows.length, 'fr')} lignes, ${table.headers.length} colonnes`,
-      ),
-    );
+    sheets[which] = await readWorkbook(bytes);
+    if (sheets[which].length === 0) throw new Error('empty');
+    useSheet(which, 0, file.name);
   } catch (error) {
-    status.classList.add('error');
-    status.replaceChildren(problem(error instanceof Error ? error.message : ''));
+    fail(which, error);
+  }
+}
+
+/**
+ * @param {Which} which
+ * @param {unknown} error
+ */
+function fail(which, error) {
+  loaded[which] = null;
+  sheets[which] = [];
+  byId(`${which}-sheet-field`, HTMLDivElement).hidden = true;
+  const status = byId(`${which}-status`, HTMLParagraphElement);
+  status.classList.add('error');
+  status.replaceChildren(problem(error instanceof Error ? error.message : ''));
+  refresh();
+}
+
+/**
+ * Uses one sheet of a workbook, and offers the others when there are several.
+ * @param {Which} which
+ * @param {number} index
+ * @param {string} name
+ */
+function useSheet(which, index, name) {
+  const all = sheets[which];
+  const select = byId(`${which}-sheet`, HTMLSelectElement);
+  select.replaceChildren(...all.map((sheet, i) => new Option(sheet.name, String(i))));
+  select.value = String(index);
+  select.dataset.file = name;
+  useTable(which, { ...toTable(all[index].records), delimiter: '' }, name);
+  byId(`${which}-sheet-field`, HTMLDivElement).hidden = all.length < 2;
+}
+
+/**
+ * @param {Which} which
+ * @param {Table} table
+ * @param {string | null} name the file, or null for pasted rows
+ */
+function useTable(which, table, name) {
+  if (table.rows.length === 0) throw new Error('empty');
+  loaded[which] = table;
+  byId(`${which}-sheet-field`, HTMLDivElement).hidden = true;
+  const status = byId(`${which}-status`, HTMLParagraphElement);
+  status.classList.remove('error');
+  const rows = table.rows.length;
+  const { skipped } = table;
+  status.replaceChildren(
+    both(
+      `${name ?? 'Pasted rows'}: ${count(rows, 'en')} ${rows === 1 ? 'row' : 'rows'} read${skipped > 0 ? `, ${count(skipped, 'en')} heading or total ${skipped === 1 ? 'line' : 'lines'} skipped` : ''}`,
+      `${name ?? 'Lignes collées'} : ${count(rows, 'fr')} ${rows === 1 ? 'ligne lue' : 'lignes lues'}${skipped > 0 ? `, ${count(skipped, 'fr')} ${skipped === 1 ? 'ligne de titre ou de total ignorée' : 'lignes de titre ou de total ignorées'}` : ''}`,
+    ),
+  );
+  refresh();
+}
+
+/** Forgets both lists. */
+function clearAll() {
+  example = false;
+  for (const which of /** @type {const} */ (['jobs', 'invoices'])) {
+    loaded[which] = null;
+    sheets[which] = [];
+    byId(`${which}-file`, HTMLInputElement).value = '';
+    byId(`${which}-paste`, HTMLTextAreaElement).value = '';
+    byId(`${which}-sheet-field`, HTMLDivElement).hidden = true;
+    const status = byId(`${which}-status`, HTMLParagraphElement);
+    status.classList.remove('error');
+    status.replaceChildren();
   }
   refresh();
+}
+
+/** The first real list replaces the whole example, so the two never mix. */
+function leaveExample() {
+  if (!example) return;
+  const files = /** @type {const} */ (['jobs', 'invoices']).map(
+    (w) => byId(`${w}-paste`, HTMLTextAreaElement).value,
+  );
+  clearAll();
+  byId('jobs-paste', HTMLTextAreaElement).value = files[0];
+  byId('invoices-paste', HTMLTextAreaElement).value = files[1];
 }
 
 /**
@@ -116,11 +213,20 @@ function problem(code) {
   }
   if (code === 'empty') {
     return both(
-      'No data rows found. The file needs a header row and at least one row below it.',
-      "Aucune ligne de données. Le fichier doit avoir une ligne d'en-tête et au moins une ligne en dessous.",
+      'No data rows found. The list needs a row of column names and at least one row below it.',
+      'Aucune ligne de données. La liste doit avoir une ligne de noms de colonnes et au moins une ligne en dessous.',
     );
   }
-  return both("This file couldn't be read as CSV.", "Ce fichier n'a pas pu être lu comme un CSV.");
+  if (code === 'old-excel') {
+    return both(
+      'This is an older Excel file (.xls) or one with a password. Open it in Excel, save it as .xlsx without a password, and add it again.',
+      "C'est un ancien fichier Excel (.xls) ou un fichier avec mot de passe. Ouvrez-le dans Excel, enregistrez-le en .xlsx sans mot de passe et ajoutez-le de nouveau.",
+    );
+  }
+  return both(
+    "This file couldn't be read. Export it as Excel (.xlsx) or CSV and add it again.",
+    "Ce fichier n'a pas pu être lu. Exportez-le en Excel (.xlsx) ou en CSV et ajoutez-le de nouveau.",
+  );
 }
 
 /**
@@ -141,12 +247,65 @@ function fillSelect(id, headers, selected, optional) {
 /** @param {string} id */
 const pick = (id) => Number(byId(id, HTMLSelectElement).value);
 
+/** What to do now, when only one list is in. */
+function nextStep() {
+  if (loaded.jobs && !loaded.invoices) {
+    return both(
+      'Jobs are in. Now add your invoices.',
+      'Les travaux sont ajoutés. Ajoutez maintenant vos factures.',
+    );
+  }
+  if (loaded.invoices && !loaded.jobs) {
+    return both(
+      'Invoices are in. Now add your jobs.',
+      'Les factures sont ajoutées. Ajoutez maintenant vos travaux.',
+    );
+  }
+  return document.createDocumentFragment();
+}
+
+/** Lists the values of the status column, with the ones that mean "finished" ticked. */
+function fillStatuses() {
+  const column = pick('job-status');
+  const values = [...new Set((loaded.jobs?.rows ?? []).map((row) => (row[column] ?? '').trim()))];
+  const usable = column > -1 && values.length > 1 && values.length <= MAX_STATUSES;
+  byId('statuses', HTMLDivElement).hidden = !usable;
+  const done = finishedStatuses(values);
+  byId('status-list', HTMLDivElement).replaceChildren(
+    ...(usable ? values : []).map((value) => {
+      const label = document.createElement('label');
+      label.className = 'check';
+      const box = document.createElement('input');
+      box.type = 'checkbox';
+      box.value = value;
+      box.checked = done.includes(value);
+      label.append(box, value === '' ? both('(blank)', '(vide)') : value);
+      return label;
+    }),
+  );
+}
+
+/**
+ * The jobs whose status is ticked, or all of them when the file has no usable status.
+ * @param {string[][]} rows
+ */
+function finishedJobs(rows) {
+  if (byId('statuses', HTMLDivElement).hidden) return rows;
+  const boxes = [...document.querySelectorAll('#status-list input')];
+  const ticked = new Set(
+    boxes.flatMap((box) => (box instanceof HTMLInputElement && box.checked ? [box.value] : [])),
+  );
+  const column = pick('job-status');
+  return rows.filter((row) => ticked.has((row[column] ?? '').trim()));
+}
+
 /** Guesses the columns once both files are in, then runs the comparison. */
 function refresh() {
   const { jobs, invoices } = loaded;
   const ready = jobs !== null && invoices !== null;
-  byId('columns', HTMLElement).hidden = !ready;
   byId('results', HTMLElement).hidden = !ready;
+  byId('example-note', HTMLParagraphElement).hidden = !example;
+  byId('next', HTMLParagraphElement).replaceChildren(nextStep());
   if (!ready) return;
 
   const jobRef = guessColumn(jobs.headers, 'jobRef');
@@ -154,10 +313,14 @@ function refresh() {
   fillSelect('job-customer', jobs.headers, guessColumn(jobs.headers, 'customer', [jobRef]), true);
   fillSelect('job-date', jobs.headers, guessColumn(jobs.headers, 'date', [jobRef]), true);
   fillSelect('job-amount', jobs.headers, guessColumn(jobs.headers, 'amount', [jobRef]), true);
+  fillSelect('job-status', jobs.headers, guessColumn(jobs.headers, 'status', [jobRef]), true);
+  fillStatuses();
 
   const invoiceNumber = guessColumn(invoices.headers, 'invoiceNumber');
   const invoiceRef = guessColumn(invoices.headers, 'invoiceRef', [invoiceNumber]);
-  fillSelect('invoice-ref', invoices.headers, invoiceRef, false);
+  // Never fall back to the invoice's own number: every job would look unbilled.
+  const fallback = invoices.headers.findIndex((_, index) => index !== invoiceNumber);
+  fillSelect('invoice-ref', invoices.headers, invoiceRef > -1 ? invoiceRef : fallback, false);
   fillSelect('invoice-number', invoices.headers, invoiceNumber, true);
   fillSelect('invoice-amount', invoices.headers, guessColumn(invoices.headers, 'amount', [invoiceRef]), true);
   compare();
@@ -179,8 +342,12 @@ function compare() {
     amount: pick('invoice-amount'),
     searchText: byId('search-text', HTMLInputElement).checked,
   };
-  const result = findUnbilled(jobs.rows, jobCols, invoices.rows, invoiceCols);
+  const finished = finishedJobs(jobs.rows);
+  const result = findUnbilled(finished, jobCols, invoices.rows, invoiceCols);
   lastResult = result;
+  const centsOf = (/** @type {string[]} */ row) => parseCents(row[jobCols.amount] ?? '') ?? 0;
+  result.unbilled.sort((a, b) => centsOf(b) - centsOf(a));
+  result.shortfalls.sort((a, b) => b.jobCents - b.billedCents - (a.jobCents - a.billedCents));
 
   const summary = byId('summary', HTMLParagraphElement);
   const n = result.unbilled.length;
@@ -194,8 +361,8 @@ function compare() {
       ? `1 travail sur ${count(total, 'fr')} n'a aucune facture correspondante.`
       : `${count(n, 'fr')} travaux sur ${count(total, 'fr')} n'ont aucune facture correspondante.`;
   if (result.unbilledCents !== null && n > 0) {
-    en += ` Their total in the jobs file: ${money(result.unbilledCents, 'en')}.`;
-    fr += ` Leur total dans le fichier des travaux : ${money(result.unbilledCents, 'fr')}.`;
+    en += ` ${n === 1 ? 'It is' : 'Together they are'} worth ${money(result.unbilledCents, 'en')} in your jobs list.`;
+    fr += ` ${n === 1 ? 'Il vaut' : 'Ensemble, ils valent'} ${money(result.unbilledCents, 'fr')} dans votre liste de travaux.`;
   }
   if (result.unreadableAmounts > 0) {
     en += ` ${count(result.unreadableAmounts, 'en')} amounts couldn't be read and are left out of that total.`;
@@ -204,6 +371,11 @@ function compare() {
   if (result.jobsWithoutRef > 0) {
     en += ` ${count(result.jobsWithoutRef, 'en')} rows had no job number and were skipped.`;
     fr += ` ${count(result.jobsWithoutRef, 'fr')} lignes sans numéro de travail ont été ignorées.`;
+  }
+  const skipped = jobs.rows.length - finished.length;
+  if (skipped > 0) {
+    en += ` ${count(skipped, 'en')} not finished yet, left out.`;
+    fr += ` ${count(skipped, 'fr')} pas encore ${skipped === 1 ? 'terminé, exclu' : 'terminés, exclus'}.`;
   }
   summary.replaceChildren(both(en, fr));
   // The large figure: the money at stake, or the number of jobs when no amount could be read.
@@ -217,39 +389,107 @@ function compare() {
   const share = byId('share', HTMLProgressElement);
   share.max = Math.max(1, total);
   share.value = n;
-  byId('download-unbilled', HTMLButtonElement).hidden = n === 0;
+  explainColumns(jobs.headers[jobCols.ref], invoices.headers[invoiceCols.ref]);
+  warnIfUnlikely(n, total);
 
+  byId('unbilled', HTMLElement).hidden = n === 0;
   const jobColumns = [jobCols.ref, jobCols.customer, jobCols.date, jobCols.amount].filter((i) => i > -1);
-  renderTable('unbilled-table', jobs.headers, jobColumns, result.unbilled, jobCols.amount);
+  const jobCells = (/** @type {string[]} */ row) => cells(jobs.headers, jobColumns, row, jobCols.amount);
+  renderTable('unbilled-table', result.unbilled.map(jobCells));
+
+  // No date here: with two more amounts, the row would not fit a phone.
+  const shortColumns = jobColumns.filter((i) => i !== jobCols.date);
+  byId('short', HTMLElement).hidden = result.shortfalls.length === 0;
+  const inBoth = (/** @type {number} */ cents) => both(money(cents, 'en'), money(cents, 'fr'));
+  renderTable(
+    'short-table',
+    result.shortfalls.map(({ row, jobCents, billedCents }) => [
+      ...cells(jobs.headers, shortColumns, row, jobCols.amount),
+      { label: both('Billed', 'Facturé'), value: inBoth(billedCents), amount: true },
+      { label: both('Gap', 'Écart'), value: inBoth(jobCents - billedCents), amount: true },
+    ]),
+  );
 
   const orphans = result.orphanInvoices.length;
   byId('orphan-summary', HTMLParagraphElement).replaceChildren(
     orphans === 1
       ? both(
-          '1 invoice mentions no job number from the jobs file. Often this is a parts-only sale or a typo in the job number.',
-          "1 facture ne mentionne aucun numéro du fichier des travaux. C'est souvent une vente de pièces ou une erreur de numéro.",
+          '1 invoice mentions no job number from your jobs list. Often this is a parts-only sale or a typo in the job number.',
+          "1 facture ne mentionne aucun numéro de votre liste de travaux. C'est souvent une vente de pièces ou une erreur de numéro.",
         )
       : both(
-          `${count(orphans, 'en')} invoices mention no job number from the jobs file. Often these are parts-only sales or a typo in the job number.`,
-          `${count(orphans, 'fr')} factures ne mentionnent aucun numéro du fichier des travaux. Ce sont souvent des ventes de pièces ou une erreur de numéro.`,
+          `${count(orphans, 'en')} invoices mention no job number from your jobs list. Often these are parts-only sales or a typo in the job number.`,
+          `${count(orphans, 'fr')} factures ne mentionnent aucun numéro de votre liste de travaux. Ce sont souvent des ventes de pièces ou une erreur de numéro.`,
         ),
   );
-  byId('download-orphans', HTMLButtonElement).hidden = orphans === 0;
+  byId('orphans', HTMLElement).hidden = orphans === 0;
   const invoiceColumns = [invoiceCols.number, invoiceCols.ref, invoiceCols.amount].filter(
     (i, index, all) => i > -1 && all.indexOf(i) === index,
   );
-  renderTable('orphan-table', invoices.headers, invoiceColumns, result.orphanInvoices, invoiceCols.amount);
+  renderTable(
+    'orphan-table',
+    result.orphanInvoices.map((row) => cells(invoices.headers, invoiceColumns, row, invoiceCols.amount)),
+  );
 }
 
 /**
- * Shows up to SHOWN_ROWS rows of the chosen columns.
- * @param {string} id
+ * Says which columns were compared, so a wrong guess is easy to spot.
+ * @param {string} jobColumn
+ * @param {string} invoiceColumn
+ */
+function explainColumns(jobColumn, invoiceColumn) {
+  byId('columns-summary', HTMLSpanElement).replaceChildren(
+    both(
+      `Compared “${jobColumn}” in your jobs with “${invoiceColumn}” in your invoices.`,
+      `« ${jobColumn} » de vos travaux comparé à « ${invoiceColumn} » de vos factures.`,
+    ),
+  );
+}
+
+/**
+ * @param {number} unbilled
+ * @param {number} total
+ */
+function warnIfUnlikely(unbilled, total) {
+  const warning = byId('warning', HTMLParagraphElement);
+  const none = total === 0;
+  warning.hidden = !none && unbilled / total <= SUSPICIOUS_SHARE;
+  if (warning.hidden) return;
+  byId('columns', HTMLDetailsElement).open = true;
+  warning.replaceChildren(
+    none
+      ? both(
+          'No finished job with a number was found. Check the job number column and the statuses below.',
+          "Aucun travail terminé avec un numéro n'a été trouvé. Vérifiez la colonne du numéro et les statuts ci-dessous.",
+        )
+      : both(
+          "Most of your jobs look unbilled. Usually that means the wrong column was compared, the two lists cover different months, or the job number isn't written on your invoices. Check the columns below first.",
+          "La plupart de vos travaux semblent non facturés. En général, la mauvaise colonne a été comparée, les deux listes couvrent des mois différents ou le numéro de travail n'est pas écrit sur vos factures. Vérifiez d'abord les colonnes ci-dessous.",
+        ),
+  );
+}
+
+/**
+ * The chosen columns of one row, ready for a table.
  * @param {string[]} headers
  * @param {number[]} columns
- * @param {string[][]} rows
- * @param {number} amountColumn right-aligned
+ * @param {string[]} row
+ * @param {number} amountColumn
+ * @returns {Cell[]}
  */
-function renderTable(id, headers, columns, rows, amountColumn) {
+const cells = (headers, columns, row, amountColumn) =>
+  columns.map((column) => {
+    const text = row[column] ?? '';
+    const amount = column === amountColumn;
+    return { label: headers[column], value: amount ? amountCell(text) : text, amount };
+  });
+
+/**
+ * Shows up to SHOWN_ROWS rows.
+ * @param {string} id
+ * @param {Cell[][]} rows
+ */
+function renderTable(id, rows) {
   const holder = byId(id, HTMLDivElement);
   if (rows.length === 0) {
     holder.replaceChildren();
@@ -257,19 +497,20 @@ function renderTable(id, headers, columns, rows, amountColumn) {
   }
   const table = document.createElement('table');
   const headRow = table.createTHead().insertRow();
-  for (const column of columns) {
+  for (const { label, amount } of rows[0]) {
     const th = document.createElement('th');
     th.scope = 'col';
-    th.textContent = headers[column];
+    if (amount) th.className = 'num';
+    th.append(label);
     headRow.append(th);
   }
   const body = table.createTBody();
   for (const row of rows.slice(0, SHOWN_ROWS)) {
     const tr = body.insertRow();
-    for (const column of columns) {
+    for (const { value, amount } of row) {
       const td = tr.insertCell();
-      td.textContent = row[column] ?? '';
-      if (column === amountColumn && parseCents(td.textContent) !== null) td.className = 'num';
+      if (amount) td.className = 'num';
+      td.append(value);
     }
   }
   /** @type {HTMLElement[]} */
@@ -293,11 +534,12 @@ function renderTable(id, headers, columns, rows, amountColumn) {
  * @param {string} name
  * @param {string[]} headers
  * @param {string[][]} rows
- * @param {string} delimiter the separator of the source file
+ * @param {string} delimiter the separator of the source file; '' for Excel, which expects its own
  */
 function download(name, headers, rows, delimiter) {
+  const separator = delimiter || (isFrench() ? ';' : ',');
   const url = URL.createObjectURL(
-    new Blob([toCsv(headers, rows, delimiter)], { type: 'text/csv;charset=utf-8' }),
+    new Blob([toCsv(headers, rows, separator)], { type: 'text/csv;charset=utf-8' }),
   );
   const link = document.createElement('a');
   link.href = url;
@@ -312,21 +554,54 @@ function download(name, headers, rows, delimiter) {
 const isFrench = () => document.documentElement.lang === 'fr';
 
 for (const which of /** @type {const} */ (['jobs', 'invoices'])) {
-  byId(`${which}-file`, HTMLInputElement).addEventListener('change', (event) => {
-    const input = /** @type {HTMLInputElement} */ (event.currentTarget);
+  const input = byId(`${which}-file`, HTMLInputElement);
+  input.addEventListener('change', () => {
     const file = input.files?.[0];
-    if (file) readFile(which, file);
+    if (file) void readFile(which, file);
+  });
+  const sheet = byId(`${which}-sheet`, HTMLSelectElement);
+  sheet.addEventListener('change', () => {
+    const name = sheet.dataset.file ?? '';
+    try {
+      useSheet(which, Number(sheet.value), name);
+    } catch (error) {
+      fail(which, error);
+    }
+  });
+  byId(`${which}-paste-use`, HTMLButtonElement).addEventListener('click', () => {
+    leaveExample();
+    try {
+      useTable(which, parseCsv(byId(`${which}-paste`, HTMLTextAreaElement).value), null);
+    } catch (error) {
+      fail(which, error);
+    }
   });
 }
 
 byId('sample', HTMLButtonElement).addEventListener('click', () => {
-  const sampleFile = (/** @type {string} */ text, /** @type {string} */ name) =>
-    new File([text], name, { type: 'text/csv' });
-  void Promise.all([
-    readFile('jobs', sampleFile(SAMPLE_JOBS, 'sample-jobs.csv')),
-    readFile('invoices', sampleFile(SAMPLE_INVOICES, 'exemple-factures.csv')),
-  ]);
+  clearAll();
+  example = true;
+  useTable('jobs', parseCsv(SAMPLE_JOBS), isFrench() ? 'exemple-travaux.csv' : 'example-jobs.csv');
+  useTable(
+    'invoices',
+    parseCsv(SAMPLE_INVOICES),
+    isFrench() ? 'exemple-factures.csv' : 'example-invoices.csv',
+  );
+  const results = byId('results', HTMLElement);
+  results.focus({ preventScroll: true });
+  results.scrollIntoView();
 });
+
+byId('clear', HTMLButtonElement).addEventListener('click', () => {
+  clearAll();
+  byId('start', HTMLHeadingElement).scrollIntoView();
+});
+
+byId('job-status', HTMLSelectElement).addEventListener('change', () => {
+  fillStatuses();
+  compare();
+});
+byId('status-list', HTMLDivElement).addEventListener('change', compare);
 
 for (const id of [
   'job-ref',
