@@ -13,22 +13,33 @@
 <script type="module" src="app.js"></script>
 </head>
 <body>
-<main>
+<header class="wrap bar">
+<a class="logo" href="../"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="var(--wire)" stroke-width="4.5" stroke-linecap="round"><path d="M5 9 C17 9 17 24 29 24"/><path d="M5 24 L29 24"/><path d="M5 39 C17 39 17 24 29 24"/></g><rect x="28" y="15" width="18" height="18" rx="5" fill="var(--hub)"/></svg><span><span lang="en">SJN open tools</span><span lang="fr">Outils libres SJN</span></span></a>
 <button class="lang" type="button" id="lang"><span lang="en">Français</span><span lang="fr">English</span></button>
-<p class="crumb"><a href="../"><span lang="en">SJN open tools</span><span lang="fr">Outils libres SJN</span></a></p>
+</header>
+<main>
+<div class="band">
+<div class="wrap">
+<div>
 <h1><span lang="en">Revenue leak finder</span><span lang="fr">Travaux non facturés</span></h1>
 <p class="lead"><span lang="en">Compare the jobs your crews finished with the invoices you sent, and see which jobs were never billed. Your files are read by your browser and never leave your computer.</span><span lang="fr">Comparez les travaux terminés par vos équipes avec les factures envoyées, et voyez quels travaux n'ont jamais été facturés. Vos fichiers sont lus par votre navigateur et ne quittent jamais votre ordinateur.</span></p>
-
+</div>
+<svg class="art" viewBox="-2 0 464 280" aria-hidden="true"><text x="0" y="18" class="soft" text-anchor="start" lang="en">Jobs done</text><text x="0" y="18" class="soft" text-anchor="start" lang="fr">Travaux terminés</text><text x="460" y="18" class="soft" text-anchor="end" lang="en">Invoices</text><text x="460" y="18" class="soft" text-anchor="end" lang="fr">Factures</text><rect class="out" x="0" y="34" width="200" height="46" rx="6"/><text x="16" y="62" class="">1041</text><path class="wire" d="M200 57H280"/><rect class="out" x="280" y="34" width="180" height="46" rx="6"/><path class="rule" d="M296 57H380"/><path class="wire" d="M424 56l6 6 11-13"/><rect class="out" x="0" y="96" width="200" height="46" rx="6"/><text x="16" y="124" class="">1043</text><path class="wire" d="M200 119H280"/><rect class="out" x="280" y="96" width="180" height="46" rx="6"/><path class="rule" d="M296 119H380"/><path class="wire" d="M424 118l6 6 11-13"/><rect class="hub" x="0" y="158" width="200" height="46" rx="6"/><text x="16" y="186" class="strong">1044</text><text x="460" y="186" class="" text-anchor="end" lang="en">Never billed</text><text x="460" y="186" class="" text-anchor="end" lang="fr">Jamais facturé</text><text x="184" y="186" class="strong" text-anchor="end" lang="en">?</text><text x="184" y="186" class="strong" text-anchor="end" lang="fr">?</text><rect class="out" x="0" y="220" width="200" height="46" rx="6"/><text x="16" y="248" class="">1045</text><path class="wire" d="M200 243H280"/><rect class="out" x="280" y="220" width="180" height="46" rx="6"/><path class="rule" d="M296 243H380"/><path class="wire" d="M424 242l6 6 11-13"/></svg>
+</div>
+</div>
+<div class="wrap">
 <section class="card" aria-labelledby="step1">
 <h2 id="step1"><span lang="en">1. Choose your two exports (CSV)</span><span lang="fr">1. Choisissez vos deux exports (CSV)</span></h2>
 <div class="files">
-<div>
+<div class="drop">
 <label for="jobs-file"><span lang="en">Jobs done (job or work order app)</span><span lang="fr">Travaux terminés (application de gestion des travaux)</span></label>
+<p class="hint"><span lang="en">Drop the file here, or click to choose it</span><span lang="fr">Déposez le fichier ici ou cliquez pour le choisir</span></p>
 <input type="file" id="jobs-file" accept=".csv,.txt,text/csv">
 <p class="status" id="jobs-status" role="status"></p>
 </div>
-<div>
+<div class="drop">
 <label for="invoices-file"><span lang="en">Invoices (accounting software)</span><span lang="fr">Factures (logiciel comptable)</span></label>
+<p class="hint"><span lang="en">Drop the file here, or click to choose it</span><span lang="fr">Déposez le fichier ici ou cliquez pour le choisir</span></p>
 <input type="file" id="invoices-file" accept=".csv,.txt,text/csv">
 <p class="status" id="invoices-status" role="status"></p>
 </div>
@@ -65,7 +76,12 @@
 
 <section class="card" id="results" aria-labelledby="step3" hidden>
 <h2 id="step3"><span lang="en">3. Jobs with no invoice</span><span lang="fr">3. Travaux sans facture</span></h2>
+<div class="panel">
+<p class="headline-label"><span lang="en">Never billed</span><span lang="fr">Jamais facturé</span></p>
+<p class="headline" id="headline"></p>
+<progress id="share" value="0" max="1" aria-hidden="true"></progress>
 <p class="summary" id="summary" aria-live="polite"></p>
+</div>
 <p><button type="button" id="download-unbilled"><span lang="en">Download the list (CSV)</span><span lang="fr">Télécharger la liste (CSV)</span></button></p>
 <div class="scroll" id="unbilled-table"></div>
 <h3><span lang="en">Invoices that match no job</span><span lang="fr">Factures sans travail correspondant</span></h3>
@@ -73,9 +89,14 @@
 <p><button type="button" class="secondary" id="download-orphans"><span lang="en">Download these invoices (CSV)</span><span lang="fr">Télécharger ces factures (CSV)</span></button></p>
 <div class="scroll" id="orphan-table"></div>
 </section>
-
-<footer><span lang="en">Need it adapted to your systems? <a href="https://calendly.com/sjnsols/30-minute-intro-call?utm_source=labs&amp;utm_medium=tool&amp;utm_campaign=revenue-leak-finder">Book a free 30-minute call</a> with <a href="https://sjnsols.com/?utm_source=labs&amp;utm_medium=tool&amp;utm_campaign=revenue-leak-finder">SJN Solutions</a> · <a href="https://github.com/sjnsols/open-tools/tree/main/site/revenue-leak-finder">Source on GitHub</a> (MIT)</span><span lang="fr">Besoin d'une version adaptée à vos systèmes? <a href="https://calendly.com/sjnsols/30-minute-intro-call?utm_source=labs&amp;utm_medium=tool&amp;utm_campaign=revenue-leak-finder">Réservez un appel gratuit de 30 minutes</a> avec <a href="https://sjnsols.com/?utm_source=labs&amp;utm_medium=tool&amp;utm_campaign=revenue-leak-finder">Solutions SJN</a> · <a href="https://github.com/sjnsols/open-tools/tree/main/site/revenue-leak-finder">Code sur GitHub</a> (MIT)</span></footer>
+</div>
 </main>
+<footer>
+<div class="wrap">
+<p class="cta"><span lang="en">Need it adapted to your systems? <a href="https://calendly.com/sjnsols/30-minute-intro-call?utm_source=labs&amp;utm_medium=tool&amp;utm_campaign=revenue-leak-finder">Book a free 30-minute call</a> with <a href="https://sjnsols.com/?utm_source=labs&amp;utm_medium=tool&amp;utm_campaign=revenue-leak-finder">SJN Solutions</a>.</span><span lang="fr">Besoin d'une version adaptée à vos systèmes? <a href="https://calendly.com/sjnsols/30-minute-intro-call?utm_source=labs&amp;utm_medium=tool&amp;utm_campaign=revenue-leak-finder">Réservez un appel gratuit de 30 minutes</a> avec <a href="https://sjnsols.com/?utm_source=labs&amp;utm_medium=tool&amp;utm_campaign=revenue-leak-finder">Solutions SJN</a>.</span></p>
+<p><span lang="en"><a href="https://github.com/sjnsols/open-tools/tree/main/site/revenue-leak-finder">Source on GitHub</a> (MIT)</span><span lang="fr"><a href="https://github.com/sjnsols/open-tools/tree/main/site/revenue-leak-finder">Code sur GitHub</a> (MIT)</span></p>
+</div>
+</footer>
 <script src="../hub.js"></script>
 </body>
 </html>

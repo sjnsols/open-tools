@@ -34,6 +34,17 @@ Don't pick a language for novelty. If two fit, take the one with the simpler set
 - Python tools: one file or one folder, standard library only, no `pip install` for users. PowerShell tools: standard modules only, except Microsoft's own Graph or ExchangeOnlineManagement module where Microsoft 365 needs it (one `Install-Module` line in the README); their tests mock those modules so they run on every OS.
 - CI finds every folder under `tools/` (`.github/scripts/discover.py`: `go.mod` = Go, `*.ps1` = PowerShell, any `*.py` = Python, SQL tools included through their Python tests) and fails on a folder it can't classify. Every tool's tests, and the browser tests, run on `ubuntu-latest`, `macos-latest` and `windows-latest`. Use the language's path and file APIs, never hard-coded `/` or `\`, and handle CRLF, UTF-8 with or without BOM, and accented names (Québec data).
 
+## Design (Serge, 2026-12-22: use the design skills, be ambitious)
+
+A tool page is a sample of our work. One that only works is not finished.
+
+- Load `anthropic-skills:frontend-design` and `21st_MCP:21st` before building a page, and `dataviz` for any number, bar or chart. Take structure from examples, never another company's look or copy. If a skill won't load, follow this section and say so in the pull request.
+- Start from `site/hub.css` and `site/revenue-leak-finder/`: top bar, tinted opening band with a drawing, the tool right after it. Same colours, type (Schibsted Grotesk) and drawing style as sjnsols.com: dashed is what people have today, solid teal is what they get, amber is the main result or button and nothing else.
+- Every tool gets its own drawing, used on its page and on the hub. Its text is in both languages.
+- Show the answer: one large result, a picture of the comparison, then the table. Large drop areas for files, never the browser's bare file button. Sample data so the result is visible before anyone uploads a file. Design the empty, error and finished states.
+- Hairlines and space instead of boxes in boxes. No grey shadows, gradients, all-caps labels or arrows on links.
+- Before the pull request, take screenshots at 1280 and 390 px, in English and French, light and dark, look at them, and fix what looks cramped, empty or like a default. Passing tests say nothing about how a page looks.
+
 ## Quality gate (must pass before merge)
 
 | Language                | Format and lint                                 | Types / static checks                            | Tests                                                                               | Security               |

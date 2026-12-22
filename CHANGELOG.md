@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-22
+
+- New look for labs.sjnsols.com, matching sjnsols.com: same type and colours, a drawing for each tool, light and dark.
+- Revenue leak finder: large drop areas for the two files, and the unbilled total shown first with the share of jobs it covers.
+- Design rules for new tools in CLAUDE.md.
+
 ## 2026-12-19
 
 - New tool: Revenue leak finder (Travaux non facturés). Compare a jobs export with an invoices export in the browser and list the jobs that were never billed, plus invoices that match no job. Reads English and French exports (semicolons, comma decimals, Windows-1252, UTF-16), downloads the lists as CSV with formulas neutralized. Live at https://labs.sjnsols.com/revenue-leak-finder/

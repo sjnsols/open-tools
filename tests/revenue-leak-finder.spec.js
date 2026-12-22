@@ -23,6 +23,8 @@ test('sample files list the unbilled jobs and their total, in both languages', a
   await page.getByRole('button', { name: 'Try it with sample files' }).click();
   await expect(page.locator('#summary')).toContainText('4 of 12 jobs have no matching invoice');
   await expect(page.locator('#summary')).toContainText('2,465.00');
+  await expect(page.locator('#headline')).toHaveText(/2,465\.00/);
+  await expect(page.locator('#share')).toHaveJSProperty('value', 4);
   const refs = await page.locator('#unbilled-table tbody tr td:first-child').allTextContents();
   expect(refs).toEqual(['1042', '1044', '1046', '1049']);
   await expect(page.locator('#orphan-table tbody tr')).toHaveCount(1);
@@ -236,4 +238,14 @@ test('matching and parsing rules', async ({ page }) => {
   });
   expect(out.utf16).toBe('Aé');
   expect(out.neutral).toEqual(["'=1+1", "'+1", '-1', "'-a", "'@x", 'ok', '-12.50']);
+});
+
+test('unreadable or blank amounts show the job count, never a total of zero', async ({ page }) => {
+  await page.goto(PAGE);
+  await page
+    .locator('#jobs-file')
+    .setInputFiles(csvFile('jobs.csv', 'Job,Customer,Amount\n7001,Demo A,\n7002,Demo B,TBD\n'));
+  await page.locator('#invoices-file').setInputFiles(csvFile('invoices.csv', 'Invoice,Job\nA1,9999\n'));
+  await expect(page.locator('#summary')).toContainText('2 of 2 jobs');
+  await expect(page.locator('#headline')).toHaveText(/2 \/ 2/);
 });
