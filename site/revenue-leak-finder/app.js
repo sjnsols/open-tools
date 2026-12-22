@@ -151,10 +151,11 @@ function useTable(which, table, name) {
   const status = byId(`${which}-status`, HTMLParagraphElement);
   status.classList.remove('error');
   const rows = table.rows.length;
+  const { skipped } = table;
   status.replaceChildren(
     both(
-      `${name ?? 'Pasted rows'}: ${count(rows, 'en')} ${rows === 1 ? 'row' : 'rows'} read`,
-      `${name ?? 'Lignes collées'} : ${count(rows, 'fr')} ${rows === 1 ? 'ligne lue' : 'lignes lues'}`,
+      `${name ?? 'Pasted rows'}: ${count(rows, 'en')} ${rows === 1 ? 'row' : 'rows'} read${skipped > 0 ? `, ${count(skipped, 'en')} heading or total ${skipped === 1 ? 'line' : 'lines'} skipped` : ''}`,
+      `${name ?? 'Lignes collées'} : ${count(rows, 'fr')} ${rows === 1 ? 'ligne lue' : 'lignes lues'}${skipped > 0 ? `, ${count(skipped, 'fr')} ${skipped === 1 ? 'ligne de titre ou de total ignorée' : 'lignes de titre ou de total ignorées'}` : ''}`,
     ),
   );
   refresh();
@@ -317,7 +318,9 @@ function refresh() {
 
   const invoiceNumber = guessColumn(invoices.headers, 'invoiceNumber');
   const invoiceRef = guessColumn(invoices.headers, 'invoiceRef', [invoiceNumber]);
-  fillSelect('invoice-ref', invoices.headers, invoiceRef, false);
+  // Never fall back to the invoice's own number: every job would look unbilled.
+  const fallback = invoices.headers.findIndex((_, index) => index !== invoiceNumber);
+  fillSelect('invoice-ref', invoices.headers, invoiceRef > -1 ? invoiceRef : fallback, false);
   fillSelect('invoice-number', invoices.headers, invoiceNumber, true);
   fillSelect('invoice-amount', invoices.headers, guessColumn(invoices.headers, 'amount', [invoiceRef]), true);
   compare();
@@ -358,8 +361,8 @@ function compare() {
       ? `1 travail sur ${count(total, 'fr')} n'a aucune facture correspondante.`
       : `${count(n, 'fr')} travaux sur ${count(total, 'fr')} n'ont aucune facture correspondante.`;
   if (result.unbilledCents !== null && n > 0) {
-    en += ` Together they are worth ${money(result.unbilledCents, 'en')} in your jobs list.`;
-    fr += ` Ensemble, ils valent ${money(result.unbilledCents, 'fr')} dans votre liste de travaux.`;
+    en += ` ${n === 1 ? 'It is' : 'Together they are'} worth ${money(result.unbilledCents, 'en')} in your jobs list.`;
+    fr += ` ${n === 1 ? 'Il vaut' : 'Ensemble, ils valent'} ${money(result.unbilledCents, 'fr')} dans votre liste de travaux.`;
   }
   if (result.unreadableAmounts > 0) {
     en += ` ${count(result.unreadableAmounts, 'en')} amounts couldn't be read and are left out of that total.`;

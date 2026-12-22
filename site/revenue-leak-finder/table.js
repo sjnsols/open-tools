@@ -7,7 +7,7 @@ export const MAX_BYTES = 25 * 1024 * 1024;
 export const MAX_ROWS = 200_000;
 
 /**
- * @typedef {{ headers: string[], rows: string[][], delimiter: string }} Table
+ * @typedef {{ headers: string[], rows: string[][], skipped: number, delimiter: string }} Table
  */
 
 /**
@@ -122,33 +122,72 @@ export function parseCsv(text) {
 /** @param {string[]} record */
 const filled = (record) => record.filter((value) => value.trim() !== '');
 
+/** Words found in the column names of job and invoice exports, English and French, without accents. */
+const COLUMN_WORDS =
+  /\b(jobs?|work orders?|wo|bon|ticket|visit|mandat|intervention|travail|customer|client|company|name|nom|date|completed|status|statut|etat|total|amount|montant|price|prix|balance|solde|invoice|facture|number|numero|num|no|ref|reference|memo|description|note|subject|objet|libelle|title|titre|type|due|echeance|tax|taxes)\b/;
+
+/** How many cells of a row read like column names: short, no digits, a known word. @param {string[]} record */
+const headerScore = (record) =>
+  filled(record).filter((cell) => {
+    const name = cell
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase();
+    return name.length <= 40 && !/\d/.test(name) && COLUMN_WORDS.test(name);
+  }).length;
+
 /**
- * Finds the header row and drops what a report adds around the data: the title lines above it, group
- * headings, totals and the footer. QuickBooks, for one, puts its company name and dates on top.
- * @param {string[][]} records rows with at least one filled cell
- * @returns {{ headers: string[], rows: string[][] }}
+ * The header is the row with the most known column names. When no row has two, it is the first one
+ * about as wide as the data, which skips the title lines of a report.
+ * @param {string[][]} top
  */
-export function toTable(records) {
-  const top = records.slice(0, TOP_LINES);
+function findHeader(top) {
+  const scores = top.map(headerScore);
+  const best = Math.max(0, ...scores);
+  if (best >= 2) return scores.indexOf(best);
   const widest = Math.max(0, ...top.map((record) => filled(record).length));
-  const headerIndex = Math.max(
+  return Math.max(
     0,
     top.findIndex((record) => filled(record).length >= Math.max(2, widest / 2)),
   );
-  const headers = uniqueHeaders(records[headerIndex] ?? []);
-  const rows = records.slice(headerIndex + 1).filter((record) => !isReportLine(record, headers.length));
-  return { headers, rows };
 }
 
 /**
+ * Finds the header row and drops what a report adds around the data: the title lines above it, group
+ * headings, totals and the footer. QuickBooks, for one, puts its company name and dates on top.
+ * `skipped` counts the lines dropped below the header, so the page can say so.
+ * @param {string[][]} records rows with at least one filled cell
+ * @returns {{ headers: string[], rows: string[][], skipped: number }}
+ */
+export function toTable(records) {
+  const headerIndex = findHeader(records.slice(0, TOP_LINES));
+  const headers = uniqueHeaders(records[headerIndex] ?? []);
+  /** @type {Set<string>} */
+  const headings = new Set();
+  const below = records.slice(headerIndex + 1);
+  const rows = below.filter((record) => !isReportLine(record, headers.length, headings));
+  return { headers, rows, skipped: below.length - rows.length };
+}
+
+/**
+ * A line a report adds, never one with data: a customer can be called "Total Comfort", so "Total X"
+ * only counts as a total when "X" was a group heading above it.
  * @param {string[]} record
  * @param {number} width
+ * @param {Set<string>} headings group headings seen so far
  */
-function isReportLine(record, width) {
-  const cells = filled(record);
-  if (/^(grand )?total( |$)/i.test(cells[0].trim())) return true;
-  // A lone cell in a wide table is a group heading or a footer, unless it looks like a job number.
-  return width > 2 && cells.length === 1 && (!/\d/.test(cells[0]) || cells[0].length > 25);
+function isReportLine(record, width, headings) {
+  const cells = filled(record).map((cell) => cell.trim());
+  const [first, ...rest] = cells;
+  if (width > 2 && rest.length === 0 && (!/\d/.test(first) || first.length > 25)) {
+    headings.add(first.toLowerCase());
+    return true;
+  }
+  if (/^(grand |sub-?|sous-)?total( general| général)?:?$/i.test(first)) {
+    return cells.length <= Math.max(2, width / 2);
+  }
+  const group = /^total (?:for |de |pour )?(.+)$/i.exec(first)?.[1];
+  return group !== undefined && headings.has(group.toLowerCase());
 }
 
 /**

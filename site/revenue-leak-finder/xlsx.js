@@ -5,8 +5,10 @@ import { all, parseXml } from './xml.js';
 
 /** Most unpacked data read from one file, so a tiny file that unpacks to gigabytes can't freeze the tab. */
 const MAX_UNPACKED = 80 * 1024 * 1024;
-/** Excel's own column limit. */
-const MAX_COLUMNS = 16_384;
+/** Columns read; what is further right is ignored. */
+const MAX_COLUMNS = 256;
+/** Most cells kept from one sheet, empty ones included, so a crafted file can't fill the memory. */
+const MAX_CELLS = 5_000_000;
 
 /**
  * @typedef {import('./xml.js').Node} Node
@@ -147,9 +149,11 @@ const textOf = (node) =>
 function findDateStyles(styles) {
   const custom = new Set(
     all(styles, 'numFmt')
-      .filter((format) =>
-        /[ymd]/i.test((format.attributes.get('formatCode') ?? '').replace(/"[^"]*"|\[[^\]]*\]|\\./g, '')),
-      )
+      .filter((format) => {
+        const code = (format.attributes.get('formatCode') ?? '').replace(/"[^"]*"|\[[^\]]*\]|\\./g, '');
+        // "m" is a month, unless hours or seconds next to it make it minutes.
+        return /[yd]/i.test(code) || (/m/i.test(code) && !/[hs]/i.test(code));
+      })
       .map((format) => Number(format.attributes.get('numFmtId'))),
   );
   /** @type {Set<number>} */
@@ -171,16 +175,19 @@ function findDateStyles(styles) {
 function readRows(sheet, strings, dateStyles, from1904) {
   /** @type {string[][]} */
   const records = [];
+  let cells = 0;
   for (const row of all(sheet, 'row')) {
     /** @type {string[]} */
     const record = [];
     for (const cell of row.children) {
       const column = columnIndex(cell.attributes.get('r')) ?? record.length;
-      if (column >= MAX_COLUMNS) throw new Error('not-excel');
+      if (column >= MAX_COLUMNS) continue;
       while (record.length < column) record.push('');
       record[column] = cellText(cell, strings, dateStyles, from1904);
     }
     if (record.some((value) => value.trim() !== '')) records.push(record);
+    cells += record.length;
+    if (cells > MAX_CELLS) throw new Error('too-many-rows');
     if (records.length > MAX_ROWS + 1) throw new Error('too-many-rows');
   }
   return records;

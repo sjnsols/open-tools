@@ -49,6 +49,7 @@ Then open http://localhost:8080/revenue-leak-finder/.
 - A job counts as billed when any invoice mentions its number. The check for jobs billed for less needs an amount in both lists. It skips an invoice that covers several jobs, ignores gaps under 1.00, and can't tell a deposit, a discount or tax counted on one side only from a real gap.
 - Older Excel files (.xls) and files with a password can't be read: save them as .xlsx first. Dates in Excel files are read as dates; other formats show the plain number.
 - If your job numbers share the same digits with different letter prefixes ("A100" and "B100"), an invoice that says only "100" counts for both. An invoice for "A100" never counts for "B100".
+- A job number of one or two digits is found in a sentence only right after a word such as "Job" or "Bon" ("Job 12 repair").
 - A number in a memo that isn't a job number (a quantity of 3 digits or more, a part or invoice number) can match a job with that number. Amounts and dates are ignored.
 - Separators inside a job number are ignored, so "12-345" and "123-45" are the same job.
 - Up to 25 MB and 200,000 rows per file. Export a shorter period if a file is bigger.
@@ -111,6 +112,7 @@ Ouvrez ensuite http://localhost:8080/revenue-leak-finder/.
 - Un travail est considéré comme facturé dès qu'une facture mentionne son numéro. La vérification des travaux facturés pour moins demande un montant dans les deux listes. Elle laisse de côté une facture qui couvre plusieurs travaux, ignore les écarts de moins de 1,00 et ne distingue pas un acompte, un rabais ou des taxes comptées d'un seul côté d'un vrai écart.
 - Les anciens fichiers Excel (.xls) et ceux avec mot de passe ne peuvent pas être lus : enregistrez-les d'abord en .xlsx. Les dates des fichiers Excel sont lues comme des dates; les autres formats affichent le nombre brut.
 - Si vos numéros ont les mêmes chiffres avec des préfixes différents (« A100 » et « B100 »), une facture qui indique seulement « 100 » compte pour les deux. Une facture pour « A100 » ne compte jamais pour « B100 ».
+- Un numéro de travail d'un ou deux chiffres n'est trouvé dans une phrase que juste après un mot comme « Travail » ou « Bon » (« Bon 12, réparation »).
 - Un nombre dans une note qui n'est pas un numéro de travail (une quantité de 3 chiffres ou plus, un numéro de pièce ou de facture) peut correspondre à un travail portant ce numéro. Les montants et les dates sont ignorés.
 - Les séparateurs à l'intérieur d'un numéro sont ignorés : « 12-345 » et « 123-45 » sont le même travail.
 - Jusqu'à 25 Mo et 200 000 lignes par fichier. Exportez une période plus courte si un fichier est plus gros.

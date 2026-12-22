@@ -226,7 +226,10 @@ test('matching and parsing rules', async ({ page }) => {
     };
   });
   expect(out.keys).toEqual(['WO1042', '1042', 'WO1042', 'BONE12']);
-  expect(out.text).toEqual(['1042', 'WO77']);
+  expect(out.text).toEqual([
+    { whole: '1042', parts: [] },
+    { whole: 'WO77', parts: [] },
+  ]);
   expect(out.cents).toEqual([123450, 123450, -8500, -1200, 150, null, null, null]);
   expect(out.strict).toEqual([['B100']]);
   expect(out.loose).toEqual([]);
@@ -235,13 +238,14 @@ test('matching and parsing rules', async ({ page }) => {
   expect(out.amountsInMemo).toEqual([['420'], ['285'], ['2026']]);
   expect(out.unreadable.unreadableAmounts).toBe(1);
   expect(out.unreadable.unbilledCents).toBe(1000);
-  expect(out.sepLine).toEqual({ headers: ['Job', 'Client'], rows: [['1', 'A']], delimiter: ';' });
+  expect(out.sepLine).toEqual({ headers: ['Job', 'Client'], rows: [['1', 'A']], skipped: 0, delimiter: ';' });
   expect(out.unclosed).toBe('unclosed-quote');
   expect(out.tooMany).toBe('too-many-rows');
   expect(out.atCap).toBe(200000);
   expect(out.semicolons).toBe('\uFEFFa;b\r\n"1;2";3,5\r\n');
   expect(out.csv).toEqual({
     delimiter: ';',
+    skipped: 0,
     headers: ['a', 'b'],
     rows: [
       ['x;1', 'say "hi"'],
@@ -296,7 +300,9 @@ test('Excel files are read: dates, a QuickBooks-style report with titles and tot
   await page.locator('#jobs-file').setInputFiles(excelFile('jobs.xlsx', jobs));
   await expect(page.locator('#next')).toContainText('Now add your invoices');
   await page.locator('#invoices-file').setInputFiles(excelFile('invoices.xlsx', invoices));
-  await expect(page.locator('#invoices-status')).toContainText('1 row read');
+  await expect(page.locator('#invoices-status')).toContainText(
+    '1 row read, 4 heading or total lines skipped',
+  );
   await expect(page.locator('#summary')).toContainText('1 of 2 jobs has no matching invoice');
   await expect(page.locator('#unbilled-table tbody tr')).toHaveText(
     '501Café Exemple2026-11-011,285.501 285,50',
@@ -433,4 +439,91 @@ test('the XML reader handles prefixes, entities and quotes, and refuses broken f
   expect(out.b).toEqual([['café &lt; A', ['n', '1 > 0'], ['id', 'q"']], ['']]);
   expect(out.cdata).toBe('<raw>');
   expect(out.refused).toEqual(Array(9).fill(true));
+});
+
+test('awkward but real lists never hide a paid job or invent an unpaid one', async ({ page }) => {
+  await page.goto(PAGE);
+  const out = await page.evaluate(async () => {
+    const m = await import('/revenue-leak-finder/matching.js');
+    const t = await import('/revenue-leak-finder/table.js');
+    /** Job numbers left without an invoice, from CSV text, with the same guesses as the page. */
+    const run = (/** @type {string} */ jobsText, /** @type {string} */ invoicesText) => {
+      const jobs = t.parseCsv(jobsText);
+      const inv = t.parseCsv(invoicesText);
+      const ref = m.guessColumn(jobs.headers, 'jobRef');
+      const number = m.guessColumn(inv.headers, 'invoiceNumber');
+      const result = m.findUnbilled(
+        jobs.rows,
+        { ref, customer: -1, date: -1, amount: m.guessColumn(jobs.headers, 'amount') },
+        inv.rows,
+        {
+          ref: m.guessColumn(inv.headers, 'invoiceRef', [number]),
+          number,
+          amount: m.guessColumn(inv.headers, 'amount'),
+          searchText: true,
+        },
+      );
+      return { unbilled: result.unbilled.map((row) => row[ref]), gaps: result.shortfalls.length };
+    };
+    const jobs = (/** @type {string[]} */ ...numbers) =>
+      'Job,Total\n' + numbers.map((n) => `${n},100`).join('\n');
+    const memo = (/** @type {string[]} */ ...memos) =>
+      'Invoice,Memo\n' + memos.map((text, i) => `F${i},"${text}"`).join('\n');
+    return {
+      totalCustomerInvoices: run(
+        'Job,Customer,Total\n1042,Total Comfort,900\n1043,Demo,10',
+        'Customer,Invoice,Memo,Amount\nTotal Comfort,F1,Job 1042,900\nDemo,F2,Job 1043,10',
+      ),
+      totalCustomerJobs: t.parseCsv('Customer,Job,Total\nTotal,1042,900\nTotal Comfort,1043,5\nTOTAL,,905')
+        .rows,
+      oldQuickBooksTotals: t.parseCsv('Num,Memo,Amount\nDemo Garage,,\nF1,Job 5,90\nTotal Demo Garage,,90')
+        .rows,
+      slashes: run(
+        jobs('1042', '1043', '1044', '1048', '1049', '1050'),
+        memo('Jobs 1042/1043', '1044-repair', '1048&1049'),
+      ),
+      prefixesStayApart: run(jobs('B100'), memo('A-100', 'A100/A200')),
+      years: run(jobs('2026-101', '2026-102'), memo('Ref 2026-101')),
+      short: run(jobs('12', '2', '7'), memo('Job 12 repair', 'Travail 2 heures', 'Bon no 7')),
+      continued: run('Job,Total\n1042,500', 'Invoice,Memo,Amount\nF1,Job 1042,200\n,Labour,300'),
+      titleCells: t.parseCsv('Acme Inc,Jobs report,,\nJob #,Customer,Status,Total\n1,A,Done,5').headers,
+      titleDates: t.parseCsv('From,2026-01-01,To,2026-12-31\nJob,Customer,Status,Total\n1,A,Done,5').headers,
+      subject: m.guessColumn(['Invoice #', 'Client', 'Subject', 'Total'], 'invoiceRef', [0]),
+      statuses: m.finishedStatuses(['Finished', 'Unfinished', 'Uncompleted', 'Inachevé']),
+      cents: ['5,00 $ CA', '1,234.50-', 'US$ 7.00'].map(m.parseCents),
+    };
+  });
+  expect(out).toEqual({
+    totalCustomerInvoices: { unbilled: [], gaps: 0 },
+    totalCustomerJobs: [
+      ['Total', '1042', '900'],
+      ['Total Comfort', '1043', '5'],
+    ],
+    oldQuickBooksTotals: [['F1', 'Job 5', '90']],
+    slashes: { unbilled: ['1050'], gaps: 0 },
+    prefixesStayApart: { unbilled: ['B100'], gaps: 0 },
+    years: { unbilled: ['2026-102'], gaps: 0 },
+    short: { unbilled: ['2'], gaps: 0 },
+    continued: { unbilled: [], gaps: 0 },
+    titleCells: ['Job #', 'Customer', 'Status', 'Total'],
+    titleDates: ['Job', 'Customer', 'Status', 'Total'],
+    subject: 2,
+    statuses: ['Finished'],
+    cents: [500, -123450, 700],
+  });
+});
+
+test('a workbook with cells far to the right is read without filling the memory', async ({ page }) => {
+  await page.goto(PAGE);
+  const rows = Array.from(
+    { length: 3000 },
+    (_, i) => `<row><c r="A${i + 1}"><v>${i}</v></c><c r="XFD${i + 1}"><v>1</v></c></row>`,
+  );
+  const book = zip({
+    'xl/workbook.xml': '<workbook><sheets><sheet name="S" id="r1"/></sheets></workbook>',
+    'xl/_rels/workbook.xml.rels': '<Relationships><Relationship Id="r1" Target="s.xml"/></Relationships>',
+    'xl/s.xml': `<worksheet><sheetData>${rows.join('')}</sheetData></worksheet>`,
+  });
+  await page.locator('#jobs-file').setInputFiles(excelFile('wide.xlsx', book));
+  await expect(page.locator('#jobs-status')).toContainText('rows read');
 });

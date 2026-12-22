@@ -47,20 +47,40 @@ export function looseKey(key) {
 /** Words in a memo that are amounts or dates, not job numbers: "420,00", "1285.50", "2026-11-03", "03/11/2026". */
 const NOT_A_JOB = /^(?:\$?\d+[.,]\d{2}\$?|\d{1,4}[-/.]\d{1,2}[-/.]\d{1,4})$/;
 
+/** A 1- or 2-digit job number counts only right after a word such as "job", and not as a quantity. */
+const SHORT_JOB =
+  /\b(?:jobs?|wo|work order|bon|ticket|travail)\s*(?:#|no\.?|n°)?\s*(\d{1,2})\b(?![.,/-]\d)(?!\s*(?:h|hrs?|hours?|heures?|x)\b)/gi;
+
 /**
  * Splits free text (a memo such as "Bon 1042 - entretien") into keys that could be job numbers.
  * Only words with a digit and at least 3 characters count, so a quantity like "2" can't match
  * job 2; amounts and dates are skipped. A comma between digits stays inside the word ("420,00").
+ * Each word gives its whole key, then the numbers inside it ("1042/1043", "1044-repair"), to try
+ * only when the whole word is not a known job.
  * @param {string} text
- * @returns {string[]}
+ * @returns {{ whole: string, parts: string[] }[]}
  */
 export function keysInText(text) {
-  return text
+  const words = text
     .replace(/,(?!\d)|(?<!\d),/g, ' ')
     .split(/[\s;:()[\]{}]+/)
     .filter((word) => word.length >= 3 && /\d/.test(word) && !NOT_A_JOB.test(word))
-    .map(normalizeKey)
-    .filter(Boolean);
+    .map((word) => ({ whole: normalizeKey(word), parts: numbersInside(word) }));
+  const short = [...text.matchAll(SHORT_JOB)].map((match) => ({ whole: normalizeKey(match[1]), parts: [] }));
+  return [...words, ...short].filter((word) => word.whole !== '');
+}
+
+/**
+ * "1042/1043" → 1042 and 1043; "1044-repair" → 1044. "A-100" stays whole: its number alone could be
+ * another job's.
+ * @param {string} word
+ */
+function numbersInside(word) {
+  return word
+    .split(/[/&+,|]/)
+    .map((piece) => piece.replace(/(\d)[-_.]?[a-z\u00c0-\u024f][^\d]*$/i, '$1'))
+    .filter((piece) => piece !== word && piece.length >= 3 && /\d/.test(piece))
+    .map(normalizeKey);
 }
 
 /**
@@ -70,15 +90,15 @@ export function keysInText(text) {
  * @returns {number | null}
  */
 export function parseCents(value) {
-  let text = value.replace(/[\s\u00a0\u202f$€£]|CAD|USD/gi, '');
+  let text = value.replace(/[\s\u00a0\u202f$€£]|CAD?|USD?/gi, '');
   let sign = 1;
   if (/^\(.*\)$/.test(text)) {
     sign = -1;
     text = text.slice(1, -1);
   }
-  if (text.startsWith('-')) {
+  if (text.startsWith('-') || text.endsWith('-')) {
     sign = -sign;
-    text = text.slice(1);
+    text = text.replace(/^-|-$/, '');
   }
   if (!/^[\d.,]+$/.test(text) || !/\d/.test(text)) return null;
   const lastComma = text.lastIndexOf(',');
@@ -108,7 +128,7 @@ const PATTERNS = {
   invoiceRef: [
     /(job|work order|bon de travail|ticket|intervention|mandat)/,
     /^(ref|reference|po|p\.o\.)/,
-    /(memo|description|message|note|detail)/,
+    /(memo|description|message|note|detail|subject|objet|libelle|title|titre)/,
   ],
   invoiceNumber: [/(invoice|facture)\s*(#|no|n°|num|number|numero)?$/, /^(no|n°|numero) (de )?facture/],
   status: [/^(job |work order )?(status|statut|etat|stage)/, /(status|statut)$/],
@@ -126,7 +146,8 @@ const plain = (value) =>
 
 const DONE =
   /(complete|termine|done|finish|fini|closed|ferme|livre|delivered|invoic|factur|paid|paye|archive)/;
-const NOT_DONE = /(incomplete|not |non |pas |in progress|en cours|partial|partiel)/;
+const NOT_DONE =
+  /(incomplet|inacheve|\bun(finish|complet)|not |non |pas |in progress|en cours|partial|partiel)/;
 
 /**
  * Which values of a status column mean the work is finished. When none is recognized, all of them:
@@ -236,8 +257,11 @@ function groupInvoices(jobKeys, invoices, cols) {
 
   /** @type {Map<string, Bill>} */
   const bills = new Map();
+  // A row without an invoice number continues the invoice above it: some exports write it once.
+  let above = '';
   invoices.forEach((row, index) => {
-    const id = cellAt(row, cols.number).trim() || `row ${index}`;
+    above = cellAt(row, cols.number).trim() || above;
+    const id = above || `row ${index}`;
     const bill = bills.get(id) ?? { jobs: new Set(), rows: [], cents: 0 };
     bills.set(id, bill);
     bill.rows.push(row);
@@ -245,8 +269,14 @@ function groupInvoices(jobKeys, invoices, cols) {
     const cents = cell.trim() === '' ? 0 : parseCents(cell);
     bill.cents = bill.cents === null || cents === null ? null : bill.cents + cents;
     const text = cellAt(row, cols.ref);
-    const candidates = [normalizeKey(text), ...(cols.searchText ? keysInText(text) : [])];
-    for (const key of candidates.filter(Boolean).flatMap(jobsFor)) bill.jobs.add(key);
+    const whole = normalizeKey(text);
+    /** @type {{ whole: string, parts: string[] }[]} */
+    const words = [{ whole, parts: [] }, ...(cols.searchText ? keysInText(text) : [])];
+    for (const word of words) {
+      const exact = word.whole ? jobsFor(word.whole) : [];
+      const found = exact.length > 0 ? exact : word.parts.flatMap(jobsFor);
+      for (const key of found) bill.jobs.add(key);
+    }
   });
   return [...bills.values()];
 }
