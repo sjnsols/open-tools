@@ -1,6 +1,7 @@
 // Reading the transaction files banks let people download. Each bank has its own layout, and several
 // (Desjardins, TD, CIBC) have no header row, so the first line is already a transaction.
 import { parseCents } from '../revenue-leak-finder/matching.js';
+import { findColumns } from './columns.js';
 import { plain } from './text.js';
 
 /**
@@ -262,12 +263,12 @@ const NAMES = {
  */
 function readWithHeader(records) {
   const at = records.slice(0, TOP_ROWS).findIndex((row) => {
-    const found = findColumns(row);
+    const found = findColumns(row, NAMES);
     return found.date > -1 && (found.amount > -1 || (found.out > -1 && found.in > -1));
   });
   if (at === -1) return null;
   const columns = records[at].map((name) => name.trim());
-  const col = findColumns(columns);
+  const col = findColumns(columns, NAMES);
   const names = columns.map(plain);
   const layout = names.includes('cad$')
     ? 'rbc'
@@ -298,27 +299,6 @@ function readWithHeader(records) {
     return line;
   });
   return { layout, columns, lines };
-}
-
-/**
- * @param {string[]} header
- * @returns {Record<keyof typeof NAMES, number>} column indexes, -1 when the file has no such column
- */
-function findColumns(header) {
-  const names = header.map(plain);
-  /** @type {Set<number>} */
-  const taken = new Set();
-  const found = /** @type {Record<keyof typeof NAMES, number>} */ ({});
-  for (const [kind, patterns] of Object.entries(NAMES)) {
-    let index = -1;
-    for (const pattern of patterns) {
-      index = names.findIndex((name, i) => !taken.has(i) && pattern.test(name));
-      if (index > -1) break;
-    }
-    if (index > -1) taken.add(index);
-    found[/** @type {keyof typeof NAMES} */ (kind)] = index;
-  }
-  return found;
 }
 
 const NUMERIC_DATE = /^(\d{1,2})[/.-](\d{1,2})[/.-](\d{4}|\d{2})\b/;

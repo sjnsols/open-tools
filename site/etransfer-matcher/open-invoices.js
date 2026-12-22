@@ -2,6 +2,7 @@
 // invoice number, a customer and the amount still owed.
 import { parseCents } from '../revenue-leak-finder/matching.js';
 import { orderIn, readDate } from '../shared/bank-file.js';
+import { findColumns } from '../shared/columns.js';
 import { plain } from '../shared/text.js';
 
 /**
@@ -53,12 +54,12 @@ const filled = (row) => row.map((value) => value.trim()).filter(Boolean);
  */
 export function readOpenInvoices(records, chosen = {}) {
   const at = records.slice(0, TOP_ROWS).findIndex((row) => {
-    const found = findColumns(row);
+    const found = findColumns(row, NAMES);
     return found.owed > -1 && found.number > -1;
   });
   if (at === -1) throw new Error('no-invoice-columns');
   const headers = records[at].map((name, index) => name.trim() || `(${index + 1})`);
-  const columns = { ...findColumns(records[at]), ...chosen };
+  const columns = { ...findColumns(records[at], NAMES), ...chosen };
   const rows = records.slice(at + 1);
   if (rows.length === 0) throw new Error('empty');
 
@@ -130,22 +131,4 @@ function isTotal(first, headings) {
   if (/^(grand )?total( general)?:?$/.test(text)) return true;
   const group = /^total (?:for |de |des |pour )?(.+)$/.exec(text)?.[1];
   return group !== undefined && headings.has(group);
-}
-
-/** @param {string[]} header @returns {Columns} */
-function findColumns(header) {
-  const names = header.map((name) => plain(name).replace(/[._]/g, ' ').trim());
-  /** @type {Set<number>} */
-  const taken = new Set();
-  const found = /** @type {Columns} */ ({});
-  for (const [kind, patterns] of Object.entries(NAMES)) {
-    let index = -1;
-    for (const pattern of patterns) {
-      index = names.findIndex((name, i) => !taken.has(i) && pattern.test(name));
-      if (index > -1) break;
-    }
-    if (index > -1) taken.add(index);
-    found[/** @type {keyof Columns} */ (kind)] = index;
-  }
-  return found;
 }
