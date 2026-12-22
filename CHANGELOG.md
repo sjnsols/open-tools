@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-22, E-transfer payment matcher
+
+- New tool: E-transfer payment matcher (Virements Interac et factures). Give it a bank file and a list of unpaid invoices; it reads who sent each Interac e-Transfer and shows the invoices it pays to the cent, one transfer for several invoices included. Sure matches are kept apart from those to check, with the reason for each. Downloads as CSV.
+- Reads the bank files of Desjardins, RBC, TD, CIBC, BMO and Scotiabank as they are, including those without column names, and any file with named columns in English or French.
+
 ## 2026-12-22
 
 - New look for labs.sjnsols.com, matching sjnsols.com: same type and colours, a drawing for each tool, light and dark.
