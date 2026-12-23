@@ -5,6 +5,7 @@ test('hub lists the tools in both languages without overflow', async ({ page }) 
   await expect(page.getByRole('heading', { name: 'SJN open tools' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'FieldCheck' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Revenue leak finder' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Dynamics GP exporter' })).toBeVisible();
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth),
   ).toBe(0);

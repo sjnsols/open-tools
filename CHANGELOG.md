@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-22, Dynamics GP exporter
+
+- New tool: Dynamics GP exporter (Exportateur Dynamics GP), the first program to download. It reads a GP company on SQL Server and writes one CSV per table with readable names, account numbers next to their index, codes in words, a data dictionary and a summary of the rows read and written. It only reads. Not yet tried on a real GP database.
+
 ## 2026-12-22
 
 - New look for labs.sjnsols.com, matching sjnsols.com: same type and colours, a drawing for each tool, light and dark.

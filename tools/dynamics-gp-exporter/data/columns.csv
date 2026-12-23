@@ -1,0 +1,526 @@
+Column,Name,Source
+ACCATNUM,Account Category Number,SJN
+ACCTAMNT,Account Amount,Microsoft
+ACCTENTR,Account Entry Allowed,SJN
+ACCTTYPE,Account Type,SJN
+ACPURIDX,Accrued Purchases Index,Microsoft
+ACTDESCR,Account Description,SJN
+ACTINDX,Account Index,Microsoft
+ACTIVE,Active,SJN
+ACTLSHIP,Actual Ship Date,Microsoft
+ACTNUMBR_1,Account Segment 1,Microsoft
+ACTNUMBR_2,Account Segment 2,Microsoft
+ACTNUMBR_3,Account Segment 3,Microsoft
+ACTNUMBR_4,Account Segment 4,Microsoft
+ACTNUMBR_5,Account Segment 5,Microsoft
+ACTNUMBR_6,Account Segment 6,Microsoft
+ACTNUMBR_7,Account Segment 7,Microsoft
+ACTNUMBR_8,Account Segment 8,Microsoft
+ACTNUMST,Account Number,SJN
+ADDRESS1,Address 1,Microsoft
+ADDRESS2,Address 2,Microsoft
+ADDRESS3,Address 3,Microsoft
+ADDRSOURCE,Address Source,Microsoft
+ADRSCODE,Address Code,Microsoft
+AGNGBUKT,Aging Bucket,Microsoft
+ALLOCABY,Allocate By,Microsoft
+ALLOWSOCMTS,Allow SO Commitments,Microsoft
+APLYWITH,Apply Withholding,Microsoft
+ATYALLOC,QTY Allocated,Microsoft
+BACHNUMB,Batch Number,Microsoft
+BACKDATE,Back Order Date,Microsoft
+BACKOUTFREIGHTTAXAMT,Backout Freight Tax Amount,Microsoft
+BACKOUTMISCTAXAMT,Backout Misc Tax Amount,Microsoft
+BACKOUTTRADEDISC,Backout Trade Discount Amount,Microsoft
+BALFWDNM,Balance Forward Number,Microsoft
+BANKID,Bank ID,SJN
+BANKNAME,Bank Name,SJN
+BCHSOURC,Batch Source,Microsoft
+BCKTXAMT,Backout Tax Amount,Microsoft
+BKTFRTAM,Backout Freight Amount,Microsoft
+BKTMSCAM,Backout Misc Amount,Microsoft
+BKTPURAM,Backout Purchases Amount,Microsoft
+BKTSLSAM,Backout Sales Amount,Microsoft
+BLNKTLINEEXTQTYSUM,Total Blanket Line Ext Qty,Microsoft
+BNKACTNM,Bank Account Number,SJN
+BNKBRNCH,Bank Branch,SJN
+BRKFLD1,Break Field 1,Microsoft
+BRKFLD2,Break Field 2,Microsoft
+BRKFLD3,Break Field 3,Microsoft
+BSIVCTTL,Based On Invoice Total,Microsoft
+BUYERID,Buyer ID,Microsoft
+CALCULATEDATEFROM,Calculate Date From,Microsoft
+CALCULATEDATEFROMDAYS,Calculate Date From Days,Microsoft
+CANCSUB,Canceled Subtotal,Microsoft
+CAPITAL_ITEM,Capital Item,Microsoft
+CARDNAME,Card Name,Microsoft
+CASHAMNT,Cash Amount,Microsoft
+CBKIDCHK,Checkbook ID Check,Microsoft
+CBKIDCRD,Checkbook ID Credit Card,Microsoft
+CBKIDCSH,Checkbook ID Cash,Microsoft
+CBUVATMD,CB_Use_VAT_Mode,Microsoft
+CBVAT,Cash Based VAT,Microsoft
+CCODE,Country Code,Microsoft
+CHEKBKID,Checkbook ID,Microsoft
+CHEKNMBR,Check Number,Microsoft
+CITY,City,SJN
+CMMSLAMT,Commission Sale Amount,Microsoft
+CMPANYID,Company ID,Microsoft
+CMPNTSEQ,Component Sequence,Microsoft
+CMPNYNAM,Company Name,Microsoft
+CMUSRDF1,User Defined 1,SJN
+CMUSRDF2,User Defined 2,SJN
+CNTCPRSN,Contact Person,Microsoft
+CNTRLBLKTBY,Control Blanket By,Microsoft
+CNTRLTYP,Control Type,Microsoft
+CODAMNT,COD Amount,Microsoft
+COMAPPTO,Commission Applied To,Microsoft
+COMDLRAM,Commission Dollar Amount,Microsoft
+COMMAMNT,Commission Amount,Microsoft
+COMMENT1,Comment 1,SJN
+COMMENT2,Comment 2,SJN
+COMMNTID,Comment ID,Microsoft
+CONFIRM1,Confirm With,Microsoft
+CONTACT,Contact,SJN
+CONTENDDTE,Contract End Date,Microsoft
+CONTITEMNBR,Contract Item Number,Microsoft
+CONTLNSEQNBR,Contract Line SEQ Number,Microsoft
+CONTNBR,Contract Number,Microsoft
+CONTRACTEXCHANGERATESTAT,Contract Exchange Rate Status,Microsoft
+CONTSERIALNBR,Contract Serial Number,Microsoft
+CONTSTARTDTE,Contract Start Date,Microsoft
+CORRCTN,Correction,Microsoft
+COSTAMNT,Cost Amount,Microsoft
+COSTCATID,Cost Category ID,Microsoft
+COSTCODE,Cost Code,Microsoft
+COSTTYPE,Cost Code Type,Microsoft
+COUNTRY,Country,SJN
+CPRCSTNM,Corporate Customer Number,Microsoft
+CRDTAMNT,Credit Amount,Microsoft
+CREATDDT,Created Date,Microsoft
+CREDTLMT,Vendor Credit Limit Type,SJN
+CRLMTAMT,Credit Limit Amount,Microsoft
+CRLMTDLR,Credit Limit Amount,SJN
+CRLMTTYP,Credit Limit Type,SJN
+CSHRCTYP,Cash Receipt Type,Microsoft
+CSLSINDX,Cost Of Sales Index,Microsoft
+CSPORNBR,Customer Purchase Order Number,Microsoft
+CSTPONBR,Customer PO Number,Microsoft
+CURNCYID,Currency ID,Microsoft
+CURRBLNC,Current Balance,SJN
+CURRCOST,Current Cost,SJN
+CURRNIDX,Currency Index,Microsoft
+CURTRXAM,Current Trx Amount,Microsoft
+CUSTCLAS,Customer Class,SJN
+CUSTDISC,Customer Discount,SJN
+CUSTNAME,Customer Name,Microsoft
+CUSTNMBR,Customer Number,Microsoft
+DEBITAMT,Debit Amount,Microsoft
+DECPLCUR,Decimal Places Currency,Microsoft
+DECPLQTY,Decimal Places QTYS,Microsoft
+DELETE1,Delete,Microsoft
+DENXRATE,Denomination Exchange Rate,Microsoft
+DEPRECVD,Deposit Received,Microsoft
+DINVPDOF,Date Invoice Paid Off,Microsoft
+DIRECTDEBIT,Direct Debit,Microsoft
+DISAMTAV,Discount Amount Available,Microsoft
+DISAVAMT,Discount Available Amount,Microsoft
+DISAVTKN,Discount Available Taken,Microsoft
+DISCAMNT,Discount Amount,Microsoft
+DISCDATE,Discount Date,Microsoft
+DISCDTDS,Discount Date/Days,Microsoft
+DISCFRGT,Discount Available Freight,Microsoft
+DISCMISC,Discount Available Misc,Microsoft
+DISCOUNTMONTH,Discount Month,Microsoft
+DISCRTND,Discount Returned,Microsoft
+DISCSALE,Discount Available Sales,Microsoft
+DISCTYPE,Discount Type,Microsoft
+DISGRPER,Discount Grace Period,Microsoft
+DISTKNAM,Discount Taken Amount,Microsoft
+DMGDINDX,Damaged Index,Microsoft
+DOCAMNT,Document Amount,Microsoft
+DOCDATE,Document Date,Microsoft
+DOCID,Document ID,Microsoft
+DOCNCORR,Document Number Corrected,Microsoft
+DOCNUMBR,Document Number,Microsoft
+DOCTYPE,Document Type,Microsoft
+DROPSHIP,Drop Ship,Microsoft
+DSCDLRAM,Discount Dollar Amount,Microsoft
+DSCLCTYP,Discount Calculate Type,Microsoft
+DSCPCTAM,Discount Percent Amount,Microsoft
+DSCRIPTN,Description,SJN
+DSTBTCH1,Dest Batch 1,Microsoft
+DSTBTCH2,Dest Batch 2,Microsoft
+DTLSTREP,Date Last Repeated,Microsoft
+DUEDATE,Due Date,Microsoft
+DUEDTDS,Due Date/Days,Microsoft
+DUEGRPER,Due Date Grace Period,Microsoft
+DUEMONTH,Due Month,Microsoft
+DUETYPE,Due Type,Microsoft
+DYSTINCR,Days to Increment,Microsoft
+ECTRX,EC Transaction,Microsoft
+EFTFLAG,EFT Flag,Microsoft
+EXCEPTIONALDEMAND,Exceptional Demand,Microsoft
+EXCHDATE,Exchange Date,Microsoft
+EXGTBLID,Exchange Table ID,Microsoft
+EXTDCOST,Extended Cost,Microsoft
+EXTQTYAL,Existing Qty Available,Microsoft
+EXTQTYSEL,Existing Qty Selected,Microsoft
+FAX,Fax Number,Microsoft
+FAXNUMBR,Fax Number,Microsoft
+FREEONBOARD,Free On Board,Microsoft
+FRGTTXBL,Freight Taxable,Microsoft
+FRSTINDT,First Invoice Date,SJN
+FRTAMNT,Freight Amount,Microsoft
+FRTSCHID,Freight Schedule ID,Microsoft
+FRTTXAMT,Freight Tax Amount,Microsoft
+FSTRCPTDT,First Receipt Date,Microsoft
+FUFILDAT,Fulfillment Date,Microsoft
+GLPOSTDT,GL Posting Date,Microsoft
+GSTDSAMT,GST Discount Amount,Microsoft
+HOLD,Hold,SJN
+HSTYEAR,History Year,SJN
+ICTRX,IC TRX,Microsoft
+INACTIVE,Inactive,SJN
+INSRINDX,In Service Index,Microsoft
+INUSINDX,In Use Index,Microsoft
+INVINDX,Inventory Index,Microsoft
+INVODATE,Invoice Date,Microsoft
+INVOICERECEIPTDATE,Invoice Receipt Date,Microsoft
+ISLINEINTRA,IsLineIntrastat,Microsoft
+ITEMCODE,Item Code,Microsoft
+ITEMDESC,Item Description,Microsoft
+ITEMNMBR,Item Number,Microsoft
+ITEMSHWT,Item Shipping Weight,SJN
+ITEMTYPE,Item Type,Microsoft
+ITMCLSCD,Item Class,SJN
+ITMGEDSC,Item Generic Description,SJN
+ITMSHNAM,Item Short Name,SJN
+ITMTRKOP,Item Tracking Option,Microsoft
+ITMTSHID,Item Tax Schedule ID,Microsoft
+IVITMTXB,IV Item Taxable,Microsoft
+IVIVINDX,IV IV Index,Microsoft
+JOBNUMBR,Job Number,Microsoft
+JRNENTRY,Journal Entry,SJN
+LANDED_COST_GROUP_ID,Landed Cost Group ID,Microsoft
+LINEORIGIN,Line Origin,Microsoft
+LNITMSEQ,Line Item Sequence,Microsoft
+LOCATNID,Location ID,SJN
+LOCNCODE,Location Code,Microsoft
+LSTEDTDT,Last Edit Date,Microsoft
+LSTPRTDT,Last Printed Date,Microsoft
+LSTRCPTDT,Last Receipt Date,Microsoft
+LSTUSRED,Last User to Edit,Microsoft
+MCTRXSTT,MC Transaction State,Microsoft
+MDFUSRID,Modified User ID,Microsoft
+MINORDER,Minimum Order,Microsoft
+MINPYDLR,Minimum Payment Amount,SJN
+MINPYPCT,Minimum Payment Percent,SJN
+MINPYTYP,Minimum Payment Type,SJN
+MISCAMNT,Misc Amount,Microsoft
+MISCTXBL,Misc Taxable,Microsoft
+MKDNINDX,Markdown Index,Microsoft
+MNACSGMT,Main account segment,Microsoft
+MODIFDT,Modified Date,Microsoft
+MRKDNAMT,Markdown Amount,Microsoft
+MRKDNPCT,Markdown Percent,Microsoft
+MRKDNTYP,Markdown Type,Microsoft
+MSCCHAMT,Misc Charges Amount,Microsoft
+MSCSCHID,Misc Schedule ID,Microsoft
+MSCTXAMT,Misc Tax Amount,Microsoft
+MSTRNUMB,Master Number,Microsoft
+NCOMAMNT,Non-Commissioned Amount,Microsoft
+NONINVEN,Non-Inventory Item,Microsoft
+NOTEINDX,Note Index,Microsoft
+NXTCHNUM,Next Check Number,SJN
+OBTAXAMT,Originating Backout Tax Amount,Microsoft
+OCOMMAMT,Originating Commission Amount,Microsoft
+ODECPLCU,Originating Decimal Places Currency,Microsoft
+ODISAMTAV,Originating Discount Amount Available,Microsoft
+OMISCAMT,Originating Misc Charges Amount,Microsoft
+OPENYEAR,Open Year,SJN
+ORACTAMT,Originating Account Amount,Microsoft
+ORBKTFRT,Originating Backout Freight Amount,Microsoft
+ORBKTMSC,Originating Backout Misc Amount,Microsoft
+ORBKTSLS,Originating Backout Sales Amount,Microsoft
+ORCODAMT,Originating COD Amount,Microsoft
+ORCOSAMT,Originating Commission Sales Amount,Microsoft
+ORCRDAMT,Originating Credit Amount,Microsoft
+ORDATKN,Originating Discount Available Taken,Microsoft
+ORDAVAMT,Originating Discount Available Amount,Microsoft
+ORDAVFRT,Originating Discount Available Freight,Microsoft
+ORDAVMSC,Originating Discount Available Misc,Microsoft
+ORDAVSLS,Originating Discount Available Sales,Microsoft
+ORDBTAMT,Originating Debit Amount,Microsoft
+ORDDLRAT,Originating Discount Dollar Amount,Microsoft
+ORDEPRVD,Originating Deposit Received,Microsoft
+ORDISRTD,Originating Discount Returned,Microsoft
+ORDISTKN,Originating Discount Taken Amount,Microsoft
+ORDOCAMT,Originating Document Amount,Microsoft
+ORDOCNUM,Originating Document Number,SJN
+ORDRDATE,Order Date,Microsoft
+OREMSUBT,Originating Remaining Subtotal,Microsoft
+OREPRICE,Originating Remaining Price,Microsoft
+OREXTCST,Originating Extended Cost,Microsoft
+ORFRTAMT,Originating Freight Amount,Microsoft
+ORFRTTAX,Originating Freight Tax Amount,Microsoft
+ORGSEQNM,Original Sequence Number Corrected,Microsoft
+ORIGBACKOUTFREIGHTTAXAMT,Originating Backout Freight Tax Amount,Microsoft
+ORIGBACKOUTMISCTAXAMT,Originating Backout Misc Tax Amount,Microsoft
+ORIGINATINGPREPAYMENTAMT,Originating Prepayment Amount,Microsoft
+ORIGINATING_CANCELED_SUB,Originating Canceled Subtotal,Microsoft
+ORIGNUMB,Original Number,Microsoft
+ORIGPRMDATE,Original Promised Date,Microsoft
+ORIGTYPE,Original Type,Microsoft
+ORMISCAMT,Originating Misc Amount,Microsoft
+ORMRKDAM,Originating Markdown Amount,Microsoft
+ORMSCTAX,Originating Misc Tax Amount,Microsoft
+ORMSTRID,Originating Master ID,SJN
+ORMSTRNM,Originating Master Name,SJN
+ORNCMAMT,Originating Non-Commissioned Amount,Microsoft
+ORPMTRVD,Originating Payment Received,Microsoft
+ORSUBTOT,Originating Subtotal,Microsoft
+ORTAXAMT,Originating Tax Amount,Microsoft
+ORTDISAM,Originating Trade Discount Amount,Microsoft
+ORTRXAMT,Original Trx Amount,Microsoft
+ORTRXSRC,Originating TRX Source,SJN
+ORUNTCST,Originating Unit Cost,Microsoft
+ORUNTPRC,Originating Unit Price,Microsoft
+OTAXTAMT,Originating Taxable Tax Amount,Microsoft
+OXTNDPRC,Originating Extended Price,Microsoft
+PARVENID,Parent Vendor ID,SJN
+PCHSCHID,Purchase Schedule ID,Microsoft
+PCKSLPNO,Packing Slip Number,Microsoft
+PGRAMSBJ,Percent Of Gross Amount Subject,Microsoft
+PHNUMBR1,Phone Number 1,Microsoft
+PHNUMBR2,Phone Number 2,Microsoft
+PHONE1,Phone 1,Microsoft
+PHONE2,Phone 2,Microsoft
+PHONE3,Phone 3,Microsoft
+PICTICNU,Picking Ticket Number,Microsoft
+POLNEARY_1,PO Line Note ID Array,Microsoft
+POLNEARY_2,PO Line Note ID Array,Microsoft
+POLNEARY_3,PO Line Note ID Array,Microsoft
+POLNEARY_4,PO Line Note ID Array,Microsoft
+POLNEARY_5,PO Line Note ID Array,Microsoft
+POLNEARY_6,PO Line Note ID Array,Microsoft
+POLNEARY_7,PO Line Note ID Array,Microsoft
+POLNEARY_8,PO Line Note ID Array,Microsoft
+POLNEARY_9,PO Line Note ID Array,Microsoft
+POLNESTA,PO Line Status,Microsoft
+PONOTIDS_1,PO Note ID Array,Microsoft
+PONOTIDS_10,PO Note ID Array,Microsoft
+PONOTIDS_11,PO Note ID Array,Microsoft
+PONOTIDS_12,PO Note ID Array,Microsoft
+PONOTIDS_13,PO Note ID Array,Microsoft
+PONOTIDS_14,PO Note ID Array,Microsoft
+PONOTIDS_15,PO Note ID Array,Microsoft
+PONOTIDS_2,PO Note ID Array,Microsoft
+PONOTIDS_3,PO Note ID Array,Microsoft
+PONOTIDS_4,PO Note ID Array,Microsoft
+PONOTIDS_5,PO Note ID Array,Microsoft
+PONOTIDS_6,PO Note ID Array,Microsoft
+PONOTIDS_7,PO Note ID Array,Microsoft
+PONOTIDS_8,PO Note ID Array,Microsoft
+PONOTIDS_9,PO Note ID Array,Microsoft
+PONUMBER,PO Number,Microsoft
+POPCONTNUM,POP Contract Number,Microsoft
+PORDNMBR,Purchase Order Number,Microsoft
+POSTATUS,PO Status,Microsoft
+POSTDATE,Post Date,Microsoft
+POSTEDDT,Posted Date,Microsoft
+POTYPE,PO Type,Microsoft
+PPSAMDED,PPS Amount Deducted,Microsoft
+PPSTAXRT,PPS Tax Rate,Microsoft
+PRBTADCD,Primary Billto Address Code,Microsoft
+PRCHAMNT,Purchases Amount,Microsoft
+PRCHDATE,Purchase Date,Microsoft
+PRCHSUOM,Purchasing Unit of Measure,SJN
+PRCLEVEL,PriceLevel,Microsoft
+PRCTDISC,Percent Discount,Microsoft
+PREPAYMENTAMOUNT,Prepayment Amount,Microsoft
+PRINT_PHONE_NUMBERGB,Print Phone Number GB,Microsoft
+PRMDATE,Promised Date,Microsoft
+PRMSHPDTE,Promised Ship Date,Microsoft
+PRODUCT_INDICATOR,Product Indicator,Microsoft
+PROJNUM,Project Number,Microsoft
+PROSPECT,Prospect,SJN
+PRSTADCD,Primary Shipto Address Code,Microsoft
+PSTGDATE,Posting Date,Microsoft
+PSTGSTUS,Posting Status,Microsoft
+PSTNGTYP,Posting Type,SJN
+PSTUSRID,Post User ID,Microsoft
+PTDUSRID,Posted User ID,Microsoft
+PURCHADDRESS1,Purchase Address 1,Microsoft
+PURCHADDRESS2,Purchase Address 2,Microsoft
+PURCHADDRESS3,Purchase Address 3,Microsoft
+PURCHASE_FREIGHT_TAXABLE,Purchase Freight Taxable,Microsoft
+PURCHASE_ITEM_TAX_SCHEDU,Purchase Item Tax Schedule ID,Microsoft
+PURCHASE_IV_ITEM_TAXABLE,Purchase IV Item Taxable,Microsoft
+PURCHASE_MISC_TAXABLE,Purchase Misc Taxable,Microsoft
+PURCHASE_SITE_TAX_SCHEDU,Purchase Site Tax Schedule ID,Microsoft
+PURCHCCODE,Purchase Country Code,Microsoft
+PURCHCITY,Purchase City,Microsoft
+PURCHCMPNYNAM,Purchase Company Name,Microsoft
+PURCHCONTACT,Purchase Contact,Microsoft
+PURCHCOUNTRY,Purchase Country,Microsoft
+PURCHFAX,Purchase Fax,Microsoft
+PURCHPHONE1,Purchase Phone 1,Microsoft
+PURCHPHONE2,Purchase Phone 2,Microsoft
+PURCHPHONE3,Purchase Phone 3,Microsoft
+PURCHSITETXSCHSRC,Purchase Site Tax Schedule Source,Microsoft
+PURCHSTAT,Purchasing Status,Microsoft
+PURCHSTATE,Purchase State,Microsoft
+PURCHZIPCODE,Purchase Zip Code,Microsoft
+PURPVIDX,Purchase Price Variance Index,Microsoft
+PYENTTYP,Payment Entry Type,Microsoft
+PYMNTPRI,Payment Priority,Microsoft
+PYMTRCVD,Payment Received,Microsoft
+PYMTRMID,Payment Terms ID,Microsoft
+PYMTRMID_NEW,BC-Friendly Payment Term,Microsoft
+QTYBSUOM,QTY In Base U Of M,Microsoft
+QTYCANCE,QTY Canceled,Microsoft
+QTYCANOT,QTY Canceled Other,Microsoft
+QTYDMGED,QTY Damaged,Microsoft
+QTYFULFI,QTY Fulfilled,Microsoft
+QTYINSVC,QTY In Service,Microsoft
+QTYINUSE,QTY In Use,Microsoft
+QTYONHND,QTY On Hand,Microsoft
+QTYORDER,QTY Ordered,Microsoft
+QTYPRBAC,QTY Prev Back Ordered,Microsoft
+QTYPRBOO,QTY Prev BO On Order,Microsoft
+QTYPRINV,QTY Prev Invoiced,Microsoft
+QTYPRORD,QTY Prev Ordered,Microsoft
+QTYPRVRECVD,QTY Prev Received,Microsoft
+QTYRECVD,QTY Received,Microsoft
+QTYREMAI,QTY Remaining,Microsoft
+QTYREMBO,QTY Remaining On BO,Microsoft
+QTYRTRND,QTY Returned,Microsoft
+QTYSLCTD,QTY Selected,Microsoft
+QTYTBAOR,QTY To Back Order,Microsoft
+QTYTOINV,QTY To Invoice,Microsoft
+QTYTORDR,QTY To Order,Microsoft
+QUANTITY,QTY,Microsoft
+QUOEXPDA,Quote Expiration Date,Microsoft
+QUOTEDAT,Quote Date,Microsoft
+RATECALC,Rate Calc Method,Microsoft
+RATETPID,Rate Type ID,Microsoft
+REFRENCE,Reference,Microsoft
+RELEASEBYDATE,Release By Date,Microsoft
+RELEASED_DATE,Released Date,Microsoft
+REMPRICE,Remaining Price,Microsoft
+REMSUBTO,Remaining Subtotal,Microsoft
+REPTING,Repeating,Microsoft
+REQDATE,Required Date,Microsoft
+REQSHIPDATE,Requested Ship Date,Microsoft
+REQSTDBY,Requested By,Microsoft
+REQTNDT,Requisition Date,Microsoft
+RETNAGAM,Retainage Amount,Microsoft
+RETUDATE,Return Date,Microsoft
+REVISION_NUMBER,Revision Number,Microsoft
+RMDTYPAL,Document Type,Microsoft
+RTCLCMTD,Rate Calculation Method,Microsoft
+RTNSINDX,Returns Index,Microsoft
+SALEDATE,Sale Date,Microsoft
+SALSTERR,Sales Territory,Microsoft
+SELNGUOM,Selling Unit of Measure,SJN
+SEQNCORR,Sequence Number Corrected,Microsoft
+SEQNUMBR,Sequence Number,Microsoft
+SERIES,Series,SJN
+SHIPCOMPLETE,Ship Complete Document,Microsoft
+SHIPMTHD,Shipping Method,Microsoft
+SHIPTONAME,Ship To Name,SJN
+SHPPGDOC,Shipping Document,Microsoft
+SHRTNAME,Short Name,SJN
+SIMPLIFD,Simplified,Microsoft
+SLPRSNID,Salesperson ID,Microsoft
+SLSAMNT,Sales Amount,Microsoft
+SLSCHDID,Sales Schedule ID,Microsoft
+SLSINDX,Sales Index,Microsoft
+SLSTERCD,Sales Territory Code,Microsoft
+SOPNUMBE,SOP Number,Microsoft
+SOPSTATUS,SOP Status,Microsoft
+SOPTYPE,SOP Type,Microsoft
+SOURCDOC,Source Document,SJN
+SOURCE_DOCUMENT_LINE_NUM,Source Document Line Number,Microsoft
+SOURCE_DOCUMENT_NUMBER,Source Document Number,Microsoft
+STADDRCD,Statement Address Code,SJN
+STATE,State or Province,SJN
+STATGRP,Status Group,Microsoft
+STMTCYCL,Statement Cycle,Microsoft
+STMTNAME,Statement Name,SJN
+STNDCOST,Standard Cost,SJN
+SUBTOTAL,Subtotal,SJN
+TAX,Tax,SJN
+TAXAMNT,Tax Amount,Microsoft
+TAXEXMT1,Tax Exempt 1,Microsoft
+TAXEXMT2,Tax Exempt 2,Microsoft
+TAXINVRECVD,Tax Invoice Received,Microsoft
+TAXINVREQD,Tax Invoice Required,Microsoft
+TAXSCHID,Tax Schedule ID,Microsoft
+TAX_DATE,Tax Date,Microsoft
+TEN99AMNT,1099 Amount,Microsoft
+TEN99BOXNUMBER,1099 Box Number,Microsoft
+TEN99TYPE,1099 Type,Microsoft
+TIME1,Time,Microsoft
+TIMEREPD,Times Repeated,Microsoft
+TIMESPRT,Times Printed,Microsoft
+TIMETREP,Times To Repeat,Microsoft
+TPCLBLNC,Typical Balance,SJN
+TRDDISCT,Trade Discount,SJN
+TRDISAMT,Trade Discount Amount,Microsoft
+TRDISPCT,Trade Discount Percent,Microsoft
+TRXDATE,Transaction Date,SJN
+TRXDSCRN,Transaction Description,Microsoft
+TRXFREQU,TRX Frequency,Microsoft
+TRXSORCE,TRX Source,Microsoft
+TTLPYMTS,Total Payments,Microsoft
+TXBTXAMT,Taxable Tax Amount,Microsoft
+TXENGCLD,Tax Engine Called,Microsoft
+TXIDNMBR,Tax ID Number,Microsoft
+TXRGNNUM,Tax Registration Number,Microsoft
+TXSCHSRC,Tax Schedule Source,Microsoft
+UMQTYINB,U Of M QTY In Base,Microsoft
+UN1099AM,Unapplied 1099 Amount,Microsoft
+UNITCOST,Unit Cost,Microsoft
+UNITPRCE,Unit Price,Microsoft
+UOFM,U Of M,Microsoft
+UOMSCHDL,Unit of Measure Schedule,SJN
+UPSZONE,UPS Zone,Microsoft
+USDOCID1,Use Document ID 1,Microsoft
+USDOCID2,Use Document ID 2,Microsoft
+USEGRPER,Use Grace Periods,Microsoft
+USER2ENT,User To Enter,Microsoft
+USERDEF1,User Defined 1,Microsoft
+USERDEF2,User Defined 2,Microsoft
+USWHPSTD,User Who Posted,SJN
+VADCDPAD,Vendor Address Code - Purchase Address,Microsoft
+VADCDTRO,Vendor Address Code - Remit To,Microsoft
+VCHRNMBR,Voucher Number,Microsoft
+VCTNMTHD,Valuation Method,Microsoft
+VENDNAME,Vendor Name,Microsoft
+VENDORID,Vendor ID,Microsoft
+VENDSHNM,Vendor Short Name,SJN
+VENDSTTS,Vendor Status,SJN
+VNDCHKNM,Vendor Check Name,Microsoft
+VNDCLSID,Vendor Class,SJN
+VNDCNTCT,Vendor Contact,Microsoft
+VNDITDSC,Vendor Item Description,Microsoft
+VNDITNUM,Vendor Item Number,Microsoft
+VOIDDATE,Void Date,Microsoft
+VOIDED,Voided,SJN
+VOIDPDATE,Void GL Posting Date,Microsoft
+VOIDSTTS,Void Status,Microsoft
+WITHHAMT,Withholding Amount,Microsoft
+WORKFLOWAPPRSTATCREDITLM,Workflow Approval Status Credit Limit,Microsoft
+WORKFLOWAPPRSTATUSQUOTE,Workflow Approval Status Quote,Microsoft
+WORKFLOWPRIORITYCREDITLM,Workflow Priority Credit Limit,Microsoft
+WORKFLOWPRIORITYQUOTE,Workflow Priority Quote,Microsoft
+WORKFLOW_APPROVAL_STATUS,Workflow Approval Status,Microsoft
+WORKFLOW_PRIORITY,Workflow Priority,Microsoft
+WORKFLOW_STATUS,Workflow Status,Microsoft
+WROFAMNT,Write Off Amount,Microsoft
+XCHGRATE,Exchange Rate,Microsoft
+XTNDPRCE,Extended Price,Microsoft
+ZIP,Zip Code,SJN
+ZIPCODE,Zip Code,Microsoft

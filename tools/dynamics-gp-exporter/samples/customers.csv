@@ -1,0 +1,4 @@
+﻿Customer Number,Customer Name,Customer Class,Address 1,City,State or Province,Zip Code,Phone 1,First Invoice Date,Inactive,Credit Limit Amount,KPDSTHST
+DEMO001,Boulangerie Démo,RETAIL,"12 rue Exemple
+Bureau 3",Québec,QC,G1R 4P5,41855501170000,2019-03-04,0,5000,1
+DEMO002,"Garage ""Test"", inc.",,'=HYPERLINK(1),Laval,QC,H7N 1A1,,,1,-0.5,1
