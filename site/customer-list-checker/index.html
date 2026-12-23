@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; style-src 'self'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare two customer lists · Comparer deux listes de clients</title>
+<meta name="description" content="Compare the customers in your job app or CRM with your accounting: who is missing, whose details differ, who is there twice. Knows Québec business names. Free.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../hub.css?v=d2d38579">
+<link rel="stylesheet" href="../revenue-leak-finder/tool.css?v=c5fb747d">
+<link rel="stylesheet" href="../shared/wires.css?v=9e805b93">
+<link rel="stylesheet" href="../shared/split.css?v=a95e82ac">
+<link rel="stylesheet" href="tool.css?v=31ee8841">
+<script src="../lang.js?v=54fa066b"></script>
+<script type="module" src="app.js?v=f7df128f"></script>
+</head>
+<body>
+<header class="wrap bar">
+<a class="logo" href="../"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="var(--wire)" stroke-width="4.5" stroke-linecap="round"><path d="M5 9 C17 9 17 24 29 24"/><path d="M5 24 L29 24"/><path d="M5 39 C17 39 17 24 29 24"/></g><rect x="28" y="15" width="18" height="18" rx="5" fill="var(--hub)"/></svg><span><span lang="en">SJN open tools</span><span lang="fr">Outils libres SJN</span></span></a>
+<button class="lang" type="button" id="lang"><span lang="en">Français</span><span lang="fr">English</span></button>
+</header>
+<main>
+<div class="band">
+<div class="wrap">
+<div>
+<p class="crumb"><a href="../"><span lang="en">All tools</span><span lang="fr">Tous les outils</span></a></p>
+<h1><span lang="en">Find the customers your two systems don't agree on</span><span lang="fr">Trouvez les clients sur lesquels vos deux systèmes ne s'entendent pas</span></h1>
+<p class="lead"><span lang="en">Give this page the customer list from your job app and the one from your accounting. It shows who is missing, whose details differ, and who is there twice.</span><span lang="fr">Donnez à cette page la liste de clients de votre application et celle de votre comptabilité. Elle montre qui manque, qui a des renseignements différents et qui est en double.</span></p>
+<p class="actions"><button type="button" id="sample"><span lang="en">See an example</span><span lang="fr">Voir un exemple</span></button> <a href="#start"><span lang="en">Use my own lists</span><span lang="fr">Utiliser mes listes</span></a></p>
+</div>
+<svg class="art" viewBox="-2 0 464 280" aria-hidden="true"><text x="0" y="18" class="soft" text-anchor="start" lang="en">Job app</text><text x="0" y="18" class="soft" text-anchor="start" lang="fr">Application</text><text x="460" y="18" class="soft" text-anchor="end" lang="en">Accounting</text><text x="460" y="18" class="soft" text-anchor="end" lang="fr">Comptabilité</text><rect class="out" x="0" y="34" width="180" height="46" rx="6"/><text x="14" y="62" text-anchor="start">Démo inc.</text><rect class="out" x="280" y="34" width="180" height="46" rx="6"/><text x="294" y="62" text-anchor="start">DEMO LTÉE</text><path class="wire" d="M180 57H280"/><rect class="out" x="0" y="96" width="180" height="46" rx="6"/><text x="14" y="124" text-anchor="start">Garage Exemple</text><rect class="out" x="280" y="96" width="180" height="46" rx="6"/><text x="294" y="124" text-anchor="start">Garage Exemple</text><path class="wire" d="M180 119H280"/><rect class="hub" x="0" y="158" width="180" height="46" rx="6"/><text x="14" y="186" class="strong" text-anchor="start">Café Modèle</text><rect class="in" x="280" y="158" width="180" height="46" rx="6"/><text x="294" y="186" class="soft" text-anchor="start" lang="en">Missing</text><text x="294" y="186" class="soft" text-anchor="start" lang="fr">Absent</text><rect class="out" x="0" y="220" width="180" height="46" rx="6"/><text x="14" y="248" text-anchor="start">Clinique Test</text><rect class="out" x="280" y="220" width="180" height="46" rx="6"/><text x="294" y="248" text-anchor="start">Clinique Test</text><path class="wire" d="M180 243H280"/></svg>
+</div>
+</div>
+<div class="wrap">
+<section class="card" aria-labelledby="how" id="how-section">
+<h2 id="how"><span lang="en">How it works</span><span lang="fr">Comment ça marche</span></h2>
+<ol class="steps">
+<li><h3><span lang="en">Export two customer lists</span><span lang="fr">Exportez deux listes de clients</span></h3><p><span lang="en">One from the app where you manage jobs or sales, one from your accounting. Excel or CSV.</span><span lang="fr">Une de l'application où vous gérez vos travaux ou vos ventes, une de votre comptabilité. En Excel ou en CSV.</span></p></li>
+<li><h3><span lang="en">Add them below</span><span lang="fr">Ajoutez-les ci-dessous</span></h3><p><span lang="en">The page finds the same customer in both, even written differently: “Les Entreprises Démo inc.” and “ENTREPRISES DEMO”.</span><span lang="fr">La page trouve le même client dans les deux, même écrit autrement : « Les Entreprises Démo inc. » et « ENTREPRISES DEMO ».</span></p></li>
+<li><h3><span lang="en">Fix what doesn't agree</span><span lang="fr">Corrigez ce qui ne concorde pas</span></h3><p><span lang="en">You get who is missing from one side, whose email, phone or address differs, and who is in a list twice.</span><span lang="fr">Vous obtenez les clients absents d'un côté, ceux dont le courriel, le téléphone ou l'adresse diffère, et ceux qui sont en double.</span></p></li>
+</ol>
+<div class="fit">
+<p><span lang="en"><strong>Useful before</strong> you connect two systems, change software, or send a mailing: mismatched lists make duplicates.</span><span lang="fr"><strong>Utile avant</strong> de relier deux systèmes, de changer de logiciel ou de faire un envoi : des listes qui ne concordent pas créent des doublons.</span></p>
+<p><span lang="en"><strong>Nothing is changed:</strong> the page only reads. You correct each system yourself, with the list it gives you.</span><span lang="fr"><strong>Rien n'est modifié :</strong> la page ne fait que lire. Vous corrigez vous-même chaque système, avec la liste obtenue.</span></p>
+<p><span lang="en"><strong>Private:</strong> your files are read by your browser and never leave your computer. No account.</span><span lang="fr"><strong>Privé :</strong> vos fichiers sont lus par votre navigateur et ne quittent jamais votre ordinateur. Aucun compte.</span></p>
+</div>
+</section>
+
+<section class="card" aria-labelledby="start">
+<h2 id="start"><span lang="en">Add your two lists</span><span lang="fr">Ajoutez vos deux listes</span></h2>
+<p class="note"><span lang="en">Excel (.xlsx) or CSV, one row per customer, columns in any order.</span><span lang="fr">Excel (.xlsx) ou CSV, une ligne par client, colonnes dans n'importe quel ordre.</span></p>
+<div class="files">
+<div class="source">
+<h3><span lang="en">Job app or CRM</span><span lang="fr">Application de travaux ou CRM</span></h3>
+<p class="need"><span lang="en">Must have: the customer or company name.</span><span lang="fr">Obligatoire : le nom du client ou de l'entreprise.</span></p>
+<p class="note"><span lang="en">Helpful: email, phone, address, contact person.</span><span lang="fr">Utile : courriel, téléphone, adresse, personne-ressource.</span></p>
+<div class="scroll"><table class="mini"><caption><span lang="en">Looks something like this</span><span lang="fr">Ressemble à ceci</span></caption><thead><tr><th scope="col" class="key"><span lang="en">Company</span><span lang="fr">Entreprise</span></th><th scope="col"><span lang="en">Email</span><span lang="fr">Courriel</span></th></tr></thead><tbody><tr><td class="key">Les Entreprises Démo inc.</td><td>info@demo.example</td></tr><tr><td class="key">Garage Exemple</td><td>luc@garage.example</td></tr></tbody></table></div>
+<div class="drop">
+<label for="first-file"><span lang="en">Drop your CSV or Excel file here</span><span lang="fr">Déposez votre fichier CSV ou Excel ici</span></label>
+<p class="hint"><span lang="en">or click to choose it</span><span lang="fr">ou cliquez pour le choisir</span></p>
+<input type="file" id="first-file" accept=".xlsx,.xlsm,.csv,.tsv,.txt">
+<p class="status" id="first-status" role="status"></p>
+</div>
+<div id="first-sheet-field" hidden>
+<label for="first-sheet"><span lang="en">Sheet to use</span><span lang="fr">Feuille à utiliser</span></label>
+<select id="first-sheet"></select>
+</div>
+<details>
+<summary><span lang="en">Or paste the rows from a spreadsheet</span><span lang="fr">Ou coller les lignes d'un tableur</span></summary>
+<label for="first-paste"><span lang="en">Copy the cells, headers included, and paste them here</span><span lang="fr">Copiez les cellules, en-têtes compris, et collez-les ici</span></label>
+<textarea id="first-paste" rows="5" spellcheck="false"></textarea>
+<p><button type="button" class="secondary" id="first-paste-use"><span lang="en">Use these rows</span><span lang="fr">Utiliser ces lignes</span></button></p>
+</details>
+<details>
+<summary><span lang="en">Where do I find this file?</span><span lang="fr">Où trouver ce fichier?</span></summary>
+<dl>
+<dt>Jobber</dt><dd><span lang="en">An admin can export the client list as CSV.</span><span lang="fr">Un administrateur peut exporter la liste des clients en CSV.</span></dd>
+<dt>Housecall Pro</dt><dd><span lang="en">Customers, More, Download customer list. The file arrives by email.</span><span lang="fr">Customers, More, Download customer list. Le fichier arrive par courriel.</span></dd>
+<dt><span lang="en">A spreadsheet</span><span lang="fr">Un tableur</span></dt><dd><span lang="en">Use the Excel file as it is, with a row of column names.</span><span lang="fr">Utilisez le fichier Excel tel quel, avec une ligne de noms de colonnes.</span></dd>
+</dl>
+</details>
+</div>
+<div class="source">
+<h3><span lang="en">Accounting</span><span lang="fr">Comptabilité</span></h3>
+<p class="need"><span lang="en">Must have: the customer name.</span><span lang="fr">Obligatoire : le nom du client.</span></p>
+<p class="note"><span lang="en">Helpful: email, phone, address.</span><span lang="fr">Utile : courriel, téléphone, adresse.</span></p>
+<div class="scroll"><table class="mini"><caption><span lang="en">Looks something like this</span><span lang="fr">Ressemble à ceci</span></caption><thead><tr><th scope="col" class="key"><span lang="en">Customer</span><span lang="fr">Client</span></th><th scope="col"><span lang="en">Email</span><span lang="fr">Courriel</span></th></tr></thead><tbody><tr><td class="key">ENTREPRISES DEMO</td><td>compta@demo.example</td></tr><tr><td class="key">Garage Exemple ltée</td><td>luc@garage.example</td></tr></tbody></table></div>
+<div class="drop">
+<label for="second-file"><span lang="en">Drop your CSV or Excel file here</span><span lang="fr">Déposez votre fichier CSV ou Excel ici</span></label>
+<p class="hint"><span lang="en">or click to choose it</span><span lang="fr">ou cliquez pour le choisir</span></p>
+<input type="file" id="second-file" accept=".xlsx,.xlsm,.csv,.tsv,.txt">
+<p class="status" id="second-status" role="status"></p>
+</div>
+<div id="second-sheet-field" hidden>
+<label for="second-sheet"><span lang="en">Sheet to use</span><span lang="fr">Feuille à utiliser</span></label>
+<select id="second-sheet"></select>
+</div>
+<details>
+<summary><span lang="en">Or paste the rows from a spreadsheet</span><span lang="fr">Ou coller les lignes d'un tableur</span></summary>
+<label for="second-paste"><span lang="en">Copy the cells, headers included, and paste them here</span><span lang="fr">Copiez les cellules, en-têtes compris, et collez-les ici</span></label>
+<textarea id="second-paste" rows="5" spellcheck="false"></textarea>
+<p><button type="button" class="secondary" id="second-paste-use"><span lang="en">Use these rows</span><span lang="fr">Utiliser ces lignes</span></button></p>
+</details>
+<details>
+<summary><span lang="en">Where do I find this file?</span><span lang="fr">Où trouver ce fichier?</span></summary>
+<dl>
+<dt>QuickBooks Online</dt><dd><span lang="en">Reports, Customer Contact List, then Export to Excel.</span><span lang="fr">Rapports, coordonnées des clients (Customer Contact List), puis Exporter vers Excel.</span></dd>
+<dt>Wave</dt><dd><span lang="en">Settings, Data export. The file called customers.csv arrives by email.</span><span lang="fr">Settings, Data export. Le fichier customers.csv arrive par courriel.</span></dd>
+<dt><span lang="en">Another program</span><span lang="fr">Un autre logiciel</span></dt><dd><span lang="en">Look for Export on the list of customers, then choose CSV or Excel.</span><span lang="fr">Cherchez Exporter dans la liste des clients, puis choisissez CSV ou Excel.</span></dd>
+</dl>
+</details>
+</div>
+</div>
+<p class="next" id="next" role="status"></p>
+</section>
+
+<section class="card" id="results" aria-labelledby="result-title" tabindex="-1" hidden>
+<h2 id="result-title"><span lang="en">Your result</span><span lang="fr">Votre résultat</span></h2>
+<p class="example" id="example-note" hidden><span lang="en">This is an example with made-up customers.</span><span lang="fr">Ceci est un exemple avec des clients fictifs.</span> <button type="button" class="secondary" id="clear"><span lang="en">Clear it and use my own lists</span><span lang="fr">L'effacer et utiliser mes listes</span></button></p>
+<p class="warning" id="warning" role="status" hidden><span lang="en">Almost no customer is in both lists. Check that you added two different systems for the same business, and that the name column is the customer's, not the employee's.</span><span lang="fr">Presque aucun client n'est dans les deux listes. Vérifiez que vous avez ajouté deux systèmes de la même entreprise et que la colonne du nom est celle du client, pas de l'employé.</span></p>
+<div class="panel">
+<p class="headline-label"><span lang="en">Customers to look at</span><span lang="fr">Clients à vérifier</span></p>
+<p class="headline" id="headline"></p>
+<div class="split" id="split" aria-hidden="true"></div>
+<ul class="legend" id="legend"></ul>
+<p class="summary" id="summary" aria-live="polite"></p>
+</div>
+<p id="download-row"><button type="button" id="download"><span lang="en">Download what to fix (CSV)</span><span lang="fr">Télécharger ce qui est à corriger (CSV)</span></button></p>
+<p id="spelling-row"><label class="check"><input type="checkbox" id="spelling"> <span><span lang="en">Also show names written differently: accents, word order, Inc. or ltée</span><span lang="fr">Montrer aussi les noms écrits autrement : accents, ordre des mots, inc. ou ltée</span> <span id="spelling-count"></span></span></label></p>
+
+<section id="different" aria-labelledby="different-title">
+<h3 id="different-title"><span lang="en">Same customer, different details</span><span lang="fr">Même client, renseignements différents</span></h3>
+<p class="note"><span lang="en">The first box is your job app or CRM, the second your accounting. Only what differs is shown.</span><span lang="fr">La première case vient de votre application ou CRM, la deuxième de votre comptabilité. Seul ce qui diffère est montré.</span></p>
+<ul class="pairs" id="different-list"></ul>
+<div id="different-more"></div>
+</section>
+
+<section id="maybe" aria-labelledby="maybe-title">
+<h3 id="maybe-title"><span lang="en">Maybe the same customer</span><span lang="fr">Peut-être le même client</span></h3>
+<ul class="pairs dashed" id="maybe-list"></ul>
+<div id="maybe-more"></div>
+</section>
+
+<section id="only-first" aria-labelledby="only-first-title">
+<h3 id="only-first-title"><span lang="en">Only in your job app or CRM</span><span lang="fr">Seulement dans votre application ou CRM</span></h3>
+<p class="note"><span lang="en">Normal for a customer you never billed. If you did bill them, look for another name in your accounting.</span><span lang="fr">Normal pour un client jamais facturé. Si vous l'avez facturé, cherchez un autre nom dans votre comptabilité.</span></p>
+<div class="scroll contacts" id="only-first-table"></div>
+</section>
+
+<section id="only-second" aria-labelledby="only-second-title">
+<h3 id="only-second-title"><span lang="en">Only in your accounting</span><span lang="fr">Seulement dans votre comptabilité</span></h3>
+<p class="note"><span lang="en">Often an old customer, or one created by hand while invoicing.</span><span lang="fr">Souvent un ancien client, ou un client créé à la main en facturant.</span></p>
+<div class="scroll contacts" id="only-second-table"></div>
+</section>
+
+<section id="duplicates" aria-labelledby="duplicates-title">
+<h3 id="duplicates-title"><span lang="en">In the same list more than once</span><span lang="fr">Plus d'une fois dans la même liste</span></h3>
+<ul class="plain-list" id="duplicates-list"></ul>
+<div id="duplicates-more"></div>
+</section>
+</section>
+</div>
+</main>
+<footer>
+<div class="wrap">
+<p class="cta"><span lang="en">Tired of keeping two lists the same by hand? We can connect your systems so a customer is entered once. <a href="https://calendly.com/sjnsols/30-minute-intro-call?utm_source=labs&amp;utm_medium=tool&amp;utm_campaign=customer-list-checker">Book a free 30-minute call</a> with <a href="https://sjnsols.com/?utm_source=labs&amp;utm_medium=tool&amp;utm_campaign=customer-list-checker">SJN Solutions</a>.</span><span lang="fr">Assez de tenir deux listes à jour à la main? Nous pouvons relier vos systèmes pour qu'un client soit entré une seule fois. <a href="https://calendly.com/sjnsols/30-minute-intro-call?utm_source=labs&amp;utm_medium=tool&amp;utm_campaign=customer-list-checker">Réservez un appel gratuit de 30 minutes</a> avec <a href="https://sjnsols.com/?utm_source=labs&amp;utm_medium=tool&amp;utm_campaign=customer-list-checker">Solutions SJN</a>.</span></p>
+<p><span lang="en"><a href="https://github.com/sjnsols/open-tools/tree/main/site/customer-list-checker">Source on GitHub</a> (MIT)</span><span lang="fr"><a href="https://github.com/sjnsols/open-tools/tree/main/site/customer-list-checker">Code sur GitHub</a> (MIT)</span></p>
+</div>
+</footer>
+<script src="../hub.js?v=8642dec1"></script>
+</body>
+</html>

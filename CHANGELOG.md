@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-22, Customer list checker
+
+- New tool: Customer list checker (Vérificateur de listes de clients). Compares the customers of two systems, knowing how Québec business names are written, and lists who is missing, whose email, phone or postal code differs, and who is there twice.
+- Fixed in every tool that reads Excel: the figures of QuickBooks Online reports, which are saved as formulas, no longer risk being read as empty or 0.
+
 ## 2026-12-22
 
 - New look for labs.sjnsols.com, matching sjnsols.com: same type and colours, a drawing for each tool, light and dark.

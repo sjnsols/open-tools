@@ -1,0 +1,71 @@
+/* Customer list checker: builds on ../hub.css and the shared tool styles in ../revenue-leak-finder/tool.css. */
+
+.split .agree,
+.legend .agree::before {
+  background: color-mix(in srgb, var(--panel-ink) 55%, var(--panel));
+}
+
+/* Two records side by side: the same detail on the same line of each. */
+.pairs > li {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.from,
+.pays li {
+  display: block;
+}
+.pairs dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: 0.75rem;
+  margin: 0.35rem 0 0;
+}
+.pairs dt {
+  font-weight: 400;
+  color: var(--muted);
+}
+.pairs dd {
+  margin: 0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.pairs .missing {
+  color: var(--muted);
+  font-style: italic;
+}
+.plain-list {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+}
+.plain-list li {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.mini td {
+  white-space: normal;
+}
+@media (max-width: 700px) {
+  .pairs > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* The name on its own line, its email and phone under it. */
+  .contacts thead {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .contacts tr {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .contacts td {
+    padding: 0;
+    border: 0;
+    overflow-wrap: anywhere;
+  }
+  .contacts td:first-child {
+    flex-basis: 100%;
+  }
+}
