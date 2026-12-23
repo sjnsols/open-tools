@@ -164,6 +164,16 @@ function refresh() {
   if (!sheet) return;
   const { invoices, noRate } = buildInvoices(sheet.entries, settings());
 
+  const { unreadable } = sheet;
+  const leftOut = byId('left-out', HTMLParagraphElement);
+  leftOut.hidden = unreadable === 0;
+  leftOut.replaceChildren(
+    both(
+      `${plural(unreadable, 'en', 'row has', 'rows have')} no hours this page can read, and no amount: not on the invoices. Check the hours column of your sheet.`,
+      `${plural(unreadable, 'fr', "ligne n'a", "lignes n'ont")} ni heures lisibles ni montant : absentes des factures. Vérifiez la colonne des heures de votre feuille.`,
+    ),
+  );
+
   const warning = byId('warning', HTMLParagraphElement);
   warning.hidden = noRate.length === 0;
   const names = noRate.filter(Boolean).join(', ');

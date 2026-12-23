@@ -34,10 +34,12 @@ function zip(files) {
 
 const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;');
 
-/** A cell: text, a number, `{ date: serial }`, or null for an empty one that Excel leaves out. */
+/** A cell: text, a number, `{ date: serial }`, `{ time: part of a day, style }`, or null for an empty one that Excel leaves out. */
 function cellXml(value, reference) {
   if (value === null) return '';
   if (typeof value === 'number') return `<c r="${reference}"><v>${value}</v></c>`;
+  if (typeof value === 'object' && 'time' in value)
+    return `<c r="${reference}" s="${value.style ?? 2}"><v>${value.time}</v></c>`;
   if (typeof value === 'object') return `<c r="${reference}" s="1"><v>${value.date}</v></c>`;
   return `<c r="${reference}" t="inlineStr"><is><t>${escape(value)}</t></is></c>`;
 }
@@ -53,7 +55,7 @@ function xlsx(sheets) {
       .map((_, i) => `<Relationship Id="rId${i + 1}" Target="worksheets/sheet${i + 1}.xml"/>`)
       .join('')}</Relationships>`,
     'xl/styles.xml':
-      '<styleSheet><cellXfs><xf numFmtId="0"/><xf numFmtId="164"/></cellXfs><numFmts><numFmt numFmtId="164" formatCode="yyyy\\-mm\\-dd"/></numFmts></styleSheet>',
+      '<styleSheet><cellXfs><xf numFmtId="0"/><xf numFmtId="164"/><xf numFmtId="165"/><xf numFmtId="46"/><xf numFmtId="20"/></cellXfs><numFmts><numFmt numFmtId="165" formatCode="[h]:mm"/><numFmt numFmtId="164" formatCode="yyyy\\-mm\\-dd"/></numFmts></styleSheet>',
   };
   names.forEach((name, i) => {
     const rows = sheets[name].map(

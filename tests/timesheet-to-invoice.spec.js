@@ -339,6 +339,31 @@ test('an Excel sheet with durations is understood, and says so', async ({ page }
   await expect(page.locator('#totals')).toContainText('$1,550.00');
 });
 
+test('cells formatted as hours and minutes are read, next to hours written another way', async ({ page }) => {
+  await page.goto(PAGE);
+  // 6 h, 7 h 30 and 31 h 30 in Excel's three ways to show hours, then 0.25 hour, a number.
+  const book = xlsx({
+    Semaine: [
+      ['Date', 'Employee', 'Customer', 'Hours', 'Rate'],
+      [{ date: 46329 }, 'Marie', 'Démo', { time: 0.25 }, 100],
+      [{ date: 46330 }, 'Marie', 'Démo', { time: 0.3125, style: 4 }, 100],
+      [{ date: 46331 }, 'Marie', 'Démo', { time: 1.3125, style: 3 }, 100],
+      [{ date: 46332 }, 'Marie', 'Démo', 0.25, 100],
+    ],
+  });
+  await add(page, book, 'temps.xlsx');
+  await expect(page.locator('#hours-status')).toContainText('4 rows to bill');
+  await expect(page.locator('#totals')).toContainText('$4,525.00');
+  await expect(page.locator('#left-out')).toBeHidden();
+});
+
+test('rows left out for unreadable hours are announced above the invoices', async ({ page }) => {
+  await page.goto(PAGE);
+  await add(page, 'Employee,Client,Hours,Rate\nZoé,Démo,2,10\nZoé,Démo,two,10\nZoé,Démo,,10\n');
+  await expect(page.locator('#left-out')).toBeVisible();
+  await expect(page.locator('#left-out')).toContainText('2 rows');
+});
+
 test('hostile text stays text, and wrong files say what is missing', async ({ page }) => {
   await page.goto(PAGE);
   await add(page, 'Employee,Client,Hours,Rate\n<img src=x onerror=alert(1)>,=1+1,1,10\n');

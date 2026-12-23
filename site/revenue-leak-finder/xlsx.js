@@ -50,7 +50,7 @@ export async function readWorkbook(bytes) {
     ]),
   );
   const strings = all(await xml('xl/sharedStrings.xml'), 'si').map(textOf);
-  const dateStyles = findDateStyles(await xml('xl/styles.xml'));
+  const styles = findStyles(await xml('xl/styles.xml'));
   const from1904 = all(workbook, 'workbookPr').some((node) =>
     ['1', 'true'].includes(node.attributes.get('date1904') ?? ''),
   );
@@ -62,7 +62,7 @@ export async function readWorkbook(bytes) {
     const id = node.attributes.get('id') ?? '';
     const target = targets.get(id) ?? '';
     const sheet = await xml(target.startsWith('/') ? target.slice(1) : `xl/${target}`);
-    const records = readRows(sheet, strings, dateStyles, from1904);
+    const records = readRows(sheet, strings, styles, from1904);
     if (records.length > 1) sheets.push({ name: node.attributes.get('name') ?? '', records });
   }
   return sheets;
@@ -142,25 +142,32 @@ const textOf = (node) =>
     .join('');
 
 /**
- * Excel stores a date as a day count; only the cell's style says it is a date.
+ * Excel stores a date as a day count and a duration as a part of a day; only the cell's style says so.
+ * @typedef {{ dates: Set<number>, times: Set<number> }} Styles the style numbers that show each
  * @param {Node | null} styles
- * @returns {Set<number>} the style numbers that show a date
+ * @returns {Styles}
  */
-function findDateStyles(styles) {
-  const custom = new Set(
-    all(styles, 'numFmt')
-      .filter((format) => {
-        const code = (format.attributes.get('formatCode') ?? '').replace(/"[^"]*"|\[[^\]]*\]|\\./g, '');
-        // "m" is a month, unless hours or seconds next to it make it minutes.
-        return /[yd]/i.test(code) || (/m/i.test(code) && !/[hs]/i.test(code));
-      })
-      .map((format) => Number(format.attributes.get('numFmtId'))),
-  );
-  /** @type {Set<number>} */
-  const found = new Set();
+function findStyles(styles) {
+  // Numbers 14 to 22 and 46 are built into Excel; the others are described in the file.
+  const dates = new Set([14, 15, 16, 17, 22]);
+  const times = new Set([18, 19, 20, 21, 46]);
+  for (const format of all(styles, 'numFmt')) {
+    // Brackets hold a colour or a language, except in [h]:mm, where they mean "past 24 hours".
+    const code = (format.attributes.get('formatCode') ?? '').replace(
+      /"[^"]*"|\[(?!(?:h+|m+|s+)\])[^\]]*\]|\\./gi,
+      '',
+    );
+    const id = Number(format.attributes.get('numFmtId'));
+    // "m" is a month, unless hours or seconds next to it make it minutes.
+    if (/[yd]/i.test(code) || (/m/i.test(code) && !/[hs]/i.test(code))) dates.add(id);
+    else if (/h/i.test(code)) times.add(id);
+  }
+  /** @type {Styles} */
+  const found = { dates: new Set(), times: new Set() };
   all(all(styles, 'cellXfs')[0], 'xf').forEach((style, index) => {
     const format = Number(style.attributes.get('numFmtId'));
-    if ((format >= 14 && format <= 17) || format === 22 || custom.has(format)) found.add(index);
+    if (dates.has(format)) found.dates.add(index);
+    if (times.has(format)) found.times.add(index);
   });
   return found;
 }
@@ -168,11 +175,11 @@ function findDateStyles(styles) {
 /**
  * @param {Node | null} sheet
  * @param {string[]} strings
- * @param {Set<number>} dateStyles
+ * @param {Styles} styles
  * @param {boolean} from1904 older Mac workbooks count days from 1904
  * @returns {string[][]} rows with at least one filled cell
  */
-function readRows(sheet, strings, dateStyles, from1904) {
+function readRows(sheet, strings, styles, from1904) {
   /** @type {string[][]} */
   const records = [];
   let cells = 0;
@@ -183,7 +190,7 @@ function readRows(sheet, strings, dateStyles, from1904) {
       const column = columnIndex(cell.attributes.get('r')) ?? record.length;
       if (column >= MAX_COLUMNS) continue;
       while (record.length < column) record.push('');
-      record[column] = cellText(cell, strings, dateStyles, from1904);
+      record[column] = cellText(cell, strings, styles, from1904);
     }
     if (record.some((value) => value.trim() !== '')) records.push(record);
     cells += record.length;
@@ -192,6 +199,9 @@ function readRows(sheet, strings, dateStyles, from1904) {
   }
   return records;
 }
+
+/** Longest duration read, in days: past it, the number is a moment, not a length of time. */
+const MAX_DAYS = 1000;
 
 /** "C7" → 2. @param {string | undefined} reference */
 function columnIndex(reference) {
@@ -203,10 +213,10 @@ function columnIndex(reference) {
 /**
  * @param {Node} cell
  * @param {string[]} strings
- * @param {Set<number>} dateStyles
+ * @param {Styles} styles
  * @param {boolean} from1904
  */
-function cellText(cell, strings, dateStyles, from1904) {
+function cellText(cell, strings, styles, from1904) {
   const type = cell.attributes.get('t');
   if (type === 'inlineStr') return textOf(cell);
   // QuickBooks Online saves each figure of a report as a formula that is only a number, and its result
@@ -217,7 +227,13 @@ function cellText(cell, strings, dateStyles, from1904) {
   if ((type !== undefined && type !== 'n') || value === '') return value;
   const number = Number(value);
   if (!Number.isFinite(number)) return value;
-  if (dateStyles.has(Number(cell.attributes.get('s') ?? 0))) {
+  const style = Number(cell.attributes.get('s') ?? 0);
+  if (styles.times.has(style) && number >= 0 && number < MAX_DAYS) {
+    // Shown the way the sheet shows it: 0.3125 is 7:30, and 1.3125 days are 31:30.
+    const minutes = Math.round(number * 1440);
+    return `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, '0')}`;
+  }
+  if (styles.dates.has(style)) {
     const days = Math.floor(number) - (from1904 ? 24_107 : 25_569);
     const date = new Date(days * 86_400_000);
     return Number.isNaN(date.getTime()) ? value : date.toISOString().slice(0, 10);
