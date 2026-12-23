@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; style-src 'self'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bank CSV to QuickBooks or Wave · Fichier bancaire vers QuickBooks</title>
+<meta name="description" content="Turn the CSV of a Canadian bank (Desjardins, RBC, TD, CIBC, BMO, Scotiabank) into a file QuickBooks Online or Wave accepts, checked against your balances. Free, in your browser.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../hub.css?v=d2d38579">
+<link rel="stylesheet" href="../revenue-leak-finder/tool.css?v=c5fb747d">
+<link rel="stylesheet" href="../shared/wires.css?v=9e805b93">
+<link rel="stylesheet" href="tool.css?v=b0b743a1">
+<script src="../lang.js?v=54fa066b"></script>
+<script type="module" src="app.js?v=af10f778"></script>
+</head>
+<body>
+<header class="wrap bar">
+<a class="logo" href="../"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="var(--wire)" stroke-width="4.5" stroke-linecap="round"><path d="M5 9 C17 9 17 24 29 24"/><path d="M5 24 L29 24"/><path d="M5 39 C17 39 17 24 29 24"/></g><rect x="28" y="15" width="18" height="18" rx="5" fill="var(--hub)"/></svg><span><span lang="en">SJN open tools</span><span lang="fr">Outils libres SJN</span></span></a>
+<button class="lang" type="button" id="lang"><span lang="en">Français</span><span lang="fr">English</span></button>
+</header>
+<main>
+<div class="band">
+<div class="wrap">
+<div>
+<p class="crumb"><a href="../"><span lang="en">All tools</span><span lang="fr">Tous les outils</span></a></p>
+<h1><span lang="en">Get your bank file into QuickBooks or Wave</span><span lang="fr">Importez votre fichier bancaire dans QuickBooks ou Wave</span></h1>
+<p class="lead"><span lang="en">Banks and accounting software don't agree on columns, dates or signs. Give this page the CSV from your bank and get a file in the form they accept.</span><span lang="fr">Les banques et les logiciels comptables ne s'entendent ni sur les colonnes, ni sur les dates, ni sur les signes. Donnez à cette page le CSV de votre banque et obtenez un fichier dans la forme qu'ils acceptent.</span></p>
+<p class="actions"><button type="button" id="sample"><span lang="en">See an example</span><span lang="fr">Voir un exemple</span></button> <a href="#start"><span lang="en">Use my own file</span><span lang="fr">Utiliser mon fichier</span></a></p>
+</div>
+<svg class="art" viewBox="-2 0 464 280" aria-hidden="true"><text x="0" y="18" class="soft" text-anchor="start" lang="en">Your bank's file</text><text x="0" y="18" class="soft" text-anchor="start" lang="fr">Le fichier de la banque</text><text x="460" y="18" class="soft" text-anchor="end" lang="en">Ready to import</text><text x="460" y="18" class="soft" text-anchor="end" lang="fr">Prêt à importer</text><rect class="in" x="0" y="44" width="150" height="46" rx="6"/><text x="14" y="72" text-anchor="start">,,2026/11/02,,</text><rect class="in" x="0" y="117" width="150" height="46" rx="6"/><text x="14" y="145" text-anchor="start">1149,75;;</text><rect class="in" x="0" y="190" width="150" height="46" rx="6"/><text x="14" y="218" text-anchor="start">"EOP",,,85.20</text><path class="wire" d="M150 67C176 67 172 140 186 140M150 140H186M150 213C176 213 172 140 186 140"/><rect class="hub" x="186" y="122" width="36" height="36" rx="8"/><path class="wire" d="M222 140C238 140 234 67 252 67M222 140H252M222 140C238 140 234 213 252 213"/><rect class="out" x="252" y="44" width="208" height="46" rx="6"/><text x="266" y="72" text-anchor="start">02/11</text><path class="rule" d="M318 67H372"/><text x="446" y="72" text-anchor="end" lang="en">1,149.75</text><text x="446" y="72" text-anchor="end" lang="fr">1 149,75</text><rect class="out" x="252" y="117" width="208" height="46" rx="6"/><text x="266" y="145" text-anchor="start">03/11</text><path class="rule" d="M318 140H372"/><text x="446" y="145" text-anchor="end" lang="en">-85.20</text><text x="446" y="145" text-anchor="end" lang="fr">-85,20</text><rect class="out" x="252" y="190" width="208" height="46" rx="6"/><text x="266" y="218" text-anchor="start">05/11</text><path class="rule" d="M318 213H372"/><text x="446" y="218" text-anchor="end" lang="en">-312.44</text><text x="446" y="218" text-anchor="end" lang="fr">-312,44</text></svg>
+</div>
+</div>
+<div class="wrap">
+<section class="card" aria-labelledby="how" id="how-section">
+<h2 id="how"><span lang="en">How it works</span><span lang="fr">Comment ça marche</span></h2>
+<ol class="steps">
+<li><h3><span lang="en">Download from your bank</span><span lang="fr">Téléchargez de votre banque</span></h3><p><span lang="en">The transactions of your account, as CSV or Excel, exactly as the bank gives them.</span><span lang="fr">Les transactions de votre compte, en CSV ou en Excel, exactement comme la banque les fournit.</span></p></li>
+<li><h3><span lang="en">Add the file below</span><span lang="fr">Ajoutez le fichier ci-dessous</span></h3><p><span lang="en">The page recognizes the layout, separates the accounts and checks the amounts against your bank's balances.</span><span lang="fr">La page reconnaît le format, sépare les comptes et vérifie les montants avec les soldes de votre banque.</span></p></li>
+<li><h3><span lang="en">Import the new file</span><span lang="fr">Importez le nouveau fichier</span></h3><p><span lang="en">You get one file per account, in the columns, dates and sizes that QuickBooks Online or Wave accepts.</span><span lang="fr">Vous obtenez un fichier par compte, avec les colonnes, les dates et la taille que QuickBooks en ligne ou Wave accepte.</span></p></li>
+</ol>
+<div class="fit">
+<p><span lang="en"><strong>Useful when</strong> your bank isn't connected to your accounting, the connection broke, or it goes back only a few months.</span><span lang="fr"><strong>Utile quand</strong> votre banque n'est pas reliée à votre comptabilité, que la connexion est brisée ou qu'elle ne remonte qu'à quelques mois.</span></p>
+<p><span lang="en"><strong>What it fixes:</strong> missing column names, separate debits and credits, comma decimals, zeros, accents, and files over 1,000 lines.</span><span lang="fr"><strong>Ce qu'elle corrige :</strong> noms de colonnes absents, débits et crédits séparés, virgules décimales, zéros, accents et fichiers de plus de 1&nbsp;000 lignes.</span></p>
+<p><span lang="en"><strong>Private:</strong> your file is read by your browser and never leaves your computer. No account.</span><span lang="fr"><strong>Privé :</strong> votre fichier est lu par votre navigateur et ne quitte jamais votre ordinateur. Aucun compte.</span></p>
+</div>
+</section>
+
+<section class="card" aria-labelledby="start">
+<h2 id="start"><span lang="en">Add your bank file</span><span lang="fr">Ajoutez votre fichier bancaire</span></h2>
+<div class="files">
+<div class="source">
+<h3><span lang="en">Your bank file</span><span lang="fr">Votre fichier bancaire</span></h3>
+<p class="need"><span lang="en">Must have: a date, a description and amounts, in one column or two.</span><span lang="fr">Obligatoire : une date, une description et des montants, dans une ou deux colonnes.</span></p>
+<p class="note"><span lang="en">Column names are not needed for Desjardins, TD and CIBC. If there is a balance, it is used to check every amount.</span><span lang="fr">Les noms de colonnes ne sont pas nécessaires pour Desjardins, TD et CIBC. S'il y a un solde, il sert à vérifier chaque montant.</span></p>
+<div class="scroll"><table class="mini"><caption><span lang="en">Looks something like this</span><span lang="fr">Ressemble à ceci</span></caption><thead><tr><th scope="col" class="key">Date</th><th scope="col" class="key">Description</th><th scope="col" class="key"><span lang="en">Withdrawal</span><span lang="fr">Retrait</span></th><th scope="col" class="key"><span lang="en">Deposit</span><span lang="fr">Dépôt</span></th></tr></thead><tbody><tr><td class="key">2026/11/02</td><td class="key"><span lang="en">Interac <span class="nb">e-Transfer</span> from</span><span lang="fr">Virement Interac de</span></td><td class="key"></td><td class="key"><span lang="en">1149.75</span><span lang="fr">1149,75</span></td></tr><tr><td class="key">2026/11/03</td><td class="key"><span lang="en">Hardware store</span><span lang="fr">Quincaillerie</span></td><td class="key"><span lang="en">85.20</span><span lang="fr">85,20</span></td><td class="key"></td></tr></tbody></table></div>
+<div class="drop">
+<label for="bank-file"><span lang="en">Drop your CSV or Excel file here</span><span lang="fr">Déposez votre fichier CSV ou Excel ici</span></label>
+<p class="hint"><span lang="en">or click to choose it</span><span lang="fr">ou cliquez pour le choisir</span></p>
+<input type="file" id="bank-file" accept=".xlsx,.xlsm,.csv,.tsv,.txt">
+<p class="status" id="bank-status" role="status"></p>
+</div>
+<div id="bank-sheet-field" hidden>
+<label for="bank-sheet"><span lang="en">Sheet to use</span><span lang="fr">Feuille à utiliser</span></label>
+<select id="bank-sheet"></select>
+</div>
+<details>
+<summary><span lang="en">Or paste the rows from a spreadsheet</span><span lang="fr">Ou coller les lignes d'un tableur</span></summary>
+<label for="bank-paste"><span lang="en">Copy the cells, headers included, and paste them here</span><span lang="fr">Copiez les cellules, en-têtes compris, et collez-les ici</span></label>
+<textarea id="bank-paste" rows="5" spellcheck="false"></textarea>
+<p><button type="button" class="secondary" id="bank-paste-use"><span lang="en">Use these rows</span><span lang="fr">Utiliser ces lignes</span></button></p>
+</details>
+<details>
+<summary><span lang="en">Where do I find this file?</span><span lang="fr">Où trouver ce fichier?</span></summary>
+<dl>
+<dt>Desjardins</dt><dd><span lang="en">Recognized as it is. In AccèsD on the web, search your transactions, then download the list as CSV. One file can hold all your accounts.</span><span lang="fr">Reconnu tel quel. Dans AccèsD sur le web, recherchez vos transactions, puis téléchargez la liste en CSV. Un seul fichier peut contenir tous vos comptes.</span></dd>
+<dt>RBC, TD, CIBC, BMO, <span lang="en">Scotiabank</span><span lang="fr">Banque Scotia</span></dt><dd><span lang="en">Recognized as they are. Open the account and look for Download or Export, then choose CSV.</span><span lang="fr">Reconnus tels quels. Ouvrez le compte, cherchez Télécharger ou Exporter, puis choisissez CSV.</span></dd>
+<dt><span lang="en">National Bank and others</span><span lang="fr">Banque Nationale et autres</span></dt><dd><span lang="en">Any CSV or Excel file works if its columns have names such as Date, Description, Debit and Credit, or Amount.</span><span lang="fr">Tout fichier CSV ou Excel convient si ses colonnes ont des noms comme Date, Description, Débit et Crédit, ou Montant.</span></dd>
+<dt><span lang="en">Does your bank offer OFX or QBO?</span><span lang="fr">Votre banque offre OFX ou QBO?</span></dt><dd><span lang="en">Then use that: QuickBooks and Wave read those files directly, with no conversion.</span><span lang="fr">Alors utilisez-le : QuickBooks et Wave lisent ces fichiers directement, sans conversion.</span></dd>
+</dl>
+</details>
+</div>
+<fieldset class="source">
+<legend><span lang="en">Where will you import it?</span><span lang="fr">Où allez-vous l'importer?</span></legend>
+<p class="note"><span lang="en">You can change this later; the file is made again right away.</span><span lang="fr">Vous pouvez changer d'avis; le fichier est refait aussitôt.</span></p>
+<div class="choices">
+<label class="choice"><input type="radio" name="target" id="target-quickbooks" checked> <strong><span lang="en">QuickBooks Online</span><span lang="fr">QuickBooks en ligne</span></strong><small><span lang="en">Day first, three or four columns, at most 1,000 lines per file.</span><span lang="fr">Jour en premier, trois ou quatre colonnes, au plus 1&nbsp;000 lignes par fichier.</span></small></label>
+<label class="choice"><input type="radio" name="target" id="target-wave"> <strong>Wave</strong><small><span lang="en">Year first, one amount column, card purchases as positive amounts.</span><span lang="fr">Année en premier, une colonne de montant, achats par carte en montants positifs.</span></small></label>
+</div>
+<details id="quickbooks-options">
+<summary><span lang="en">Options for QuickBooks</span><span lang="fr">Options pour QuickBooks</span></summary>
+<label class="check"><input type="radio" name="columns" id="columns-3" checked> <span lang="en">Three columns: date, description, amount</span><span lang="fr">Trois colonnes : date, description, montant</span></label>
+<label class="check"><input type="radio" name="columns" id="columns-4"> <span lang="en">Four columns: credit and debit apart</span><span lang="fr">Quatre colonnes : crédit et débit séparés</span></label>
+<p class="note"><span lang="en">Is your QuickBooks in French? Switch this page to French first: the column names must be in the same language.</span><span lang="fr">Votre QuickBooks est en anglais? Passez d'abord cette page en anglais : les noms de colonnes doivent être dans la même langue.</span></p>
+</details>
+</fieldset>
+</div>
+</section>
+
+<section class="card" id="results" aria-labelledby="result-title" tabindex="-1" hidden>
+<h2 id="result-title"><span lang="en">Your result</span><span lang="fr">Votre résultat</span></h2>
+<p class="example" id="example-note" hidden><span lang="en">This is an example with made-up transactions.</span><span lang="fr">Ceci est un exemple avec des transactions fictives.</span> <button type="button" class="secondary" id="clear"><span lang="en">Clear it and use my own file</span><span lang="fr">L'effacer et utiliser mon fichier</span></button></p>
+<fieldset id="date-question" hidden>
+<legend><span lang="en">How does your bank write dates?</span><span lang="fr">Comment votre banque écrit-elle les dates?</span></legend>
+<p class="note"><span lang="en">Nothing in this file settles it. Look at a transaction you remember, such as</span><span lang="fr">Rien dans ce fichier ne permet de trancher. Regardez une transaction dont vous vous souvenez, comme</span> <strong id="date-sample"></strong>.</p>
+<div class="choices">
+<label class="choice"><input type="radio" name="order" id="order-mdy"> <strong><span lang="en">Month first</span><span lang="fr">Mois en premier</span></strong><small><span lang="en">03/04 is March 4</span><span lang="fr">03/04 est le 4 mars</span></small></label>
+<label class="choice"><input type="radio" name="order" id="order-dmy"> <strong><span lang="en">Day first</span><span lang="fr">Jour en premier</span></strong><small><span lang="en">03/04 is April 3</span><span lang="fr">03/04 est le 3 avril</span></small></label>
+</div>
+</fieldset>
+<p class="warning" id="warning" role="status" hidden></p>
+<div class="panel">
+<p class="headline-label"><span lang="en">Transactions ready to import</span><span lang="fr">Transactions prêtes à importer</span></p>
+<p class="headline" id="headline"></p>
+<dl class="totals" id="totals"></dl>
+<p class="summary" id="balance" aria-live="polite"></p>
+</div>
+
+<section aria-labelledby="files-title">
+<h3 id="files-title"><span lang="en">Your files to import</span><span lang="fr">Vos fichiers à importer</span></h3>
+<ul class="files-out" id="files-list"></ul>
+</section>
+
+<section aria-labelledby="preview-title">
+<h3 id="preview-title"><span lang="en">Before and after</span><span lang="fr">Avant et après</span></h3>
+<p class="note"><span lang="en">The first lines, as your bank wrote them and as they will be imported.</span><span lang="fr">Les premières lignes, telles que votre banque les a écrites et telles qu'elles seront importées.</span></p>
+<ul class="pairs" id="preview-list"></ul>
+<details>
+<summary><span lang="en">Something looks wrong?</span><span lang="fr">Quelque chose cloche?</span></summary>
+<label class="check"><input type="checkbox" id="reverse"> <span><span lang="en">Reverse the signs: purchases show as money in</span><span lang="fr">Inverser les signes : les achats apparaissent comme des entrées</span></span></label>
+</details>
+</section>
+
+<section aria-labelledby="next-title">
+<h3 id="next-title"><span lang="en">What to do next</span><span lang="fr">Et maintenant</span></h3>
+<ol class="next-steps" id="next-quickbooks">
+<li><span lang="en">In QuickBooks Online, open Banking, then choose Upload from file.</span><span lang="fr">Dans QuickBooks en ligne, ouvrez Opérations bancaires, puis choisissez Téléverser à partir d'un fichier.</span></li>
+<li><span lang="en">Pick the matching account. For a card, pick the credit card account, not a bank account.</span><span lang="fr">Choisissez le bon compte. Pour une carte, choisissez le compte de carte de crédit, pas un compte bancaire.</span></li>
+<li><span lang="en">Match the columns, with dates as dd/mm/yyyy. If there are several parts, upload them one at a time.</span><span lang="fr">Associez les colonnes, avec les dates au format jj/mm/aaaa. S'il y a plusieurs parties, téléversez-les une à la fois.</span></li>
+<li><span lang="en">Avoid doubles: don't import dates the bank connection already brought in.</span><span lang="fr">Évitez les doublons : n'importez pas des dates que la connexion bancaire a déjà fournies.</span></li>
+</ol>
+<ol class="next-steps" id="next-wave" hidden>
+<li><span lang="en">In Wave, open Accounting, Transactions, then More and Upload transactions.</span><span lang="fr">Dans Wave, ouvrez Accounting, Transactions, puis More et Upload transactions.</span></li>
+<li><span lang="en">Choose the file and the payment account it belongs to, in the same currency.</span><span lang="fr">Choisissez le fichier et le compte auquel il appartient, dans la même devise.</span></li>
+<li><span lang="en">Confirm the date, amount and description columns, then upload.</span><span lang="fr">Confirmez les colonnes de date, de montant et de description, puis téléversez.</span></li>
+</ol>
+</section>
+</section>
+</div>
+</main>
+<footer>
+<div class="wrap">
+<p class="cta"><span lang="en">Importing bank files every month? We can connect your bank and your accounting so it happens by itself. <a href="https://calendly.com/sjnsols/30-minute-intro-call?utm_source=labs&amp;utm_medium=tool&amp;utm_campaign=bank-csv-converter">Book a free 30-minute call</a> with <a href="https://sjnsols.com/?utm_source=labs&amp;utm_medium=tool&amp;utm_campaign=bank-csv-converter">SJN Solutions</a>.</span><span lang="fr">Vous importez des fichiers bancaires chaque mois? Nous pouvons relier votre banque et votre comptabilité pour que ça se fasse tout seul. <a href="https://calendly.com/sjnsols/30-minute-intro-call?utm_source=labs&amp;utm_medium=tool&amp;utm_campaign=bank-csv-converter">Réservez un appel gratuit de 30 minutes</a> avec <a href="https://sjnsols.com/?utm_source=labs&amp;utm_medium=tool&amp;utm_campaign=bank-csv-converter">Solutions SJN</a>.</span></p>
+<p><span lang="en"><a href="https://github.com/sjnsols/open-tools/tree/main/site/bank-csv-converter">Source on GitHub</a> (MIT)</span><span lang="fr"><a href="https://github.com/sjnsols/open-tools/tree/main/site/bank-csv-converter">Code sur GitHub</a> (MIT)</span></p>
+</div>
+</footer>
+<script src="../hub.js?v=8642dec1"></script>
+</body>
+</html>

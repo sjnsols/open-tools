@@ -1,0 +1,14 @@
+/* E-transfer matcher: builds on ../hub.css and the shared tool styles in ../revenue-leak-finder/tool.css. */
+
+/* "e-Transfer" never splits after its hyphen. */
+.nb {
+  white-space: nowrap;
+}
+
+/* The sample description is a sentence: let it wrap rather than hide the next column. */
+.mini td {
+  white-space: normal;
+}
+.mini td:first-child {
+  white-space: nowrap;
+}

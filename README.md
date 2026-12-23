@@ -4,11 +4,17 @@ Free, open-source tools for operations teams: getting data out of old systems, m
 
 [Français plus bas](#outils-libres-sjn)
 
-| Tool                                                     | What it does                                                                                  | Try it                                                   |
-| -------------------------------------------------------- | --------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
-| [FieldCheck](https://github.com/sjnsols/fieldcheck)      | Offline checklists for field crews, with photos and a manager summary                         | [Demo](https://fieldcheck.sjnsols.com)                   |
-| [Revenue leak finder](site/revenue-leak-finder/)         | Compare completed jobs with invoices and list the work that was never billed                  | [Open it](https://labs.sjnsols.com/revenue-leak-finder/) |
-| [QuickBooks to Wave converter](site/quickbooks-to-wave/) | Move customers, products and opening balances from QuickBooks Online to Wave without retyping | [Open it](https://labs.sjnsols.com/quickbooks-to-wave/)  |
+| Tool                                                     | What it does                                                                                                  | Try it                                                   |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| [FieldCheck](https://github.com/sjnsols/fieldcheck)      | Offline checklists for field crews, with photos and a manager summary                                         | [Demo](https://fieldcheck.sjnsols.com)                   |
+| [Revenue leak finder](site/revenue-leak-finder/)         | Compare completed jobs with invoices and list the work that was never billed                                  | [Open it](https://labs.sjnsols.com/revenue-leak-finder/) |
+| [E-transfer payment matcher](site/etransfer-matcher/)    | Find which unpaid invoices each Interac e-Transfer pays, even one transfer for several                        | [Open it](https://labs.sjnsols.com/etransfer-matcher/)   |
+| [FieldCheck](https://github.com/sjnsols/fieldcheck)      | Offline checklists for field crews, with photos and a manager summary                                         | [Demo](https://fieldcheck.sjnsols.com)                   |
+| [Revenue leak finder](site/revenue-leak-finder/)         | Compare completed jobs with invoices and list the work that was never billed                                  | [Open it](https://labs.sjnsols.com/revenue-leak-finder/) |
+| [Bank CSV converter](site/bank-csv-converter/)           | Turn the CSV from a Canadian bank into a file QuickBooks Online or Wave accepts, checked against the balances | [Open it](https://labs.sjnsols.com/bank-csv-converter/)  |
+| [FieldCheck](https://github.com/sjnsols/fieldcheck)      | Offline checklists for field crews, with photos and a manager summary                                         | [Demo](https://fieldcheck.sjnsols.com)                   |
+| [Revenue leak finder](site/revenue-leak-finder/)         | Compare completed jobs with invoices and list the work that was never billed                                  | [Open it](https://labs.sjnsols.com/revenue-leak-finder/) |
+| [QuickBooks to Wave converter](site/quickbooks-to-wave/) | Move customers, products and opening balances from QuickBooks Online to Wave without retyping                 | [Open it](https://labs.sjnsols.com/quickbooks-to-wave/)  |
 
 New tools are added regularly. Live demos: https://labs.sjnsols.com
 
@@ -32,6 +38,8 @@ Des outils gratuits et libres pour les équipes d'opérations : sortir les donn�
 
 - [FieldCheck](https://github.com/sjnsols/fieldcheck) : des listes de contrôle hors ligne pour les équipes terrain ([démo](https://fieldcheck.sjnsols.com))
 - [Travaux non facturés](site/revenue-leak-finder/) : comparez les travaux terminés avec les factures et repérez ce qui n'a jamais été facturé ([ouvrir](https://labs.sjnsols.com/revenue-leak-finder/))
+- [Virements Interac et factures](site/etransfer-matcher/) : trouvez quelles factures impayées chaque virement Interac paie, même un virement pour plusieurs ([ouvrir](https://labs.sjnsols.com/etransfer-matcher/))
+- [Convertisseur de fichiers bancaires](site/bank-csv-converter/) : transformez le CSV d'une banque canadienne en un fichier que QuickBooks en ligne ou Wave accepte, vérifié avec les soldes ([ouvrir](https://labs.sjnsols.com/bank-csv-converter/))
 - [De QuickBooks à Wave](site/quickbooks-to-wave/) : passez vos clients, vos produits et vos soldes d'ouverture de QuickBooks en ligne à Wave sans les retaper ([ouvrir](https://labs.sjnsols.com/quickbooks-to-wave/))
 
 Besoin d'une version adaptée à vos systèmes? [Réservez un appel gratuit de 30 minutes](https://calendly.com/sjnsols/30-minute-intro-call?utm_source=github&utm_medium=readme&utm_campaign=hub) avec Solutions SJN.
