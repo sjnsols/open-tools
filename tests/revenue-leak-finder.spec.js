@@ -305,7 +305,7 @@ test('Excel files are read: dates, a QuickBooks-style report with titles and tot
   );
   await expect(page.locator('#summary')).toContainText('1 of 2 jobs has no matching invoice');
   await expect(page.locator('#unbilled-table tbody tr')).toHaveText(
-    '501Café Exemple2026-11-011,285.501 285,50',
+    '501Café Exemple2026-11-01$1,285.501 285,50 $',
   );
   await expect(page.locator('#orphans')).toBeHidden();
   await page.locator('#jobs-sheet').selectOption('December');
