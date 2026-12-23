@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; style-src 'self'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Match Interac e-Transfers to invoices · Virements Interac et factures</title>
+<meta name="description" content="Find which unpaid invoices each Interac e-Transfer pays, even one transfer for several invoices. Reads Canadian bank files in English and French. Free, in your browser.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../hub.css?v=d2d38579">
+<link rel="stylesheet" href="../revenue-leak-finder/tool.css?v=c5fb747d">
+<link rel="stylesheet" href="../shared/wires.css?v=9e805b93">
+<link rel="stylesheet" href="../shared/split.css?v=a95e82ac">
+<link rel="stylesheet" href="tool.css?v=ba6473b9">
+<script src="../lang.js?v=54fa066b"></script>
+<script type="module" src="app.js?v=67efbebc"></script>
+</head>
+<body>
+<header class="wrap bar">
+<a class="logo" href="../"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="var(--wire)" stroke-width="4.5" stroke-linecap="round"><path d="M5 9 C17 9 17 24 29 24"/><path d="M5 24 L29 24"/><path d="M5 39 C17 39 17 24 29 24"/></g><rect x="28" y="15" width="18" height="18" rx="5" fill="var(--hub)"/></svg><span><span lang="en">SJN open tools</span><span lang="fr">Outils libres SJN</span></span></a>
+<button class="lang" type="button" id="lang"><span lang="en">Français</span><span lang="fr">English</span></button>
+</header>
+<main>
+<div class="band">
+<div class="wrap">
+<div>
+<p class="crumb"><a href="../"><span lang="en">All tools</span><span lang="fr">Tous les outils</span></a></p>
+<h1><span lang="en">See which invoices each e-Transfer paid</span><span lang="fr">Voyez quelles factures chaque virement Interac a payées</span></h1>
+<p class="lead"><span lang="en">Give this page your bank transactions and your unpaid invoices. It reads who sent each Interac e-Transfer and finds the invoices it pays, to the cent.</span><span lang="fr">Donnez à cette page vos transactions bancaires et vos factures impayées. Elle lit qui a envoyé chaque virement Interac et trouve les factures payées, au cent près.</span></p>
+<p class="actions"><button type="button" id="sample"><span lang="en">See an example</span><span lang="fr">Voir un exemple</span></button> <a href="#start"><span lang="en">Use my own files</span><span lang="fr">Utiliser mes fichiers</span></a></p>
+</div>
+<svg class="art" viewBox="-2 0 464 280" aria-hidden="true"><text x="0" y="18" class="soft" text-anchor="start" lang="en">One transfer</text><text x="0" y="18" class="soft" text-anchor="start" lang="fr">Un virement</text><text x="460" y="18" class="soft" text-anchor="end" lang="en">The invoices it pays</text><text x="460" y="18" class="soft" text-anchor="end" lang="fr">Les factures qu'il paie</text><rect class="in" x="0" y="82" width="172" height="116" rx="8"/><text x="16" y="110" class="soft" text-anchor="start" lang="en">Interac e-Transfer</text><text x="16" y="110" class="soft" text-anchor="start" lang="fr">Virement Interac</text><text x="16" y="132" text-anchor="start">Boulangerie Démo</text><rect class="hub" x="14" y="146" width="144" height="38" rx="6"/><text x="86" y="170" class="strong" text-anchor="middle" lang="en">344.93</text><text x="86" y="170" class="strong" text-anchor="middle" lang="fr">344,93</text><path class="wire" d="M172 140H270M222 67V213M222 67H270M222 213H270"/><rect class="out" x="270" y="44" width="190" height="46" rx="6"/><text x="286" y="72" text-anchor="start">1041</text><text x="444" y="72" text-anchor="end" lang="en">114.98</text><text x="444" y="72" text-anchor="end" lang="fr">114,98</text><rect class="out" x="270" y="117" width="190" height="46" rx="6"/><text x="286" y="145" text-anchor="start">1043</text><text x="444" y="145" text-anchor="end" lang="en">172.46</text><text x="444" y="145" text-anchor="end" lang="fr">172,46</text><rect class="out" x="270" y="190" width="190" height="46" rx="6"/><text x="286" y="218" text-anchor="start">1046</text><text x="444" y="218" text-anchor="end" lang="en">57.49</text><text x="444" y="218" text-anchor="end" lang="fr">57,49</text></svg>
+</div>
+</div>
+<div class="wrap">
+<section class="card" aria-labelledby="how" id="how-section">
+<h2 id="how"><span lang="en">How it works</span><span lang="fr">Comment ça marche</span></h2>
+<ol class="steps">
+<li><h3><span lang="en">Download two lists</span><span lang="fr">Téléchargez deux listes</span></h3><p><span lang="en">Your account's transactions from the bank, and your unpaid invoices from your accounting software. CSV or Excel.</span><span lang="fr">Les transactions de votre compte à la banque, et vos factures impayées de votre logiciel comptable. En CSV ou en Excel.</span></p></li>
+<li><h3><span lang="en">Add them below</span><span lang="fr">Ajoutez-les ci-dessous</span></h3><p><span lang="en">The page finds the Interac <span class="nb">e-Transfers</span> you received and reads who sent each one, in English or French.</span><span lang="fr">La page trouve les virements Interac reçus et lit qui a envoyé chacun, en français ou en anglais.</span></p></li>
+<li><h3><span lang="en">Record the payments</span><span lang="fr">Inscrivez les paiements</span></h3><p><span lang="en">For each transfer, you get the invoice or invoices it pays, even one transfer for several. The page says which ones to check first.</span><span lang="fr">Pour chaque virement, vous obtenez la ou les factures payées, même un seul virement pour plusieurs. La page dit lesquels vérifier d'abord.</span></p></li>
+</ol>
+<div class="fit">
+<p><span lang="en"><strong>Useful when</strong> customers pay by <span class="nb">e-Transfer</span> and you look for the matching invoices one by one.</span><span lang="fr"><strong>Utile quand</strong> vos clients paient par virement Interac et que vous cherchez les factures une à une.</span></p>
+<p><span lang="en"><strong>It suggests, you decide:</strong> nothing is recorded anywhere. You enter the payments in your accounting software.</span><span lang="fr"><strong>Elle propose, vous décidez :</strong> rien n'est inscrit nulle part. Vous entrez les paiements dans votre logiciel comptable.</span></p>
+<p><span lang="en"><strong>Private:</strong> your files are read by your browser and never leave your computer. No account.</span><span lang="fr"><strong>Privé :</strong> vos fichiers sont lus par votre navigateur et ne quittent jamais votre ordinateur. Aucun compte.</span></p>
+</div>
+</section>
+
+<section class="card" aria-labelledby="start">
+<h2 id="start"><span lang="en">Add your two files</span><span lang="fr">Ajoutez vos deux fichiers</span></h2>
+<p class="note"><span lang="en">CSV or Excel (.xlsx), exactly as you downloaded them. Title lines and other transactions are skipped.</span><span lang="fr">CSV ou Excel (.xlsx), tels que vous les avez téléchargés. Les lignes de titre et les autres transactions sont ignorées.</span></p>
+<div class="files">
+<div class="source">
+<h3><span lang="en">Bank transactions</span><span lang="fr">Transactions bancaires</span></h3>
+<p class="need"><span lang="en">Must have: date, description and amount. The sender's name is read from the description.</span><span lang="fr">Obligatoire : date, description et montant. Le nom de l'expéditeur est lu dans la description.</span></p>
+<p class="note"><span lang="en">Helpful: the message sent with the transfer, when your bank gives it.</span><span lang="fr">Utile : le message envoyé avec le virement, si votre banque le fournit.</span></p>
+<div class="scroll"><table class="mini"><caption><span lang="en">Looks something like this</span><span lang="fr">Ressemble à ceci</span></caption><thead><tr><th scope="col">Date</th><th scope="col" class="key">Description</th><th scope="col"><span lang="en">Deposit</span><span lang="fr">Dépôt</span></th></tr></thead><tbody><tr><td>2026-11-03</td><td class="key"><span lang="en">INTERAC <span class="nb">e-Transfer</span> From: <mark>BOULANGERIE DEMO</mark></span><span lang="fr">Virement Interac de /<mark>BOULANGERIE DEMO</mark> /</span></td><td><span lang="en">344.93</span><span lang="fr">344,93</span></td></tr><tr><td>2026-11-04</td><td class="key"><span lang="en">Hardware store</span><span lang="fr">Quincaillerie</span></td><td></td></tr></tbody></table></div>
+<div class="drop">
+<label for="bank-file"><span lang="en">Drop your CSV or Excel file here</span><span lang="fr">Déposez votre fichier CSV ou Excel ici</span></label>
+<p class="hint"><span lang="en">or click to choose it</span><span lang="fr">ou cliquez pour le choisir</span></p>
+<input type="file" id="bank-file" accept=".xlsx,.xlsm,.csv,.tsv,.txt">
+<p class="status" id="bank-status" role="status"></p>
+</div>
+<div id="bank-sheet-field" hidden>
+<label for="bank-sheet"><span lang="en">Sheet to use</span><span lang="fr">Feuille à utiliser</span></label>
+<select id="bank-sheet"></select>
+</div>
+<details>
+<summary><span lang="en">Or paste the rows from a spreadsheet</span><span lang="fr">Ou coller les lignes d'un tableur</span></summary>
+<label for="bank-paste"><span lang="en">Copy the cells, headers included, and paste them here</span><span lang="fr">Copiez les cellules, en-têtes compris, et collez-les ici</span></label>
+<textarea id="bank-paste" rows="5" spellcheck="false"></textarea>
+<p><button type="button" class="secondary" id="bank-paste-use"><span lang="en">Use these rows</span><span lang="fr">Utiliser ces lignes</span></button></p>
+</details>
+<details>
+<summary><span lang="en">Where do I find this file?</span><span lang="fr">Où trouver ce fichier?</span></summary>
+<dl>
+<dt>Desjardins</dt><dd><span lang="en">Recognized as it is, with no column names. In AccèsD, search your transactions, then download the list.</span><span lang="fr">Reconnu tel quel, sans noms de colonnes. Dans AccèsD, recherchez vos transactions, puis téléchargez la liste.</span></dd>
+<dt>RBC, TD, CIBC, BMO, <span lang="en">Scotiabank</span><span lang="fr">Banque Scotia</span></dt><dd><span lang="en">Recognized as they are. Open the account and look for Download or Export, then choose CSV.</span><span lang="fr">Reconnus tels quels. Ouvrez le compte, cherchez Télécharger ou Exporter, puis choisissez CSV.</span></dd>
+<dt><span lang="en">National Bank and others</span><span lang="fr">Banque Nationale et autres</span></dt><dd><span lang="en">Any CSV or Excel file works if its columns have names such as Date, Description, Debit and Credit, or Amount.</span><span lang="fr">Tout fichier CSV ou Excel convient si ses colonnes ont des noms comme Date, Description, Débit et Crédit, ou Montant.</span></dd>
+<dt><span lang="en">Only a PDF statement?</span><span lang="fr">Seulement un relevé PDF?</span></dt><dd><span lang="en">PDF can't be read here. Your bank's website almost always offers CSV for the same dates.</span><span lang="fr">Le PDF ne peut pas être lu ici. Le site de votre banque offre presque toujours le CSV pour les mêmes dates.</span></dd>
+</dl>
+</details>
+</div>
+<div class="source">
+<h3><span lang="en">Unpaid invoices</span><span lang="fr">Factures impayées</span></h3>
+<p class="need"><span lang="en">Must have, one row per invoice: number, customer and amount still owed.</span><span lang="fr">Obligatoire, une ligne par facture : numéro, client et montant encore dû.</span></p>
+<p class="note"><span lang="en">Helpful: the invoice date, to suggest the oldest first.</span><span lang="fr">Utile : la date de facture, pour proposer les plus anciennes d'abord.</span></p>
+<div class="scroll"><table class="mini"><caption><span lang="en">Looks something like this</span><span lang="fr">Ressemble à ceci</span></caption><thead><tr><th scope="col" class="key"><span lang="en">Invoice</span><span lang="fr">Facture</span></th><th scope="col" class="key"><span lang="en">Customer</span><span lang="fr">Client</span></th><th scope="col" class="key"><span lang="en">Open balance</span><span lang="fr">Solde dû</span></th></tr></thead><tbody><tr><td class="key">1041</td><td class="key">Boulangerie Démo inc.</td><td class="key"><span lang="en">114.98</span><span lang="fr">114,98</span></td></tr><tr><td class="key">1043</td><td class="key">Boulangerie Démo inc.</td><td class="key"><span lang="en">172.46</span><span lang="fr">172,46</span></td></tr></tbody></table></div>
+<div class="drop">
+<label for="invoices-file"><span lang="en">Drop your CSV or Excel file here</span><span lang="fr">Déposez votre fichier CSV ou Excel ici</span></label>
+<p class="hint"><span lang="en">or click to choose it</span><span lang="fr">ou cliquez pour le choisir</span></p>
+<input type="file" id="invoices-file" accept=".xlsx,.xlsm,.csv,.tsv,.txt">
+<p class="status" id="invoices-status" role="status"></p>
+</div>
+<div id="invoices-sheet-field" hidden>
+<label for="invoices-sheet"><span lang="en">Sheet to use</span><span lang="fr">Feuille à utiliser</span></label>
+<select id="invoices-sheet"></select>
+</div>
+<details>
+<summary><span lang="en">Or paste the rows from a spreadsheet</span><span lang="fr">Ou coller les lignes d'un tableur</span></summary>
+<label for="invoices-paste"><span lang="en">Copy the cells, headers included, and paste them here</span><span lang="fr">Copiez les cellules, en-têtes compris, et collez-les ici</span></label>
+<textarea id="invoices-paste" rows="5" spellcheck="false"></textarea>
+<p><button type="button" class="secondary" id="invoices-paste-use"><span lang="en">Use these rows</span><span lang="fr">Utiliser ces lignes</span></button></p>
+</details>
+<details>
+<summary><span lang="en">Where do I find this file?</span><span lang="fr">Où trouver ce fichier?</span></summary>
+<dl>
+<dt>QuickBooks Online</dt><dd><span lang="en">Reports, then “Accounts receivable aging detail” (not the summary), then export to Excel.</span><span lang="fr">Rapports, puis le rapport détaillé du classement chronologique des comptes clients (pas le sommaire), puis exportez vers Excel.</span></dd>
+<dt>Wave</dt><dd><span lang="en">The Aged Receivables report gives one total per customer, which is not enough. Make a short list with the number, the customer and the amount due of each unpaid invoice.</span><span lang="fr">Le rapport des comptes clients donne un total par client, ce qui ne suffit pas. Faites une courte liste avec le numéro, le client et le montant dû de chaque facture impayée.</span></dd>
+<dt><span lang="en">Another program or a spreadsheet</span><span lang="fr">Un autre logiciel ou un tableur</span></dt><dd><span lang="en">Any list with those three columns. Invoices with a balance of zero are left out.</span><span lang="fr">Toute liste avec ces trois colonnes. Les factures dont le solde est à zéro sont ignorées.</span></dd>
+</dl>
+</details>
+</div>
+</div>
+<p class="next" id="next" role="status"></p>
+</section>
+
+<section class="card" id="results" aria-labelledby="result-title" tabindex="-1" hidden>
+<h2 id="result-title"><span lang="en">Your result</span><span lang="fr">Votre résultat</span></h2>
+<p class="example" id="example-note" hidden><span lang="en">This is an example with made-up transfers and invoices.</span><span lang="fr">Ceci est un exemple avec des virements et des factures fictifs.</span> <button type="button" class="secondary" id="clear"><span lang="en">Clear it and use my own files</span><span lang="fr">L'effacer et utiliser mes fichiers</span></button></p>
+<p class="warning" id="no-names" role="status" hidden><span lang="en">This bank file doesn't say who sent most of the e-Transfers, so only the amounts could be compared. The email Interac sends you for each transfer has the name.</span><span lang="fr">Ce fichier bancaire ne dit pas qui a envoyé la plupart des virements : seuls les montants ont pu être comparés. Le courriel qu'Interac vous envoie pour chaque virement donne le nom.</span></p>
+<p class="warning" id="warning" role="status" hidden><span lang="en">Few transfers fit an invoice. Usually that means the invoices were already marked as paid, the two files cover different periods, or the wrong amount column was used.</span><span lang="fr">Peu de virements correspondent à une facture. En général, les factures sont déjà marquées comme payées, les deux fichiers couvrent des périodes différentes ou la mauvaise colonne de montant a été utilisée.</span></p>
+<div class="panel">
+<p class="headline-label"><span lang="en">Ready to record</span><span lang="fr">Prêt à inscrire</span></p>
+<p class="headline" id="headline"></p>
+<div class="split" id="split" aria-hidden="true"></div>
+<ul class="legend" id="legend"></ul>
+<p class="summary" id="summary" aria-live="polite"></p>
+</div>
+<p><button type="button" id="download"><span lang="en">Download the list (CSV)</span><span lang="fr">Télécharger la liste (CSV)</span></button></p>
+<details class="columns" id="columns">
+<summary><span id="columns-summary"></span> <span class="change"><span lang="en">Change</span><span lang="fr">Modifier</span></span></summary>
+<div class="files">
+<div><label for="invoice-number"><span lang="en">Invoice number</span><span lang="fr">Numéro de facture</span></label><select id="invoice-number"></select></div>
+<div><label for="invoice-customer"><span lang="en">Customer</span><span lang="fr">Client</span></label><select id="invoice-customer"></select></div>
+<div><label for="invoice-owed"><span lang="en">Amount still owed</span><span lang="fr">Montant encore dû</span></label><select id="invoice-owed"></select></div>
+</div>
+</details>
+
+<section id="ready" aria-labelledby="ready-title">
+<h3 id="ready-title"><span lang="en">Ready to record</span><span lang="fr">Prêts à inscrire</span></h3>
+<p class="note"><span lang="en">The customer or the invoice number is right, and the amount is right to the cent.</span><span lang="fr">Le client ou le numéro de facture correspond, et le montant est exact au cent près.</span></p>
+<ul class="pairs" id="ready-list"></ul>
+<div id="ready-more"></div>
+</section>
+
+<section id="check" aria-labelledby="check-title">
+<h3 id="check-title"><span lang="en">To check first</span><span lang="fr">À vérifier d'abord</span></h3>
+<p class="note"><span lang="en">A likely invoice, with one doubt. Read the reason under each one before you record it.</span><span lang="fr">Une facture probable, avec un doute. Lisez la raison sous chacune avant de l'inscrire.</span></p>
+<ul class="pairs dashed" id="check-list"></ul>
+<div id="check-more"></div>
+</section>
+
+<section id="none" aria-labelledby="none-title">
+<h3 id="none-title"><span lang="en">Transfers with no invoice</span><span lang="fr">Virements sans facture</span></h3>
+<div class="scroll" id="none-table"></div>
+</section>
+</section>
+</div>
+</main>
+<footer>
+<div class="wrap">
+<p class="cta"><span lang="en">Matching payments by hand every week? We can connect your bank and your accounting so payments find their invoice. <a href="https://calendly.com/sjnsols/30-minute-intro-call?utm_source=labs&amp;utm_medium=tool&amp;utm_campaign=etransfer-matcher">Book a free 30-minute call</a> with <a href="https://sjnsols.com/?utm_source=labs&amp;utm_medium=tool&amp;utm_campaign=etransfer-matcher">SJN Solutions</a>.</span><span lang="fr">Vous associez vos paiements à la main chaque semaine? Nous pouvons relier votre banque et votre comptabilité pour que chaque paiement trouve sa facture. <a href="https://calendly.com/sjnsols/30-minute-intro-call?utm_source=labs&amp;utm_medium=tool&amp;utm_campaign=etransfer-matcher">Réservez un appel gratuit de 30 minutes</a> avec <a href="https://sjnsols.com/?utm_source=labs&amp;utm_medium=tool&amp;utm_campaign=etransfer-matcher">Solutions SJN</a>.</span></p>
+<p><span lang="en"><a href="https://github.com/sjnsols/open-tools/tree/main/site/etransfer-matcher">Source on GitHub</a> (MIT)</span><span lang="fr"><a href="https://github.com/sjnsols/open-tools/tree/main/site/etransfer-matcher">Code sur GitHub</a> (MIT)</span></p>
+</div>
+</footer>
+<script src="../hub.js?v=8642dec1"></script>
+</body>
+</html>
