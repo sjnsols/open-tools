@@ -61,6 +61,15 @@ rule('an address that cannot be taken apart is kept whole and marked', async () 
     line2: 'London SW1A 2AA, United Kingdom',
     sure: false,
   });
+  // Nothing says where the street ends: a street in the city column would be wrong without a sign of it.
+  expect(readAddress('1 rue des Pins Laval QC H7X 1A1')).toMatchObject({
+    line1: '1 rue des Pins Laval',
+    city: '',
+    province: 'Quebec',
+    postal: 'H7X 1A1',
+    sure: false,
+  });
+  expect(readAddress('Laval QC H7X 1A1')).toMatchObject({ line1: '', city: 'Laval', sure: true });
   expect(readAddress('  ')).toMatchObject({ line1: '', sure: true });
 });
 

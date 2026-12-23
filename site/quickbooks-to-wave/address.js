@@ -3,7 +3,7 @@ import { plain } from '../shared/text.js';
 
 /**
  * @typedef {{ line1: string, line2: string, city: string, province: string, postal: string, country: string, sure: boolean }} Address
- * `sure` is false when the text couldn't be taken apart; it is then kept whole in the two lines.
+ * `sure` is false when the text couldn't be taken apart; what is left of it is then kept whole in the two lines.
  * @typedef {{ phone: string, mobile: string, fax: string }} Phones
  */
 
@@ -72,6 +72,10 @@ export function readAddress(text) {
   if (cut > -1) {
     before.push(place.city.slice(0, cut).trim());
     place.city = place.city.slice(cut + 1).trim();
+  } else if (before.length === 0 && /^\d/.test(place.city)) {
+    // "1 rue des Pins Laval": nothing says where the city starts, so it isn't guessed.
+    before.push(place.city);
+    place.city = '';
   }
   return {
     line1: before[0] ?? '',
