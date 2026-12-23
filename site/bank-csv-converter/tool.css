@@ -1,0 +1,164 @@
+/* Bank CSV converter: builds on ../hub.css and the shared tool styles in ../revenue-leak-finder/tool.css. */
+
+/* Where the file goes: two large choices instead of a list. */
+.choices {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1rem 0 0;
+}
+.choice {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 0.9rem;
+  margin: 0;
+  padding: 1rem 1.25rem;
+  border: 2px solid var(--line);
+  border-radius: 6px;
+  font-weight: 400;
+  cursor: pointer;
+}
+.choice:has(input:checked) {
+  border-color: var(--wire);
+  background: color-mix(in srgb, var(--wire) 10%, var(--bg));
+}
+.choice:focus-within {
+  outline: 3px solid var(--wire);
+  outline-offset: 3px;
+}
+.choice input {
+  width: 1.2rem;
+  height: 1.2rem;
+  margin: 0.25rem 0 0;
+  accent-color: var(--wire);
+}
+.choice strong {
+  font-size: 1.15rem;
+}
+.choice small {
+  grid-column: 2;
+  font-size: 1rem;
+  color: var(--muted);
+}
+fieldset .note {
+  margin: 0.35rem 0 0;
+}
+#date-question {
+  margin: 0 0 1.5rem;
+  padding: 1.25rem;
+  border: 2px solid var(--hub);
+  border-radius: 6px;
+}
+#date-question legend {
+  float: left;
+  width: 100%;
+}
+#date-question legend + * {
+  clear: both;
+}
+@media (min-width: 700px) {
+  #date-question .choices {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Money in and out on one scale. The words carry the numbers; the bars show the proportion. */
+.totals {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.6rem 1.25rem;
+  align-items: center;
+  margin: 1.5rem 0;
+}
+.totals dt {
+  font-weight: 500;
+}
+.totals dd {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+  margin: 0;
+  color: inherit;
+}
+.totals dd > strong {
+  text-align: right;
+}
+.totals dd > span {
+  height: 14px;
+  border-radius: 0 4px 4px 0;
+}
+.bar-in {
+  background: var(--panel-ink);
+}
+.bar-out {
+  background: repeating-linear-gradient(135deg, var(--panel-ink) 0 3px, transparent 3px 7px);
+}
+
+.files-out {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.files-out li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.files-out strong {
+  font-size: 1.15rem;
+}
+.files-out p {
+  margin: 0;
+  color: var(--muted);
+}
+.files-out .buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+/* The bank's line as it is: small, dashed, cut where it gets long. */
+.raw {
+  display: block;
+  border-style: dashed;
+  border-color: var(--muted);
+  color: var(--muted);
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+.pays li {
+  grid-template-columns: max-content minmax(0, 1fr) auto;
+}
+.next-steps {
+  margin: 0;
+  padding-left: 1.4rem;
+}
+.next-steps li {
+  padding: 0.25rem 0;
+  max-width: 62ch;
+}
+@media (max-width: 560px) {
+  .totals {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.2rem;
+  }
+  .totals dd {
+    margin-bottom: 0.6rem;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+  }
+  .totals dd > strong {
+    text-align: left;
+  }
+  .pays li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .pays li > span {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}

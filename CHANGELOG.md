@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-22, Bank CSV converter
+
+- New tool: Bank CSV converter (Convertisseur de fichiers bancaires). Turns the CSV or Excel file of a Canadian bank into the file QuickBooks Online or Wave accepts: one file per account, the right columns, dates and signs, and parts of 1,000 lines for QuickBooks. When the bank gives balances, every amount is checked against them.
+
 ## 2026-12-22, E-transfer payment matcher
 
 - New tool: E-transfer payment matcher (Virements Interac et factures). Give it a bank file and a list of unpaid invoices; it reads who sent each Interac e-Transfer and shows the invoices it pays to the cent, one transfer for several invoices included. Sure matches are kept apart from those to check, with the reason for each. Downloads as CSV.
