@@ -177,6 +177,20 @@ func TestPersonalNumbersNeedTheFlag(t *testing.T) {
 	}
 }
 
+func TestEveryTaxNumberNeedsTheFlag(t *testing.T) {
+	gp := &fakeGP{tables: map[string]fakeTable{"RM00101": {
+		columns: []column{{"CUSTNMBR", "char"}, {"TXRGNNUM", "char"}, {"TAXEXMT1", "char"}, {"TAXEXMT2", "char"}},
+		rows:    [][]driver.Value{{"C1", "123456789RT0001", "EX-1", "EX-2"}},
+	}}}
+	dir, results := exportDemo(t, gp, exportOptions{})
+	if header := readCSV(t, filepath.Join(dir, "customers.csv"))[0]; len(header) != 1 {
+		t.Errorf("header %q should hold the customer only", header)
+	}
+	if got := results[0].LeftOut; len(got) != 3 {
+		t.Errorf("left out %q, want the three tax numbers to be reported", got)
+	}
+}
+
 func TestExactKeepsTextAsItIs(t *testing.T) {
 	dir, _ := exportDemo(t, demoCompany(), exportOptions{Exact: true})
 	customers := readCSV(t, filepath.Join(dir, "customers.csv"))

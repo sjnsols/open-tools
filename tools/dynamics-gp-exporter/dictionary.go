@@ -44,6 +44,7 @@ var secretColumns = map[string]bool{
 // Left out unless -include-sensitive is given: they can identify a person or a bank account.
 var sensitiveColumns = map[string]bool{
 	"TXIDNMBR": true, "BRTHDATE": true, "GOVCRPID": true, "GOVINDID": true, "BNKACTNM": true, "DDACTNUM": true,
+	"TXRGNNUM": true, "TAXEXMT1": true, "TAXEXMT2": true,
 }
 
 // GP's own row numbering, of no use outside GP.

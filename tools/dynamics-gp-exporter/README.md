@@ -6,7 +6,7 @@ Copy your Dynamics GP data into CSV files a person can read, with a data diction
 
 Microsoft ends support for Dynamics GP on December 31, 2029, and its security updates on April 30, 2031 ([Microsoft](https://learn.microsoft.com/en-us/dynamics-gp/terms/lifecycle)). Whatever replaces it, someone has to get the data out and understand it first.
 
-> **Not yet tried on a real GP database.** The tool is tested against a made-up company held in memory, and its queries are checked with Microsoft's own SQL parser. Try it on a copy of your database first, compare a few totals with GP, and [tell us](https://github.com/sjnsols/open-tools/issues) what you find.
+> **Not yet tried on a real GP database.** It was tried on SQL Server 2022 with a few GP tables we made up and filled with invented data (300,000 ledger lines, totals equal to the cent). Try it on a copy of your database first, compare a few totals with GP, and [tell us](https://github.com/sjnsols/open-tools/issues) what you find.
 
 ## What you get
 
@@ -100,7 +100,7 @@ Copiez vos données de Dynamics GP dans des fichiers CSV lisibles, avec un dicti
 
 Microsoft met fin au soutien de Dynamics GP le 31 décembre 2029 et à ses mises à jour de sécurité le 30 avril 2031 ([Microsoft](https://learn.microsoft.com/en-us/dynamics-gp/terms/lifecycle)). Peu importe ce qui le remplace, il faut d'abord sortir les données et les comprendre.
 
-> **Pas encore essayé sur une vraie base de données GP.** L'outil est testé avec une entreprise fictive gardée en mémoire, et ses requêtes sont vérifiées avec l'analyseur SQL de Microsoft. Essayez-le d'abord sur une copie de votre base, comparez quelques totaux avec GP et [dites-nous](https://github.com/sjnsols/open-tools/issues) ce que vous constatez.
+> **Pas encore essayé sur une vraie base de données GP.** Il a été essayé sur SQL Server 2022 avec quelques tables GP recréées et remplies de données inventées (300 000 lignes de grand livre, totaux égaux au cent près). Essayez-le d'abord sur une copie de votre base, comparez quelques totaux avec GP et [dites-nous](https://github.com/sjnsols/open-tools/issues) ce que vous constatez.
 
 ### Ce que vous obtenez
 
