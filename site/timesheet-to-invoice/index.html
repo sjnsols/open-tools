@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; style-src 'self'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time sheet to invoices with GST and QST · Heures et factures</title>
+<meta name="description" content="Turn a crew time sheet (Excel or CSV) into invoices with GST and QST worked out, ready for QuickBooks Online or Wave. Free, in your browser; your file stays on your computer.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../hub.css?v=d2d38579">
+<link rel="stylesheet" href="../revenue-leak-finder/tool.css?v=c5fb747d">
+<link rel="stylesheet" href="../shared/wires.css?v=9e805b93">
+<link rel="stylesheet" href="tool.css?v=2dd98f64">
+<script src="../lang.js?v=54fa066b"></script>
+<script type="module" src="app.js?v=1ce45b3d"></script>
+</head>
+<body>
+<header class="wrap bar">
+<a class="logo" href="../"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="var(--wire)" stroke-width="4.5" stroke-linecap="round"><path d="M5 9 C17 9 17 24 29 24"/><path d="M5 24 L29 24"/><path d="M5 39 C17 39 17 24 29 24"/></g><rect x="28" y="15" width="18" height="18" rx="5" fill="var(--hub)"/></svg><span><span lang="en">SJN open tools</span><span lang="fr">Outils libres SJN</span></span></a>
+<button class="lang" type="button" id="lang"><span lang="en">Français</span><span lang="fr">English</span></button>
+</header>
+<main>
+<div class="band">
+<div class="wrap">
+<div>
+<p class="crumb"><a href="../"><span lang="en">All tools</span><span lang="fr">Tous les outils</span></a></p>
+<h1><span lang="en">Turn a time sheet into invoices, GST and QST included</span><span lang="fr">Transformez une feuille de temps en factures, TPS et TVQ comprises</span></h1>
+<p class="lead"><span lang="en">Give this page the hours your crew wrote down. It makes one invoice per customer, works out the taxes to the cent, and prepares the file to import.</span><span lang="fr">Donnez à cette page les heures notées par votre équipe. Elle prépare une facture par client, calcule les taxes au cent près et crée le fichier à importer.</span></p>
+<p class="actions"><button type="button" id="sample"><span lang="en">See an example</span><span lang="fr">Voir un exemple</span></button> <a href="#start"><span lang="en">Use my own hours</span><span lang="fr">Utiliser mes heures</span></a></p>
+</div>
+<svg class="art" viewBox="-2 0 464 280" aria-hidden="true"><text x="0" y="18" class="soft" text-anchor="start" lang="en">Hours</text><text x="0" y="18" class="soft" text-anchor="start" lang="fr">Heures</text><text x="460" y="18" class="soft" text-anchor="end" lang="en">Invoice</text><text x="460" y="18" class="soft" text-anchor="end" lang="fr">Facture</text><rect class="in" x="0" y="56" width="150" height="46" rx="6"/><text x="16" y="84" text-anchor="start">Marie</text><text x="134" y="84" text-anchor="end" lang="en">7:30</text><text x="134" y="84" text-anchor="end" lang="fr">7 h 30</text><rect class="in" x="0" y="117" width="150" height="46" rx="6"/><text x="16" y="145" text-anchor="start">Paul</text><text x="134" y="145" text-anchor="end" lang="en">8.0</text><text x="134" y="145" text-anchor="end" lang="fr">8,0</text><rect class="in" x="0" y="178" width="150" height="46" rx="6"/><text x="16" y="206" text-anchor="start">Marie</text><text x="134" y="206" text-anchor="end" lang="en">7.5</text><text x="134" y="206" text-anchor="end" lang="fr">7,5</text><path class="wire" d="M150 79H200M150 140H250M150 201H200M200 79V201"/><rect class="out" x="250" y="40" width="210" height="222" rx="8"/><path class="rule" d="M268 68H350M416 68H442M268 98H330M416 98H442M268 128H350M416 128H442"/><text x="268" y="166" text-anchor="start" lang="en">GST</text><text x="268" y="166" text-anchor="start" lang="fr">TPS</text><text x="442" y="166" text-anchor="end" lang="en">103.25</text><text x="442" y="166" text-anchor="end" lang="fr">103,25</text><text x="268" y="192" text-anchor="start" lang="en">QST</text><text x="268" y="192" text-anchor="start" lang="fr">TVQ</text><text x="442" y="192" text-anchor="end" lang="en">205.98</text><text x="442" y="192" text-anchor="end" lang="fr">205,98</text><rect class="hub" x="264" y="208" width="182" height="38" rx="6"/><text x="278" y="232" class="strong" text-anchor="start">Total</text><text x="434" y="232" class="strong" text-anchor="end" lang="en">2,374.23</text><text x="434" y="232" class="strong" text-anchor="end" lang="fr">2 374,23</text></svg>
+</div>
+</div>
+<div class="wrap">
+<section class="card" aria-labelledby="how" id="how-section">
+<h2 id="how"><span lang="en">How it works</span><span lang="fr">Comment ça marche</span></h2>
+<ol class="steps">
+<li><h3><span lang="en">Add the hours</span><span lang="fr">Ajoutez les heures</span></h3><p><span lang="en">Your crew's time sheet, in Excel or CSV, one row per person and day.</span><span lang="fr">La feuille de temps de votre équipe, en Excel ou en CSV, une ligne par personne et par jour.</span></p></li>
+<li><h3><span lang="en">Set your rates and taxes</span><span lang="fr">Choisissez vos taux et vos taxes</span></h3><p><span lang="en">If the sheet has no rates, the page asks for one per person. Taxes start with Québec's.</span><span lang="fr">Si la feuille n'a pas de taux, la page en demande un par personne. Les taxes du Québec sont choisies au départ.</span></p></li>
+<li><h3><span lang="en">Import the invoices</span><span lang="fr">Importez les factures</span></h3><p><span lang="en">One invoice per customer, with GST and QST worked out, in a file for QuickBooks Online or Wave.</span><span lang="fr">Une facture par client, avec la TPS et la TVQ calculées, dans un fichier pour QuickBooks en ligne ou Wave.</span></p></li>
+</ol>
+<div class="fit">
+<p><span lang="en"><strong>Useful when</strong> your crew writes its hours in one place and you retype them on invoices in another.</span><span lang="fr"><strong>Utile quand</strong> votre équipe note ses heures à un endroit et que vous les retapez sur des factures ailleurs.</span></p>
+<p><span lang="en"><strong>You stay in charge:</strong> nothing is sent. Check the invoices here, then again in your accounting software.</span><span lang="fr"><strong>Vous gardez le contrôle :</strong> rien n'est envoyé. Vérifiez les factures ici, puis dans votre logiciel comptable.</span></p>
+<p><span lang="en"><strong>Private:</strong> your file is read by your browser and never leaves your computer. No account.</span><span lang="fr"><strong>Privé :</strong> votre fichier est lu par votre navigateur et ne quitte jamais votre ordinateur. Aucun compte.</span></p>
+</div>
+</section>
+
+<section class="card" aria-labelledby="start">
+<h2 id="start"><span lang="en">Add your time sheet</span><span lang="fr">Ajoutez votre feuille de temps</span></h2>
+<div class="files">
+<div class="source">
+<h3><span lang="en">Your time sheet</span><span lang="fr">Votre feuille de temps</span></h3>
+<p class="need"><span lang="en">Must have: the customer, and the hours.</span><span lang="fr">Obligatoire : le client et les heures.</span></p>
+<p class="note"><span lang="en">Helpful: date, employee, job, description, rate, billable or not. Materials can be rows with an amount.</span><span lang="fr">Utile : date, employé, chantier, description, taux, facturable ou non. Le matériel peut être une ligne avec un montant.</span></p>
+<div class="scroll"><table class="mini"><caption><span lang="en">Looks something like this</span><span lang="fr">Ressemble à ceci</span></caption><thead><tr><th scope="col">Date</th><th scope="col"><span lang="en">Employee</span><span lang="fr">Employé</span></th><th scope="col" class="key"><span lang="en">Customer</span><span lang="fr">Client</span></th><th scope="col" class="key"><span lang="en">Hours</span><span lang="fr">Heures</span></th></tr></thead><tbody><tr><td>2026-11-02</td><td>Marie</td><td class="key">Garage Exemple</td><td class="key">7.5</td></tr><tr><td>2026-11-02</td><td>Paul</td><td class="key">Garage Exemple</td><td class="key">8:00</td></tr></tbody></table></div>
+<div class="drop">
+<label for="hours-file"><span lang="en">Drop your CSV or Excel file here</span><span lang="fr">Déposez votre fichier CSV ou Excel ici</span></label>
+<p class="hint"><span lang="en">or click to choose it</span><span lang="fr">ou cliquez pour le choisir</span></p>
+<input type="file" id="hours-file" accept=".xlsx,.xlsm,.csv,.tsv,.txt">
+<p class="status" id="hours-status" role="status"></p>
+</div>
+<div id="hours-sheet-field" hidden>
+<label for="hours-sheet"><span lang="en">Sheet to use</span><span lang="fr">Feuille à utiliser</span></label>
+<select id="hours-sheet"></select>
+</div>
+<details>
+<summary><span lang="en">Or paste the rows from a spreadsheet</span><span lang="fr">Ou coller les lignes d'un tableur</span></summary>
+<label for="hours-paste"><span lang="en">Copy the cells, headers included, and paste them here</span><span lang="fr">Copiez les cellules, en-têtes compris, et collez-les ici</span></label>
+<textarea id="hours-paste" rows="5" spellcheck="false"></textarea>
+<p><button type="button" class="secondary" id="hours-paste-use"><span lang="en">Use these rows</span><span lang="fr">Utiliser ces lignes</span></button></p>
+</details>
+<details>
+<summary><span lang="en">Where do I find this file?</span><span lang="fr">Où trouver ce fichier?</span></summary>
+<dl>
+<dt><span lang="en">A spreadsheet</span><span lang="fr">Un tableur</span></dt><dd><span lang="en">Use the Excel file as it is. Hours can be written 7.5, 7,5, 7:30 or 7h30.</span><span lang="fr">Utilisez le fichier Excel tel quel. Les heures peuvent être écrites 7.5, 7,5, 7:30 ou 7h30.</span></dd>
+<dt><span lang="en">A time tracking app</span><span lang="fr">Une application de feuilles de temps</span></dt><dd><span lang="en">Look for a detailed report or an export of time entries, then choose CSV or Excel. A summary per employee doesn't say whom to bill.</span><span lang="fr">Cherchez un rapport détaillé ou une exportation des entrées de temps, puis choisissez CSV ou Excel. Un sommaire par employé ne dit pas qui facturer.</span></dd>
+<dt><span lang="en">Paper</span><span lang="fr">Papier</span></dt><dd><span lang="en">Type one row per person and per day, with the customer's name.</span><span lang="fr">Entrez une ligne par personne et par jour, avec le nom du client.</span></dd>
+</dl>
+</details>
+</div>
+<fieldset class="source" id="settings">
+<legend><span lang="en">On your invoices</span><span lang="fr">Sur vos factures</span></legend>
+<label for="region"><span lang="en">Taxes</span><span lang="fr">Taxes</span></label>
+<select id="region">
+<option value="QC" data-en="Québec: GST 5% and QST 9.975%" data-fr="Québec : TPS 5 % et TVQ 9,975 %">Québec: GST 5% and QST 9.975%</option>
+<option value="ON" data-en="Ontario: HST 13%" data-fr="Ontario : TVH 13 %">Ontario: HST 13%</option>
+<option value="NS" data-en="Nova Scotia: HST 14%" data-fr="Nouvelle-Écosse : TVH 14 %">Nova Scotia: HST 14%</option>
+<option value="NB" data-en="New Brunswick: HST 15%" data-fr="Nouveau-Brunswick : TVH 15 %">New Brunswick: HST 15%</option>
+<option value="NL" data-en="Newfoundland and Labrador: HST 15%" data-fr="Terre-Neuve-et-Labrador : TVH 15 %">Newfoundland and Labrador: HST 15%</option>
+<option value="PE" data-en="Prince Edward Island: HST 15%" data-fr="Île-du-Prince-Édouard : TVH 15 %">Prince Edward Island: HST 15%</option>
+<option value="AB" data-en="Elsewhere in Canada: GST 5% only" data-fr="Ailleurs au Canada : TPS 5 % seulement">Elsewhere in Canada: GST 5% only</option>
+<option value="none" data-en="No tax" data-fr="Aucune taxe">No tax</option>
+</select>
+<div class="fields">
+<div><label for="invoice-date"><span lang="en">Invoice date</span><span lang="fr">Date de facture</span></label><input type="date" id="invoice-date"></div>
+<div><label for="days"><span lang="en">Days to pay</span><span lang="fr">Délai de paiement (jours)</span></label><input type="number" id="days" value="30" min="0" max="365"></div>
+<div><label for="first-number"><span lang="en">First invoice number</span><span lang="fr">Premier numéro de facture</span></label><input type="text" id="first-number" value="1001"></div>
+<div><label for="item"><span lang="en">Product or service</span><span lang="fr">Produit ou service</span></label><input type="text" id="item" value="Services"></div>
+</div>
+<p class="note under"><span lang="en">Use the exact name of a product or service from your accounting software.</span><span lang="fr">Utilisez le nom exact d'un produit ou service de votre logiciel comptable.</span></p>
+<details>
+<summary><span lang="en">How the lines are grouped</span><span lang="fr">Regroupement des lignes</span></summary>
+<label class="check"><input type="radio" name="lines" id="lines-person" checked> <span><span lang="en">One line per person</span><span lang="fr">Une ligne par personne</span></span></label>
+<label class="check"><input type="radio" name="lines" id="lines-job"> <span><span lang="en">One line per job</span><span lang="fr">Une ligne par chantier</span></span></label>
+<label class="check"><input type="radio" name="lines" id="lines-day"> <span><span lang="en">One line per person, day and task</span><span lang="fr">Une ligne par personne, jour et tâche</span></span></label>
+<label class="check"><input type="checkbox" id="per-job"> <span><span lang="en">A separate invoice for each job</span><span lang="fr">Une facture distincte par chantier</span></span></label>
+</details>
+</fieldset>
+</div>
+</section>
+
+<section class="card" id="results" aria-labelledby="result-title" tabindex="-1" hidden>
+<h2 id="result-title"><span lang="en">Your invoices</span><span lang="fr">Vos factures</span></h2>
+<p class="example" id="example-note" hidden><span lang="en">This is an example with a made-up crew.</span><span lang="fr">Ceci est un exemple avec une équipe fictive.</span> <button type="button" class="secondary" id="clear"><span lang="en">Clear it and use my own hours</span><span lang="fr">L'effacer et utiliser mes heures</span></button></p>
+<p class="warning" id="left-out" role="status" hidden></p>
+<p class="warning" id="warning" role="status" hidden></p>
+<fieldset id="rates" hidden>
+<legend><span lang="en">Hourly rates, before taxes</span><span lang="fr">Taux horaires, avant taxes</span></legend>
+<div class="fields" id="rate-list"></div>
+</fieldset>
+<div id="made">
+<div class="panel">
+<p class="headline-label" id="invoice-count"></p>
+<p class="headline" id="headline"></p>
+<dl class="totals" id="totals"></dl>
+</div>
+<p class="buttons" id="downloads"><button type="button" id="download-quickbooks"><span lang="en">Download for QuickBooks</span><span lang="fr">Télécharger pour QuickBooks</span></button> <button type="button" class="secondary" id="download-wave"><span lang="en">Download for Wave</span><span lang="fr">Télécharger pour Wave</span></button></p>
+
+<section aria-labelledby="list-title">
+<h3 id="list-title"><span lang="en">From hours to invoices</span><span lang="fr">Des heures aux factures</span></h3>
+<ul class="pairs" id="invoice-list"></ul>
+<p class="note" id="more" hidden></p>
+</section>
+
+<section aria-labelledby="next-title">
+<h3 id="next-title"><span lang="en">What to do next</span><span lang="fr">Et maintenant</span></h3>
+<div class="files">
+<div>
+<h4><span lang="en">QuickBooks Online</span><span lang="fr">QuickBooks en ligne</span></h4>
+<ol class="next-steps">
+<li><span lang="en">Make sure the customers and the product or service exist, with the same names.</span><span lang="fr">Assurez-vous que les clients et le produit ou service existent, avec les mêmes noms.</span></li>
+<li><span lang="en">Open Settings, Import data, Invoices, and choose the file.</span><span lang="fr">Ouvrez Paramètres, Importer des données, Factures, et choisissez le fichier.</span></li>
+<li><span lang="en">Pick the date format D/M/YYYY, choose “Exclusive” for sales tax, and match the tax code to yours.</span><span lang="fr">Choisissez le format de date J/M/AAAA, les taxes non comprises (Exclusive), et associez le code de taxe au vôtre.</span></li>
+</ol>
+</div>
+<div>
+<h4>Wave</h4>
+<ol class="next-steps">
+<li><span lang="en">In Google Sheets, open Wave Connect, choose to upload invoices and prepare the input sheet.</span><span lang="fr">Dans Google Sheets, ouvrez Wave Connect, choisissez de téléverser des factures et préparez la feuille.</span></li>
+<li><span lang="en">Copy these columns under its headings. Keep the empty rows: each one starts a new invoice.</span><span lang="fr">Copiez ces colonnes sous ses en-têtes. Gardez les lignes vides : chacune commence une nouvelle facture.</span></li>
+<li><span lang="en">Replace GST,QST with the short names of your taxes in Wave, then validate.</span><span lang="fr">Remplacez GST,QST par les noms abrégés de vos taxes dans Wave, puis validez.</span></li>
+</ol>
+</div>
+</div>
+</section>
+</div>
+</section>
+</div>
+</main>
+<footer>
+<div class="wrap">
+<p class="cta"><span lang="en">Retyping hours every week? We can connect your time sheets and your accounting so invoices write themselves. <a href="https://calendly.com/sjnsols/30-minute-intro-call?utm_source=labs&amp;utm_medium=tool&amp;utm_campaign=timesheet-to-invoice">Book a free 30-minute call</a> with <a href="https://sjnsols.com/?utm_source=labs&amp;utm_medium=tool&amp;utm_campaign=timesheet-to-invoice">SJN Solutions</a>.</span><span lang="fr">Vous retapez des heures chaque semaine? Nous pouvons relier vos feuilles de temps et votre comptabilité pour que les factures se fassent toutes seules. <a href="https://calendly.com/sjnsols/30-minute-intro-call?utm_source=labs&amp;utm_medium=tool&amp;utm_campaign=timesheet-to-invoice">Réservez un appel gratuit de 30 minutes</a> avec <a href="https://sjnsols.com/?utm_source=labs&amp;utm_medium=tool&amp;utm_campaign=timesheet-to-invoice">Solutions SJN</a>.</span></p>
+<p><span lang="en"><a href="https://github.com/sjnsols/open-tools/tree/main/site/timesheet-to-invoice">Source on GitHub</a> (MIT)</span><span lang="fr"><a href="https://github.com/sjnsols/open-tools/tree/main/site/timesheet-to-invoice">Code sur GitHub</a> (MIT)</span></p>
+</div>
+</footer>
+<script src="../hub.js?v=8642dec1"></script>
+</body>
+</html>
