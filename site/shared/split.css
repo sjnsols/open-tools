@@ -1,0 +1,52 @@
+/* One whole split in parts, on the dark panel, with the words under it. Amber (`.match`) is the part that
+   matters most, stripes (`.check`) need a look, an outline (`.none`) is what nothing was found for. */
+.split {
+  display: flex;
+  gap: 2px;
+  height: 18px;
+  margin: 1.5rem 0 0.9rem;
+}
+.split span {
+  flex: 1 1 0;
+  min-width: 6px;
+  border-radius: 3px;
+}
+.split .match {
+  background: var(--hub);
+}
+.split .check {
+  background: repeating-linear-gradient(135deg, var(--panel-ink) 0 3px, transparent 3px 7px);
+}
+.split .none {
+  border: 1.5px solid color-mix(in srgb, var(--panel-ink) 55%, var(--panel));
+}
+.legend {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 2rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+}
+.legend li {
+  position: relative;
+  padding-left: 1.5rem;
+}
+.legend li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.4em;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 3px;
+}
+.legend .match::before {
+  background: var(--hub);
+}
+.legend .check::before {
+  background: repeating-linear-gradient(135deg, var(--panel-ink) 0 3px, transparent 3px 7px);
+}
+.legend .none::before {
+  border: 1.5px solid color-mix(in srgb, var(--panel-ink) 55%, var(--panel));
+}
