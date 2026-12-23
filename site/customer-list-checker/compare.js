@@ -1,5 +1,5 @@
 // Pairing two customer lists. Pure functions, no page access.
-import { compareNames, nameKey, nameWords, readName } from '../shared/names.js';
+import { compareNames, nameWords, readName } from '../shared/names.js';
 
 /**
  * @typedef {import('./records.js').CustomerRecord} CustomerRecord
@@ -7,7 +7,7 @@ import { compareNames, nameKey, nameWords, readName } from '../shared/names.js';
  * @typedef {{ first: CustomerRecord, second: CustomerRecord, why: Why }} Pair
  * @typedef {{ onlyFirst: CustomerRecord[], onlySecond: CustomerRecord[], same: Pair[], maybe: Pair[] }} Comparison
  * @typedef {{ field: 'name' | 'spelling' | 'email' | 'phone' | 'address', first: string, second: string }} Difference
- * `spelling` is a name that differs only by accents, punctuation, an article or the legal form. An empty
+ * `spelling` is a name that differs only by accents, punctuation, word order, an article or the legal form. An empty
  * side means that only the other record has it.
  * @typedef {{
  *   record: CustomerRecord, index: number, names: import('../shared/names.js').Name[],
@@ -151,7 +151,11 @@ export function differences(first, second) {
     found.push({ field, first: a, second: b });
 
   if (sameText(first.name) !== sameText(second.name)) {
-    add(nameKey(first.name) === nameKey(second.name) ? 'spelling' : 'name', first.name, second.name);
+    add(
+      readName(first.name).sorted === readName(second.name).sorted ? 'spelling' : 'name',
+      first.name,
+      second.name,
+    );
   }
   if (differ(first.emails, second.emails)) add('email', first.emails.join(', '), second.emails.join(', '));
   if (differ(first.phones, second.phones)) add('phone', showPhones(first), showPhones(second));

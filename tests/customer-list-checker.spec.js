@@ -135,6 +135,8 @@ rule('what differs between the two records, and what only one of them has', asyn
   ]);
   const spelling = differences(record('Démo inc.'), record('Demo Inc'));
   expect(spelling).toEqual([{ field: 'spelling', first: 'Démo inc.', second: 'Demo Inc' }]);
+  const order = differences(record('Marie Exemple'), record('Exemple, Marie'));
+  expect(order).toEqual([{ field: 'spelling', first: 'Marie Exemple', second: 'Exemple, Marie' }]);
   expect(differences(record('DEMO  inc'), record('Demo inc'))).toEqual([]);
 });
 
