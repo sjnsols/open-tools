@@ -349,31 +349,39 @@ function showBalances(lines) {
   );
 }
 
-/** Wave reads commas and decimal points, whatever the language of this page. @param {string} name @param {string[]} headers @param {string[][]} rows */
-const saveForWave = (name, headers, rows) =>
-  saveFile(`wave-${name}.csv`, toCsv(headers, rows, ','), 'text/csv;charset=utf-8');
+/** @param {string} name @param {string} csv */
+const saveForWave = (name, csv) => saveFile(`wave-${name}.csv`, csv, 'text/csv;charset=utf-8');
+/** Wave reads commas and decimal points, whatever the language of this page. @param {string[]} headers @param {string[][]} rows */
+const waveCsv = (headers, rows) => toCsv(headers, rows, ',');
 
 /** @param {number} cents */
 const decimal = (cents) => (cents === 0 ? '' : (cents / 100).toFixed(2));
 
 byId('download-customers', HTMLButtonElement).addEventListener('click', () => {
-  if (loaded.customers)
-    saveForWave('customers', WAVE_CUSTOMER_COLUMNS, toWaveCustomers(loaded.customers.customers));
+  if (!loaded.customers) return;
+  const csv = waveCsv(WAVE_CUSTOMER_COLUMNS, toWaveCustomers(loaded.customers.customers));
+  // This file goes straight to Wave. With the byte-order mark Excel likes, Wave takes the line of
+  // column names for a customer.
+  saveForWave('customers', csv.replace('\uFEFF', ''));
 });
 byId('download-products', HTMLButtonElement).addEventListener('click', () => {
   const rows = loaded.products?.products ?? [];
   saveForWave(
     'products',
-    ['Name', 'Description', 'Price', 'Income account', 'SKU'],
-    rows.map(({ name, description, price, account, sku }) => [name, description, price, account, sku]),
+    waveCsv(
+      ['Name', 'Description', 'Price', 'Income account', 'SKU'],
+      rows.map(({ name, description, price, account, sku }) => [name, description, price, account, sku]),
+    ),
   );
 });
 byId('download-balances', HTMLButtonElement).addEventListener('click', () => {
   const lines = loaded.balances?.lines ?? [];
   saveForWave(
     'opening-balances',
-    ['Account', 'Debit', 'Credit'],
-    lines.map(({ account, debit, credit }) => [account, decimal(debit), decimal(credit)]),
+    waveCsv(
+      ['Account', 'Debit', 'Credit'],
+      lines.map(({ account, debit, credit }) => [account, decimal(debit), decimal(credit)]),
+    ),
   );
 });
 byId('sample', HTMLButtonElement).addEventListener('click', () => {

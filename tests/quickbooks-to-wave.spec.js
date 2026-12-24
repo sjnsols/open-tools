@@ -139,12 +139,15 @@ rule('Wave takes one phone and country codes', async () => {
     parseRecords(
       'Customer,Phone Numbers,Street,City,State,Zip,Country\n' +
         'A,Mobile: 555-0101,1 Oak St,Dallas,TX,75204,USA\n' +
-        'B,Phone: 555-0102 Mobile: 555-0103,2 rue A,Paris,,75001,France\n',
+        'B,Phone: 555-0102 Mobile: 555-0103,2 rue A,Paris,,75001,France\n' +
+        // In a file made safe for Excel, a first "+" gets an apostrophe, which Wave would keep.
+        'C,+1 450-555-0104,3 rue B,Laval,QC,H7X 1A1,Canada\n',
     ).records,
   );
   expect(toWaveCustomers(customers).map((row) => [row[4], row[9]])).toEqual([
     ['555-0101', 'US'],
     ['555-0102', 'France'],
+    ['1 450-555-0104', 'CA'],
   ]);
 });
 
@@ -401,7 +404,8 @@ test('the customer file has the columns of Wave, plain commas and accents', asyn
   );
   const [name, text] = await save(page, page.getByRole('button', { name: 'Télécharger les clients' }));
   expect(name).toBe('wave-customers.csv');
-  const [header, row] = text.replace('\uFEFF', '').split('\r\n');
+  // No byte-order mark: with one, Wave takes the line of column names for a customer (seen in its preview).
+  const [header, row] = text.split('\r\n');
   expect(header).toBe(
     'Company Name,First Name,Last Name,Email,Phone,Address 1,Address 2,City,Postal Code,Country,Currency',
   );

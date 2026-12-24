@@ -153,7 +153,8 @@ export function toWaveCustomers(customers) {
     firstName,
     lastName,
     email,
-    phones.phone || phones.mobile,
+    // Without a first "+", which toCsv would put behind an apostrophe.
+    (phones.phone || phones.mobile).replace(/^\+/, ''),
     address.line1,
     address.line2,
     address.city,

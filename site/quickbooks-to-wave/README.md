@@ -41,7 +41,7 @@ Then open http://localhost:8080/quickbooks-to-wave/.
 
 ## Limits
 
-- The reading was checked with real exports of QuickBooks Online (Canada, English, December 2026). The customer file has the columns Wave lists on its import page (read December 24, 2026). Wave shows a preview before it adds anyone; try two or three customers first.
+- The reading was checked with real exports of QuickBooks Online (Canada, English, December 2026). The customer file was accepted by the preview of Wave's import page (December 24, 2026); the import itself wasn't run. Check the preview, and try two or three customers first. Send the file to Wave as it is: a copy saved by Excel can lose accents, or add a mark that Wave reads as a customer.
 - Wave's import takes no province, second phone, fax or website. The page lists the customers who have one.
 - The column names of the Wave Connect sheets aren't published, so the products file has plain names to copy from.
 - Past transactions, invoices, receipts and the chart of accounts don't move. [Wave's guide](https://support.waveapps.com/hc/en-us/articles/32526944035092-Switch-to-Wave-from-Quickbooks) explains the order of the steps: accounts and sales taxes first, unpaid invoices and bills next, opening balances last.
@@ -100,7 +100,7 @@ Ouvrez ensuite http://localhost:8080/quickbooks-to-wave/.
 
 ### Limites
 
-- La lecture a été vérifiée avec de vraies exportations de QuickBooks en ligne (Canada, en anglais, décembre 2026). Le fichier des clients a les colonnes que Wave indique sur sa page d'importation (lue le 24 décembre 2026). Wave montre un aperçu avant d'ajouter qui que ce soit; essayez d'abord avec deux ou trois clients.
+- La lecture a été vérifiée avec de vraies exportations de QuickBooks en ligne (Canada, en anglais, décembre 2026). Le fichier des clients a été accepté par l'aperçu de la page d'importation de Wave (24 décembre 2026); l'importation elle-même n'a pas été faite. Vérifiez l'aperçu, et essayez d'abord avec deux ou trois clients. Envoyez le fichier à Wave tel quel : une copie enregistrée par Excel peut perdre des accents, ou ajouter une marque que Wave lit comme un client.
 - L'importation de Wave ne prend ni la province, ni un deuxième téléphone, ni le télécopieur, ni le site web. La page indique les clients qui en ont.
 - Les noms de colonnes des feuilles de Wave Connect ne sont pas publiés : le fichier des produits a donc des noms simples, à copier.
 - Les transactions, factures et reçus passés ainsi que le plan comptable ne suivent pas. [Le guide de Wave](https://support.waveapps.com/hc/en-us/articles/32526944035092-Switch-to-Wave-from-Quickbooks) (en anglais) explique l'ordre des étapes : les comptes et les taxes de vente d'abord, les factures impayées ensuite, les soldes d'ouverture en dernier.
