@@ -12,7 +12,7 @@ import {
   saveFile,
 } from '../shared/page.js';
 import { readTrialBalance } from './balances.js';
-import { WAVE_CUSTOMER_COLUMNS, readCustomers, toWaveCustomers } from './customers.js';
+import { WAVE_CUSTOMER_COLUMNS, hasMoreContacts, readCustomers, toWaveCustomers } from './customers.js';
 import { SAMPLE_BALANCES, SAMPLE_CUSTOMERS, SAMPLE_PRODUCTS } from './examples.js';
 import { readProducts } from './products.js';
 
@@ -45,9 +45,12 @@ const sources = {
     use(records) {
       loaded.customers = readCustomers(records);
       const total = loaded.customers.customers.length;
+      const en = `${plural(total, 'en', 'customer', 'customers')} read`;
+      const fr = plural(total, 'fr', 'client lu', 'clients lus');
+      if (!loaded.customers.noAddress) return [en, fr];
       return [
-        `${plural(total, 'en', 'customer', 'customers')} read`,
-        plural(total, 'fr', 'client lu', 'clients lus'),
+        `${en}. No address in this file: add its columns in QuickBooks before you export`,
+        `${fr}. Aucune adresse dans ce fichier : ajoutez ses colonnes dans QuickBooks avant d'exporter`,
       ];
     },
     forget: () => {
@@ -64,9 +67,15 @@ const sources = {
     ...shared,
     use(records) {
       loaded.products = readProducts(records);
-      const { products, categories } = loaded.products;
+      const { products, categories, noPrice } = loaded.products;
       const en = `${plural(products.length, 'en', 'product or service', 'products and services')} read`;
       const fr = plural(products.length, 'fr', 'produit ou service lu', 'produits et services lus');
+      if (noPrice) {
+        return [
+          `${en}. No price in this file: add its column in QuickBooks before you export`,
+          `${fr}. Aucun prix dans ce fichier : ajoutez sa colonne dans QuickBooks avant d'exporter`,
+        ];
+      }
       if (categories === 0) return [en, fr];
       return [
         `${en}, ${plural(categories, 'en', 'category', 'categories')} left out`,
@@ -218,8 +227,22 @@ function showCustomers({ customers, duplicates, shipping }) {
   /** @type {[Text, string[]][]} */
   const checks = [
     [
+      [
+        'Province to choose in Wave after the import, which has no column for it',
+        "Province à choisir dans Wave après l'importation, qui n'a pas de colonne pour elle",
+      ],
+      customers.filter(({ address }) => address.province !== '').map(({ name }) => name),
+    ],
+    [
       ['Address to finish by hand', 'Adresse à compléter à la main'],
       customers.filter(({ address }) => !address.sure).map(({ name }) => name),
+    ],
+    [
+      [
+        'Has a second phone, a fax or a website, to add in Wave by hand',
+        'A un deuxième téléphone, un télécopieur ou un site web, à ajouter à la main dans Wave',
+      ],
+      customers.filter(hasMoreContacts).map(({ name }) => name),
     ],
     [
       [

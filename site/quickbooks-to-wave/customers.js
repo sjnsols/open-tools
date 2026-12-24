@@ -10,41 +10,27 @@ import { cellOf, readReport } from './report.js';
  *   address: import('./address.js').Address, source: string[],
  * }} Customer
  * `source` holds the cells of QuickBooks the contact, phone and address came from.
- * @typedef {{ customers: Customer[], duplicates: string[], shipping: string[] }} CustomerList
+ * @typedef {{ customers: Customer[], duplicates: string[], shipping: string[], noAddress: boolean }} CustomerList
  * `duplicates` are names seen twice, kept once. `shipping` are customers with another shipping address,
- * which Wave's import doesn't take.
+ * which Wave's import doesn't take. `noAddress` is true when the file has no address column.
  */
 
-/** The columns of the customers.csv file Wave exports, in its order. */
+/** The columns Wave asks for on its import page (read December 24, 2026): all of them, in this spelling. */
 export const WAVE_CUSTOMER_COLUMNS = [
-  'customer_name',
-  'email',
-  'contact_first_name',
-  'contact_last_name',
-  'customer_currency',
-  'account_number',
-  'phone',
-  'fax',
-  'mobile',
-  'toll_free',
-  'website',
-  'country',
-  'province/state',
-  'address_line_1',
-  'address_line_2',
-  'city',
-  'postal_code/zip_code',
-  'shipping_address',
-  'ship-to_contact',
-  'ship-to_country',
-  'ship-to_province/state',
-  'ship-to_address_line_1',
-  'ship-to_address_line_2',
-  'ship-to_city',
-  'ship-to_postal_code/zip_code',
-  'ship-to_phone',
-  'delivery_instructions',
+  'Company Name',
+  'First Name',
+  'Last Name',
+  'Email',
+  'Phone',
+  'Address 1',
+  'Address 2',
+  'City',
+  'Postal Code',
+  'Country',
+  'Currency',
 ];
+/** Wave asks for the code of the country. @type {Record<string, string>} */
+const COUNTRY_CODES = { Canada: 'CA', 'United States': 'US' };
 
 const NAMES = {
   firstName: [/^(first name|prenom)$/],
@@ -55,16 +41,18 @@ const NAMES = {
     /^(name|nom)$/,
   ],
   company: [/^(company|company name|entreprise|nom de l'entreprise|compagnie)$/],
-  shipping: [/^(shipping address|adresse (de livraison|d'expedition))$/, /^(shipping|ship-to|livraison)/],
-  street2: [/^(address line 2|street 2|adresse 2)$/],
-  street: [
-    /^(billing address|adresse de facturation)$/,
-    /^(billing )?(street|address line 1|address|adresse|rue)\b/,
+  shipping: [
+    /^(ship(ping)? address|adresse (de livraison|d'expedition))$/,
+    /^(ship(ping|-to)?|livraison)( street)?$/,
   ],
-  city: [/^(billing )?(city|ville)/],
-  province: [/^(billing )?(province|state|etat)/],
-  postal: [/^(billing )?(zip|postal code|code postal)/],
-  country: [/^(billing )?(country|pays)/],
+  street2: [/^(address line 2|street 2|adresse 2)$/],
+  // The whole address in one cell. QuickBooks can add a column for each part beside it.
+  address: [/^(bill(ing)? address|adresse de facturation)$/],
+  street: [/^(bill(ing)? )?(street|address line 1|address|adresse|rue)\b/],
+  city: [/^(bill(ing)? )?(city|ville)/],
+  province: [/^(bill(ing)? )?(province|state|etat)/],
+  postal: [/^(bill(ing)? )?(zip|postal code|code postal)/],
+  country: [/^(bill(ing)? )?(country|pays)/],
   email: [/^(e-?mail|courriel|adresse (e-?mail|courriel))/],
   mobile: [/^(mobile|cell)/],
   fax: [/^(fax|telecopieur)/],
@@ -79,11 +67,18 @@ export function readCustomers(records) {
     records,
     NAMES,
     (found) =>
-      found.name > -1 && [found.email, found.phone, found.street, found.company].some((index) => index > -1),
+      found.name > -1 &&
+      [found.email, found.phone, found.address, found.street, found.company].some((index) => index > -1),
   );
   if (!report) throw new Error('no-customers');
+  const { address, street, city } = report.columns;
   /** @type {CustomerList} */
-  const list = { customers: [], duplicates: [], shipping: [] };
+  const list = {
+    customers: [],
+    duplicates: [],
+    shipping: [],
+    noAddress: [address, street, city].every((index) => index === -1),
+  };
   const seen = new Set();
   for (const row of report.rows) {
     const cell = (/** @type {keyof typeof NAMES} */ kind) => cellOf(row, report.columns[kind]);
@@ -97,7 +92,8 @@ export function readCustomers(records) {
     const customer = readCustomer(name, cell);
     list.customers.push(customer);
     const shipping = cell('shipping');
-    if (shipping !== '' && plain(shipping) !== plain(cell('street'))) list.shipping.push(name);
+    const billing = cell('address') || cell('street');
+    if (shipping !== '' && plain(shipping) !== plain(billing)) list.shipping.push(name);
   }
   if (list.customers.length === 0) throw new Error('empty');
   return list;
@@ -110,6 +106,7 @@ function readCustomer(name, cell) {
     .filter((text) => text.includes('@'));
   const phones = readPhones(cell('phone'));
   const [firstName, lastName] = readPerson(cell('firstName'), cell('lastName'), cell('fullName'), name);
+  const whole = cell('address') || cell('street');
   const hasParts = cell('city') !== '' || cell('province') !== '' || cell('postal') !== '';
   return {
     name,
@@ -118,19 +115,19 @@ function readCustomer(name, cell) {
     firstName,
     lastName,
     phones: { phone: phones.phone, mobile: cell('mobile') || phones.mobile, fax: cell('fax') || phones.fax },
-    source: [cell('fullName'), cell('phone'), cell('street')].filter(Boolean),
+    source: [cell('fullName'), cell('phone'), whole].filter(Boolean),
     website: cell('website'),
     currency: cell('currency'),
     address: hasParts
       ? joinAddress({
-          street: cell('street'),
+          street: cell('street') || whole,
           street2: cell('street2'),
           city: cell('city'),
           province: cell('province'),
           postal: cell('postal'),
           country: cell('country'),
         })
-      : readAddress(cell('street')),
+      : readAddress(whole),
   };
 }
 
@@ -151,24 +148,21 @@ function readPerson(first, last, full, customer) {
 
 /** @param {Customer[]} customers @returns {string[][]} rows in the order of WAVE_CUSTOMER_COLUMNS */
 export function toWaveCustomers(customers) {
-  return customers.map(({ name, email, firstName, lastName, currency, phones, website, address }) => {
-    /** @type {Record<string, string>} */
-    const cells = {
-      customer_name: name,
-      email,
-      contact_first_name: firstName,
-      contact_last_name: lastName,
-      customer_currency: currency,
-      ...phones,
-      website,
-      country: address.country,
-      'province/state': address.province,
-      address_line_1: address.line1,
-      address_line_2: address.line2,
-      city: address.city,
-      'postal_code/zip_code': address.postal,
-      shipping_address: 'False',
-    };
-    return WAVE_CUSTOMER_COLUMNS.map((column) => cells[column] ?? '');
-  });
+  return customers.map(({ name, email, firstName, lastName, currency, phones, address }) => [
+    name,
+    firstName,
+    lastName,
+    email,
+    phones.phone || phones.mobile,
+    address.line1,
+    address.line2,
+    address.city,
+    address.postal,
+    COUNTRY_CODES[address.country] ?? address.country,
+    currency,
+  ]);
 }
+
+/** Whether Wave's file, which takes one phone, leaves something out. @param {Customer} customer */
+export const hasMoreContacts = ({ phones, website }) =>
+  phones.fax !== '' || website !== '' || (phones.phone !== '' && phones.mobile !== '');

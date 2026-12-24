@@ -48,20 +48,26 @@ const STATES = new Map(
 
 const CANADA = /^(canada|ca|can)$/;
 const UNITED_STATES = /^(united states( of america)?|usa?|u\.s\.a?\.?|etats-unis)$/;
+/** The country at the end of a shared line. Codes such as "CA" are left out: it is also California. */
+const COUNTRY_ENDING = /[\s,]+(canada|united states( of america)?|usa|u\.s\.a\.|états-unis)$/i;
 const CANADIAN_POSTAL = /\b([a-z]\d[a-z])[ -]?(\d[a-z]\d)$/i;
 const AMERICAN_ZIP = /\b(\d{5}(?:-\d{4})?)$/;
 
 /** @param {string} text @returns {Address} */
 export function readAddress(text) {
   const lines = text
+    .normalize('NFC')
     .split(/[\r\n]+/)
     .map((line) => line.replace(/\s+/g, ' ').replace(/^[\s,]+|[\s,]+$/g, ''))
     .filter(Boolean);
   if (lines.length === 0) return emptyAddress(true);
 
-  const last = plain(lines[lines.length - 1]);
-  let country = CANADA.test(last) ? 'Canada' : UNITED_STATES.test(last) ? 'United States' : '';
+  const last = lines[lines.length - 1];
+  const ending = COUNTRY_ENDING.exec(last);
+  const lastName = plain(ending ? ending[1] : last);
+  let country = CANADA.test(lastName) ? 'Canada' : UNITED_STATES.test(lastName) ? 'United States' : '';
   const kept = country ? lines.slice(0, -1) : lines;
+  if (ending) kept.push(last.slice(0, ending.index));
   const place = readPlace(kept[kept.length - 1] ?? '', country);
   if (!place) return { ...emptyAddress(false), line1: lines[0], line2: lines.slice(1).join(', ') };
   country = place.country;
@@ -72,8 +78,9 @@ export function readAddress(text) {
   if (cut > -1) {
     before.push(place.city.slice(0, cut).trim());
     place.city = place.city.slice(cut + 1).trim();
-  } else if (before.length === 0 && /^\d/.test(place.city)) {
-    // "1 rue des Pins Laval": nothing says where the city starts, so it isn't guessed.
+  }
+  if (/\d/.test(place.city)) {
+    // "1 rue des Pins Laval" or "bureau 300 Montréal": nothing says where the city starts, so it isn't guessed.
     before.push(place.city);
     place.city = '';
   }

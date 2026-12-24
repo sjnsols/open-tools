@@ -7,12 +7,12 @@
 <title>QuickBooks Online to Wave · De QuickBooks en ligne à Wave</title>
 <meta name="description" content="Move customers, products and opening balances from QuickBooks Online to Wave without retyping. Free, in your browser; your files stay on your computer.">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../hub.css?v=d2d38579">
+<link rel="stylesheet" href="../hub.css?v=485b0295">
 <link rel="stylesheet" href="../revenue-leak-finder/tool.css?v=c5fb747d">
 <link rel="stylesheet" href="../shared/wires.css?v=9e805b93">
 <link rel="stylesheet" href="tool.css?v=f757a95d">
-<script src="../lang.js?v=54fa066b"></script>
-<script type="module" src="app.js?v=546fc374"></script>
+<script src="../lang.js?v=6e7e1c17"></script>
+<script type="module" src="app.js?v=1bb83491"></script>
 </head>
 <body>
 <header class="wrap bar">
@@ -53,7 +53,7 @@
 <div class="source">
 <h3><span lang="en">Customers</span><span lang="fr">Clients</span></h3>
 <p class="need"><span lang="en">Must have: the customer, and a phone, an email or an address.</span><span lang="fr">Obligatoire : le client, et un téléphone, un courriel ou une adresse.</span></p>
-<p class="note"><span lang="en">Helpful: full name, currency.</span><span lang="fr">Utile : nom complet, devise.</span></p>
+<p class="note"><span lang="en">Helpful: full name, currency, one column per part of the address.</span><span lang="fr">Utile : nom complet, devise, une colonne par partie de l'adresse.</span></p>
 <div class="scroll"><table class="mini"><caption><span lang="en">Looks something like this</span><span lang="fr">Ressemble à ceci</span></caption><thead><tr><th scope="col" class="key"><span lang="en">Customer</span><span lang="fr">Client</span></th><th scope="col"><span lang="en">Billing address</span><span lang="fr">Adresse de facturation</span></th></tr></thead><tbody><tr><td class="key">Boulangerie Démo</td><td>120, rue de la Fiction<br>Laval QC H7X 1A1</td></tr></tbody></table></div>
 <div class="drop">
 <label for="customers-file"><span lang="en">Drop your CSV or Excel file here</span><span lang="fr">Déposez votre fichier CSV ou Excel ici</span></label>
@@ -74,7 +74,7 @@
 <details>
 <summary><span lang="en">Where do I find this file?</span><span lang="fr">Où trouver ce fichier?</span></summary>
 <dl>
-<dt>QuickBooks Online</dt><dd><span lang="en">Reports, Customer Contact List, then Export to Excel.</span><span lang="fr">Rapports, coordonnées des clients (Customer Contact List), puis Exporter vers Excel.</span></dd>
+<dt>QuickBooks Online</dt><dd><span lang="en">Reports, Customer Contact List. With Customize, add the columns Bill street, Bill city, Billing province, Billing postal code, Bill country and Currency, then Export to Excel. Without them, QuickBooks puts the street and the city together, and you separate them by hand.</span><span lang="fr">Rapports, coordonnées des clients (Customer Contact List). Avec Personnaliser, ajoutez les colonnes de la rue, de la ville, de la province, du code postal et du pays de facturation, et celle de la devise, puis Exporter vers Excel. Sans elles, QuickBooks met la rue et la ville ensemble, et vous les séparez à la main.</span></dd>
 </dl>
 </details>
 </div>
@@ -153,7 +153,7 @@
 <div>
 <h3 id="customers-title"><span lang="en">Customers</span><span lang="fr">Clients</span></h3>
 <p><strong id="customers-count"></strong></p>
-<p class="note"><span lang="en">In Wave, open Sales, Customers, then Import or Export, and upload this file. If the template Wave gives you has other columns, copy these into it.</span><span lang="fr">Dans Wave, ouvrez Sales, Customers, puis Import or Export, et téléversez ce fichier. Si le modèle fourni par Wave a d'autres colonnes, copiez-y celles-ci.</span></p>
+<p class="note"><span lang="en">In Wave, open Sales &amp; Payments, Customers, Import or export, then Import from CSV, and choose this file. Wave shows you a preview before it adds anyone.</span><span lang="fr">Dans Wave, ouvrez Sales &amp; Payments, Customers, Import or export, puis Import from CSV, et choisissez ce fichier. Wave montre un aperçu avant d'ajouter qui que ce soit.</span></p>
 </div>
 <p><button type="button" id="download-customers"><span lang="en">Download the customers</span><span lang="fr">Télécharger les clients</span></button></p>
 </div>

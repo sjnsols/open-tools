@@ -103,22 +103,146 @@ rule("a Customer Contact List becomes Wave's customer file, column by column", a
   expect(list.duplicates).toEqual(['Café Démo']);
   expect(list.shipping).toEqual(['Garage Exemple inc.']);
   const [row, plain] = toWaveCustomers(list.customers);
-  const cells = Object.fromEntries(WAVE_CUSTOMER_COLUMNS.map((name, i) => [name, row[i]]));
-  expect(WAVE_CUSTOMER_COLUMNS).toHaveLength(27);
-  expect(cells).toMatchObject({
-    customer_name: 'Garage Exemple inc.',
-    email: 'a@example.com',
-    contact_first_name: 'Marie-Ève',
-    contact_last_name: 'Test',
-    phone: '450-555-0100',
+  // The names Wave's import page lists: all required, upper and lower case included.
+  expect(WAVE_CUSTOMER_COLUMNS).toEqual([
+    'Company Name',
+    'First Name',
+    'Last Name',
+    'Email',
+    'Phone',
+    'Address 1',
+    'Address 2',
+    'City',
+    'Postal Code',
+    'Country',
+    'Currency',
+  ]);
+  expect(row).toEqual([
+    'Garage Exemple inc.',
+    'Marie-Ève',
+    'Test',
+    'a@example.com',
+    '450-555-0100',
+    '1 rue Démo',
+    '',
+    'Laval',
+    'H7X 1A1',
+    'CA',
+    '',
+  ]);
+  expect(plain).toEqual(['Café Démo', '', '', '', '', '', '', '', '', '', '']);
+});
+
+rule('Wave takes one phone and country codes', async () => {
+  const { parseRecords, readCustomers, toWaveCustomers } = await load();
+  const { customers } = readCustomers(
+    parseRecords(
+      'Customer,Phone Numbers,Street,City,State,Zip,Country\n' +
+        'A,Mobile: 555-0101,1 Oak St,Dallas,TX,75204,USA\n' +
+        'B,Phone: 555-0102 Mobile: 555-0103,2 rue A,Paris,,75001,France\n',
+    ).records,
+  );
+  expect(toWaveCustomers(customers).map((row) => [row[4], row[9]])).toEqual([
+    ['555-0101', 'US'],
+    ['555-0102', 'France'],
+  ]);
+});
+
+// The column names and the date line below are those of real exports from QuickBooks Online (Canada,
+// December 2026). Names and addresses are made up.
+const REPORT_DATE = '" Thursday, December 24, 2026 01:56 PM GMTZ"';
+
+rule('the current Customer Contact List: other column names, addresses on one line', async () => {
+  const { parseRecords, readCustomers } = await load();
+  const { customers, shipping, noAddress } = readCustomers(
+    parseRecords(
+      'Entreprise Exemple,,,,,\nCustomer Contact List,,,,,\n,,,,,\n' +
+        'Customer full name,Phone numbers,Email,Full name,Bill address,Ship address\n' +
+        'Garage Exemple,,ap@example.com,Marie  Test,1 rue Démo Laval QC H7X 1A1 Canada,1 rue Démo Laval QC H7X 1A1 Canada\n' +
+        'Sample Group,,,,"77 Sample Street\nSuite 300 Dallas TX 75204 USA",9 Other Street Dallas TX 75204 USA\n' +
+        `${REPORT_DATE},,,,,\n`,
+    ).records,
+  );
+  expect(customers.map(({ name }) => name)).toEqual(['Garage Exemple', 'Sample Group']);
+  expect(noAddress).toBe(false);
+  expect(shipping).toEqual(['Sample Group']);
+  expect(customers[0]).toMatchObject({ firstName: 'Marie', lastName: 'Test' });
+  expect(customers[0].address).toEqual({
+    line1: '1 rue Démo Laval',
+    line2: '',
+    city: '',
+    province: 'Quebec',
+    postal: 'H7X 1A1',
     country: 'Canada',
-    'province/state': 'Quebec',
-    address_line_1: '1 rue Démo',
-    city: 'Laval',
-    'postal_code/zip_code': 'H7X 1A1',
-    shipping_address: 'False',
+    sure: false,
   });
-  expect(plain).toHaveLength(27);
+  expect(customers[1].address).toMatchObject({
+    line1: '77 Sample Street',
+    line2: 'Suite 300 Dallas',
+    city: '',
+    province: 'Texas',
+    postal: '75204',
+    country: 'United States',
+    sure: false,
+  });
+});
+
+rule('the same report with the address columns added in QuickBooks needs nothing by hand', async () => {
+  const { parseRecords, readCustomers } = await load();
+  const { customers, shipping } = readCustomers(
+    parseRecords(
+      'Customer full name,Phone numbers,Email,Full name,Bill address,Ship address,Bill country,Bill city,Bill street,Billing Postal code,Billing province,Currency,Shipping postal code\n' +
+        'Garage Exemple,,ap@example.com,,1 rue Démo Laval QC H7X 1A1 Canada,1 rue Démo Laval QC H7X 1A1 Canada,Canada,Laval,1 rue Démo,H7X 1A1,QC,CAD,H7X 1A1\n',
+    ).records,
+  );
+  expect(shipping).toEqual([]);
+  expect(customers[0].currency).toBe('CAD');
+  expect(customers[0].address).toEqual({
+    line1: '1 rue Démo',
+    line2: '',
+    city: 'Laval',
+    province: 'Quebec',
+    postal: 'H7X 1A1',
+    country: 'Canada',
+    sure: true,
+  });
+});
+
+rule('the country can end the line, and a city never holds a number', async () => {
+  const { readAddress } = await load();
+  expect(readAddress('5 Main St, Ottawa ON K1A 0A1 Canada')).toMatchObject({
+    line1: '5 Main St',
+    city: 'Ottawa',
+    country: 'Canada',
+    sure: true,
+  });
+  expect(readAddress('12 rue du Canada')).toMatchObject({ line1: '12 rue du Canada', sure: false });
+  expect(readAddress('1 rue Démo\nbureau 300 Montréal QC H3G 1Z2')).toMatchObject({
+    line1: '1 rue Démo',
+    line2: 'bureau 300 Montréal',
+    city: '',
+    sure: false,
+  });
+});
+
+rule('only the date line of the report is left out, not names or texts that look like it', async () => {
+  const { parseRecords, readCustomers, readProducts } = await load();
+  const { customers } = readCustomers(
+    parseRecords(`Customer full name,Email\nExcavation GMT,gmt@example.com\nToit GMT,\n${REPORT_DATE},\n`)
+      .records,
+  );
+  expect(customers.map(({ name }) => name)).toEqual(['Excavation GMT', 'Toit GMT']);
+  const { products } = readProducts(
+    parseRecords('Product/Service Name,Price,Sales Description\nBooks,5,Move to accrual basis\n').records,
+  );
+  expect(products).toHaveLength(1);
+});
+
+rule('a customer list without any address says so', async () => {
+  const { parseRecords, readCustomers } = await load();
+  expect(
+    readCustomers(parseRecords('Customer full name,Email\nDemo,a@example.com\n').records).noAddress,
+  ).toBe(true);
 });
 
 rule('separate address columns, French headers, and the Customers page export', async () => {
@@ -149,7 +273,28 @@ rule('products: categories left out, prices as numbers, the income account kept'
       { name: 'Bannière', description: '', price: '', account: 'Ventes', sku: '' },
     ],
     categories: 1,
+    noPrice: false,
   });
+});
+
+rule('the current products export: the price is not the column about taxes', async () => {
+  const { parseRecords, readProducts } = await load();
+  const header =
+    'Product/Service Name,Quantity on hand,Item type,Category,SKU,Purchase cost includes tax,Sales price includes tax,Price,Cost,Income Account,Expense Account,Sales Description,Purchase Description\n';
+  expect(
+    readProducts(
+      parseRecords(`${header}Visite,0,Service,Entretien,V-1,No,No,185,,Services,,Visite annuelle,\n`).records,
+    ),
+  ).toEqual({
+    products: [
+      { name: 'Visite', description: 'Visite annuelle', price: '185.00', account: 'Services', sku: 'V-1' },
+    ],
+    categories: 0,
+    noPrice: false,
+  });
+  expect(
+    readProducts(parseRecords('Product/Service Name,Income Account\nVisite,Services\n').records).noPrice,
+  ).toBe(true);
 });
 
 const TRIAL_BALANCE =
@@ -234,7 +379,9 @@ test('the example shows the three lists, what to check, and balances that agree'
   await expect(clinic.locator('.from')).toContainText('Fax: (514) 555-0103');
   await expect(clinic.locator('.pays')).toContainText('Anne Modèle');
   await expect(clinic.locator('.pays')).not.toContainText('Dre');
-  await expect(page.locator('#to-check li')).toHaveCount(3);
+  await expect(page.locator('#to-check li')).toHaveCount(5);
+  await expect(page.locator('#to-check li').first()).toContainText('Province to choose in Wave');
+  await expect(page.locator('#to-check li', { hasText: 'fax' })).toContainText('Clinique Fictive');
   await expect(page.locator('#products-table tbody tr')).toHaveCount(4);
   await expect(page.locator('#balances-table tbody tr')).toHaveCount(7);
   await expect(page.locator('#warning')).toBeHidden();
@@ -244,7 +391,7 @@ test('the example shows the three lists, what to check, and balances that agree'
   await noOverflow(page);
 });
 
-test('the customer file has the 27 columns of Wave, plain commas and accents', async ({ page }) => {
+test('the customer file has the columns of Wave, plain commas and accents', async ({ page }) => {
   await page.goto(PAGE);
   await page.getByRole('button', { name: 'Français' }).click();
   await add(
@@ -255,10 +402,10 @@ test('the customer file has the 27 columns of Wave, plain commas and accents', a
   const [name, text] = await save(page, page.getByRole('button', { name: 'Télécharger les clients' }));
   expect(name).toBe('wave-customers.csv');
   const [header, row] = text.replace('\uFEFF', '').split('\r\n');
-  expect(header.split(',')).toHaveLength(27);
-  expect(header.startsWith('customer_name,email,contact_first_name')).toBe(true);
-  expect(row).toContain("Café Démo,,'=1+1,");
-  expect(row).toContain('Canada,Quebec,1 rue A,,Laval,H7X 1A1,False');
+  expect(header).toBe(
+    'Company Name,First Name,Last Name,Email,Phone,Address 1,Address 2,City,Postal Code,Country,Currency',
+  );
+  expect(row).toBe("Café Démo,'=1+1,,,450-555-0100,1 rue A,,Laval,H7X 1A1,CA,");
 });
 
 test('an Excel trial balance with unpaid invoices explains what Wave asks to do first', async ({ page }) => {
@@ -299,6 +446,20 @@ test('hostile text stays text; wrong files say which export to use', async ({ pa
   await add(page, 'balances', '');
   await expect(page.locator('#balances-status')).toContainText('No data rows');
   await expect(page.locator('#results')).toBeHidden();
+  await noOverflow(page);
+});
+
+test('a missing address or price column is said beside the file', async ({ page }) => {
+  await page.goto(PAGE);
+  await add(page, 'customers', 'Customer full name,Email\nDemo,a@example.com\n');
+  await expect(page.locator('#customers-status')).toContainText('1 customer read. No address in this file');
+  await add(page, 'products', 'Product/Service Name,Income Account\nVisit,Services\n');
+  await expect(page.locator('#products-status')).toContainText(
+    '1 product or service read. No price in this file',
+  );
+  await page.getByRole('button', { name: 'Français' }).click();
+  await expect(page.locator('#customers-status')).toContainText('Aucune adresse dans ce fichier');
+  await expect(page.locator('#products-status')).toContainText('Aucun prix dans ce fichier');
   await noOverflow(page);
 });
 

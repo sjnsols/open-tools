@@ -10,17 +10,19 @@ Move your customers, products and opening balances from QuickBooks Online to Wav
 
 You add up to three exports of QuickBooks Online, as Excel (.xlsx) or CSV. One is enough. You get each one back in the form Wave takes:
 
-| From QuickBooks Online                                | You get                                                                                                                                       | Where it goes in Wave                                       |
-| ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
-| Customer Contact List report, or the Customers export | A file with the 27 columns of Wave's own customer file: first and last name, phone, mobile, fax, street, city, province, postal code, country | Sales, Customers, Import or Export                          |
-| Products and services export                          | Name, description, price, income account and SKU, without the categories                                                                      | Wave Connect (Google Sheets), pasted under its headings     |
-| Trial Balance report                                  | One line per account with its debit or credit, checked to the cent                                                                            | One journal entry, dated just before your first day in Wave |
+| From QuickBooks Online                                | You get                                                                                                                                      | Where it goes in Wave                                          |
+| ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Customer Contact List report, or the Customers export | A file with the 11 columns Wave's import asks for: company, first and last name, email, phone, address, city, postal code, country, currency | Sales & Payments, Customers, Import or export, Import from CSV |
+| Products and services export                          | Name, description, price, income account and SKU, without the categories                                                                     | Wave Connect (Google Sheets), pasted under its headings        |
+| Trial Balance report                                  | One line per account with its debit or credit, checked to the cent                                                                           | One journal entry, dated just before your first day in Wave    |
 
-It also lists what to finish by hand: addresses it couldn't take apart, extra email addresses, separate shipping addresses, and customers listed twice.
+It also lists what to finish by hand: the provinces (Wave's import has no column for them), addresses it couldn't take apart, extra phones and email addresses, separate shipping addresses, and customers listed twice.
+
+**To leave no address to finish by hand,** open the Customer Contact List in QuickBooks, choose Customize and add the columns Bill street, Bill city, Billing province, Billing postal code, Bill country and Currency before you export. Without them, QuickBooks puts the street and the city together on one line.
 
 ## What makes it different
 
-- **It takes apart the cells QuickBooks fills with several things.** "Laval (Québec) h7x 1a1" becomes a city, a province, a postal code and a country; "Phone: … Mobile: … Fax: …" becomes three columns.
+- **It takes apart the cells QuickBooks fills with several things.** "Laval (Québec) h7x 1a1" becomes a city, a province, a postal code and a country; "Phone: … Mobile: … Fax: …" becomes the one number Wave takes, and the customers who have more are listed.
 - **It checks the opening balances** before you type them, and warns when unpaid invoices or bills are still in them, because Wave asks you to enter those separately.
 - **It knows the layout of QuickBooks reports:** title lines, totals, the date at the bottom, and amounts saved as formulas.
 - **Your files never leave your computer.** The browser reads them; nothing is uploaded, and there is no account.
@@ -39,7 +41,8 @@ Then open http://localhost:8080/quickbooks-to-wave/.
 
 ## Limits
 
-- **The result was not imported into a live Wave account.** The customer columns are those of the file Wave itself exports, as found in public test files. Wave's help page asks you to copy your columns into its template: if the template differs, do that. A Wave import can't be undone, so try two or three customers first.
+- The reading was checked with real exports of QuickBooks Online (Canada, English, December 2026). The customer file has the columns Wave lists on its import page (read December 24, 2026). Wave shows a preview before it adds anyone; try two or three customers first.
+- Wave's import takes no province, second phone, fax or website. The page lists the customers who have one.
 - The column names of the Wave Connect sheets aren't published, so the products file has plain names to copy from.
 - Past transactions, invoices, receipts and the chart of accounts don't move. [Wave's guide](https://support.waveapps.com/hc/en-us/articles/32526944035092-Switch-to-Wave-from-Quickbooks) explains the order of the steps: accounts and sales taxes first, unpaid invoices and bills next, opening balances last.
 - Opening balances are an accounting decision. Have your accountant confirm the date and the amounts.
@@ -66,17 +69,19 @@ Passez vos clients, vos produits et vos soldes d'ouverture de QuickBooks en lign
 
 Vous ajoutez jusqu'à trois exportations de QuickBooks en ligne, en Excel (.xlsx) ou en CSV. Une seule suffit. Vous recevez chacune dans la forme que Wave accepte :
 
-| De QuickBooks en ligne                                                   | Vous obtenez                                                                                                                                             | Où l'ajouter dans Wave                                        |
-| ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| Coordonnées des clients (Customer Contact List), ou la liste des clients | Un fichier avec les 27 colonnes du fichier de clients de Wave : prénom, nom, téléphone, cellulaire, télécopieur, rue, ville, province, code postal, pays | Sales, Customers, Import or Export                            |
-| Produits et services                                                     | Nom, description, prix, compte de revenus et UGS, sans les catégories                                                                                    | Wave Connect (Google Sheets), collés sous ses en-têtes        |
-| Balance de vérification (Trial Balance)                                  | Une ligne par compte avec son débit ou son crédit, vérifiée au cent près                                                                                 | Une écriture de journal, datée juste avant votre premier jour |
+| De QuickBooks en ligne                                                   | Vous obtenez                                                                                                                                                | Où l'ajouter dans Wave                                         |
+| ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Coordonnées des clients (Customer Contact List), ou la liste des clients | Un fichier avec les 11 colonnes que demande l'importation de Wave : entreprise, prénom, nom, courriel, téléphone, adresse, ville, code postal, pays, devise | Sales & Payments, Customers, Import or export, Import from CSV |
+| Produits et services                                                     | Nom, description, prix, compte de revenus et UGS, sans les catégories                                                                                       | Wave Connect (Google Sheets), collés sous ses en-têtes         |
+| Balance de vérification (Trial Balance)                                  | Une ligne par compte avec son débit ou son crédit, vérifiée au cent près                                                                                    | Une écriture de journal, datée juste avant votre premier jour  |
 
-Il indique aussi ce qui reste à faire à la main : les adresses qu'il n'a pas pu séparer, les adresses courriel de plus, les adresses de livraison différentes et les clients en double.
+Il indique aussi ce qui reste à faire à la main : les provinces (l'importation de Wave n'a pas de colonne pour elles), les adresses qu'il n'a pas pu séparer, les téléphones et les adresses courriel de plus, les adresses de livraison différentes et les clients en double.
+
+**Pour n'avoir aucune adresse à terminer à la main,** ouvrez les coordonnées des clients dans QuickBooks, choisissez Personnaliser et ajoutez les colonnes de la rue, de la ville, de la province, du code postal et du pays de facturation, et celle de la devise, avant d'exporter. Sans elles, QuickBooks met la rue et la ville ensemble, sur une ligne.
 
 ### Ce qui le distingue
 
-- **Il sépare les cellules où QuickBooks met plusieurs choses.** « Laval (Québec) h7x 1a1 » devient une ville, une province, un code postal et un pays; « Phone: … Mobile: … Fax: … » devient trois colonnes.
+- **Il sépare les cellules où QuickBooks met plusieurs choses.** « Laval (Québec) h7x 1a1 » devient une ville, une province, un code postal et un pays; « Phone: … Mobile: … Fax: … » devient le seul numéro que Wave accepte, et les clients qui en ont d'autres sont indiqués.
 - **Il vérifie les soldes d'ouverture** avant que vous les entriez, et avertit quand des factures impayées s'y trouvent encore, parce que Wave demande de les entrer à part.
 - **Il connaît la forme des rapports de QuickBooks :** lignes de titre, totaux, date au bas de la page et montants enregistrés comme des formules.
 - **Vos fichiers ne quittent jamais votre ordinateur.** Le navigateur les lit; rien n'est téléversé et aucun compte n'est nécessaire.
@@ -95,7 +100,8 @@ Ouvrez ensuite http://localhost:8080/quickbooks-to-wave/.
 
 ### Limites
 
-- **Le résultat n'a pas été importé dans un vrai compte Wave.** Les colonnes des clients sont celles du fichier que Wave exporte lui-même, d'après des fichiers de test publics. La page d'aide de Wave demande de copier vos colonnes dans son modèle : s'il est différent, faites-le. Une importation dans Wave ne peut pas être annulée : essayez d'abord avec deux ou trois clients.
+- La lecture a été vérifiée avec de vraies exportations de QuickBooks en ligne (Canada, en anglais, décembre 2026). Le fichier des clients a les colonnes que Wave indique sur sa page d'importation (lue le 24 décembre 2026). Wave montre un aperçu avant d'ajouter qui que ce soit; essayez d'abord avec deux ou trois clients.
+- L'importation de Wave ne prend ni la province, ni un deuxième téléphone, ni le télécopieur, ni le site web. La page indique les clients qui en ont.
 - Les noms de colonnes des feuilles de Wave Connect ne sont pas publiés : le fichier des produits a donc des noms simples, à copier.
 - Les transactions, factures et reçus passés ainsi que le plan comptable ne suivent pas. [Le guide de Wave](https://support.waveapps.com/hc/en-us/articles/32526944035092-Switch-to-Wave-from-Quickbooks) (en anglais) explique l'ordre des étapes : les comptes et les taxes de vente d'abord, les factures impayées ensuite, les soldes d'ouverture en dernier.
 - Les soldes d'ouverture sont une décision comptable. Faites confirmer la date et les montants par votre comptable.

@@ -4,8 +4,8 @@ import { findColumns } from '../shared/columns.js';
 
 /** Rows looked at to find the column names. */
 const TOP_ROWS = 15;
-/** "Thursday, October 15, 2026 09:00 AM GMT-04:00", with the accounting basis at times. */
-const FOOTER = /\bGMT\b|\b(accrual|cash) basis\b|comptabilité (de caisse|d'exercice)/i;
+/** "Thursday, October 15, 2026 09:00 AM GMT-04:00" or "… 01:56 PM GMTZ", with the accounting basis at times. */
+const FOOTER = /\d:\d\d.*\bGMT|\b(accrual|cash) basis\b|comptabilité (de caisse|d'exercice)/i;
 
 /**
  * @template {string} Kind
@@ -19,7 +19,11 @@ export function readReport(records, names, isHeader) {
   const at = records.slice(0, TOP_ROWS).findIndex((row) => isHeader(findColumns(row, names)));
   if (at === -1) return null;
   const below = records.slice(at + 1);
-  const isFooter = (/** @type {string[]} */ row) => row.some((value) => FOOTER.test(value));
+  // Alone on its line, so a customer or a description with the same words isn't taken for it.
+  const isFooter = (/** @type {string[]} */ row) => {
+    const filled = row.filter((value) => value.trim() !== '');
+    return filled.length === 1 && FOOTER.test(filled[0]);
+  };
   return {
     columns: findColumns(records[at], names),
     rows: below.filter((row) => !isFooter(row)),

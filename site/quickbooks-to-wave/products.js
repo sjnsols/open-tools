@@ -16,14 +16,15 @@ const NAMES = {
   ],
   type: [/^(type|item type|type d'article)$/],
   description: [/^(sales description|description (des|de) ventes?)$/, /^description/],
-  price: [/^(sales price|prix de vente)/, /^(price|rate|prix|taux)/],
+  // Not "Sales price includes tax", which holds a yes or a no.
+  price: [/^(sales price|prix de vente)(?!.*\btax)/, /^(price|rate|prix|taux)(?!.*\btax)/],
   account: [/^(income account|compte de (revenus?|produits?))/],
   sku: [/^(sku|ugs)$/],
 };
 
 /**
  * @param {string[][]} records
- * @returns {{ products: Product[], categories: number }}
+ * @returns {{ products: Product[], categories: number, noPrice: boolean }} `noPrice`: the file has no such column
  */
 export function readProducts(records) {
   const report = readReport(
@@ -53,5 +54,5 @@ export function readProducts(records) {
     });
   }
   if (products.length === 0) throw new Error('empty');
-  return { products, categories };
+  return { products, categories, noPrice: report.columns.price === -1 };
 }
