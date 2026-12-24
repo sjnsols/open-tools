@@ -1,0 +1,87 @@
+/* QuickBooks to Wave: builds on ../hub.css and the shared tool styles in ../revenue-leak-finder/tool.css. */
+
+/* Debits and credits on one scale. */
+.totals {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.6rem 1.25rem;
+  align-items: center;
+  margin: 1.5rem 0;
+}
+.totals dt {
+  font-weight: 500;
+}
+.totals dd {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+  margin: 0;
+  color: inherit;
+}
+.totals dd > strong {
+  text-align: right;
+}
+.totals dd > span {
+  height: 14px;
+  border-radius: 0 4px 4px 0;
+  background: var(--panel-ink);
+}
+.warning p {
+  margin: 0;
+}
+.warning p + p {
+  margin-top: 0.75rem;
+}
+
+/* Each list: what it is and what to do in Wave, then what is in it. */
+.part-head {
+  display: grid;
+  gap: 1rem 3rem;
+  margin-bottom: 1.25rem;
+}
+.part-head p {
+  margin: 0.35rem 0 0;
+}
+@media (min-width: 860px) {
+  .part-head {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+}
+.to-check {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.to-check li {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.raw {
+  border-style: dashed;
+  border-color: var(--muted);
+  white-space: pre-line;
+}
+.pays li {
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+}
+.pays strong {
+  font-weight: 500;
+}
+.mini td {
+  white-space: normal;
+}
+@media (max-width: 560px) {
+  .totals {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.2rem;
+  }
+  .totals dd {
+    margin-bottom: 0.6rem;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+  }
+  .totals dd > strong {
+    text-align: left;
+  }
+}

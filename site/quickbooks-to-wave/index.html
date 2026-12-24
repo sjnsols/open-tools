@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; style-src 'self'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuickBooks Online to Wave · De QuickBooks en ligne à Wave</title>
+<meta name="description" content="Move customers, products and opening balances from QuickBooks Online to Wave without retyping. Free, in your browser; your files stay on your computer.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../hub.css?v=485b0295">
+<link rel="stylesheet" href="../revenue-leak-finder/tool.css?v=c5fb747d">
+<link rel="stylesheet" href="../shared/wires.css?v=9e805b93">
+<link rel="stylesheet" href="tool.css?v=f757a95d">
+<script src="../lang.js?v=6e7e1c17"></script>
+<script type="module" src="app.js?v=896026be"></script>
+</head>
+<body>
+<header class="wrap bar">
+<a class="logo" href="../"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="var(--wire)" stroke-width="4.5" stroke-linecap="round"><path d="M5 9 C17 9 17 24 29 24"/><path d="M5 24 L29 24"/><path d="M5 39 C17 39 17 24 29 24"/></g><rect x="28" y="15" width="18" height="18" rx="5" fill="var(--hub)"/></svg><span><span lang="en">SJN open tools</span><span lang="fr">Outils libres SJN</span></span></a>
+<button class="lang" type="button" id="lang"><span lang="en">Français</span><span lang="fr">English</span></button>
+</header>
+<main>
+<div class="band">
+<div class="wrap">
+<div>
+<p class="crumb"><a href="../"><span lang="en">All tools</span><span lang="fr">Tous les outils</span></a></p>
+<h1><span lang="en">Move from QuickBooks to Wave without retyping</span><span lang="fr">Passez de QuickBooks à Wave sans tout retaper</span></h1>
+<p class="lead"><span lang="en">Give this page what QuickBooks Online exports: customers, products, trial balance. Get each one back in the form Wave takes, with the balances checked to the cent.</span><span lang="fr">Donnez à cette page ce que QuickBooks en ligne exporte : clients, produits, balance de vérification. Recevez chacun dans la forme que Wave accepte, avec les soldes vérifiés au cent près.</span></p>
+<p class="actions"><button type="button" id="sample"><span lang="en">See an example</span><span lang="fr">Voir un exemple</span></button> <a href="#start"><span lang="en">Use my own files</span><span lang="fr">Utiliser mes fichiers</span></a></p>
+</div>
+<svg class="art" viewBox="-2 0 464 280" aria-hidden="true"><text x="0" y="18" class="soft" text-anchor="start" lang="en">In QuickBooks</text><text x="0" y="18" class="soft" text-anchor="start" lang="fr">Dans QuickBooks</text><text x="460" y="18" class="soft" text-anchor="end" lang="en">Ready for Wave</text><text x="460" y="18" class="soft" text-anchor="end" lang="fr">Prêt pour Wave</text><rect class="in" x="0" y="44" width="150" height="46" rx="6"/><text x="16" y="72" text-anchor="start" lang="en">Customers</text><text x="16" y="72" text-anchor="start" lang="fr">Clients</text><rect class="in" x="0" y="117" width="150" height="46" rx="6"/><text x="16" y="145" text-anchor="start" lang="en">Products</text><text x="16" y="145" text-anchor="start" lang="fr">Produits</text><rect class="in" x="0" y="190" width="150" height="46" rx="6"/><text x="16" y="218" text-anchor="start" lang="en">Balances</text><text x="16" y="218" text-anchor="start" lang="fr">Soldes</text><path class="wire" d="M150 67C176 67 172 140 186 140M150 140H186M150 213C176 213 172 140 186 140"/><rect class="hub" x="186" y="122" width="36" height="36" rx="8"/><path class="wire" d="M222 140C238 140 234 67 252 67M222 140H252M222 140C238 140 234 213 252 213"/><rect class="out" x="252" y="44" width="208" height="46" rx="6"/><text x="268" y="72" text-anchor="start" lang="en">Customers</text><text x="268" y="72" text-anchor="start" lang="fr">Clients</text><path class="wire" d="M424 66l6 6 11-13"/><rect class="out" x="252" y="117" width="208" height="46" rx="6"/><text x="268" y="145" text-anchor="start" lang="en">Products</text><text x="268" y="145" text-anchor="start" lang="fr">Produits</text><path class="wire" d="M424 139l6 6 11-13"/><rect class="out" x="252" y="190" width="208" height="46" rx="6"/><text x="268" y="218" text-anchor="start" lang="en">Balances</text><text x="268" y="218" text-anchor="start" lang="fr">Soldes</text><path class="wire" d="M424 212l6 6 11-13"/></svg>
+</div>
+</div>
+<div class="wrap">
+<section class="card" aria-labelledby="how" id="how-section">
+<h2 id="how"><span lang="en">How it works</span><span lang="fr">Comment ça marche</span></h2>
+<ol class="steps">
+<li><h3><span lang="en">Export from QuickBooks Online</span><span lang="fr">Exportez de QuickBooks en ligne</span></h3><p><span lang="en">Your customers, your products and your trial balance. All three, or only the one you need.</span><span lang="fr">Vos clients, vos produits et votre balance de vérification. Les trois, ou seulement celui qu'il vous faut.</span></p></li>
+<li><h3><span lang="en">Add them below</span><span lang="fr">Ajoutez-les ci-dessous</span></h3><p><span lang="en">The page takes apart addresses and phones, removes duplicates and checks that your balances agree to the cent.</span><span lang="fr">La page sépare les adresses et les téléphones, retire les doublons et vérifie que vos soldes concordent au cent près.</span></p></li>
+<li><h3><span lang="en">Bring them into Wave</span><span lang="fr">Apportez-les dans Wave</span></h3><p><span lang="en">Each file comes with where to put it in Wave, and what to finish by hand.</span><span lang="fr">Chaque fichier est accompagné de l'endroit où le mettre dans Wave et de ce qui reste à faire à la main.</span></p></li>
+</ol>
+<div class="fit">
+<p><span lang="en"><strong>Useful when</strong> you are moving a small business from QuickBooks Online to Wave and don't want to retype everything.</span><span lang="fr"><strong>Utile quand</strong> vous passez une petite entreprise de QuickBooks en ligne à Wave sans vouloir tout retaper.</span></p>
+<p><span lang="en"><strong>What doesn't move:</strong> past transactions, invoices and receipts. Wave doesn't bring in QuickBooks history: keep a copy of it.</span><span lang="fr"><strong>Ce qui ne suit pas :</strong> les transactions, factures et reçus passés. Wave n'importe pas l'historique de QuickBooks : gardez-en une copie.</span></p>
+<p><span lang="en"><strong>Private:</strong> your files are read by your browser and never leave your computer. No account.</span><span lang="fr"><strong>Privé :</strong> vos fichiers sont lus par votre navigateur et ne quittent jamais votre ordinateur. Aucun compte.</span></p>
+</div>
+</section>
+
+<section class="card" aria-labelledby="start">
+<h2 id="start"><span lang="en">Add your exports</span><span lang="fr">Ajoutez vos exportations</span></h2>
+<p class="note"><span lang="en">Excel (.xlsx) or CSV, exactly as QuickBooks gives them. One is enough to start.</span><span lang="fr">Excel (.xlsx) ou CSV, exactement comme QuickBooks les fournit. Un seul suffit pour commencer.</span></p>
+<div class="files">
+<div class="source">
+<h3><span lang="en">Customers</span><span lang="fr">Clients</span></h3>
+<p class="need"><span lang="en">Must have: the customer, and a phone, an email or an address.</span><span lang="fr">Obligatoire : le client, et un téléphone, un courriel ou une adresse.</span></p>
+<p class="note"><span lang="en">Helpful: full name, currency, one column per part of the address.</span><span lang="fr">Utile : nom complet, devise, une colonne par partie de l'adresse.</span></p>
+<div class="scroll"><table class="mini"><caption><span lang="en">Looks something like this</span><span lang="fr">Ressemble à ceci</span></caption><thead><tr><th scope="col" class="key"><span lang="en">Customer</span><span lang="fr">Client</span></th><th scope="col"><span lang="en">Billing address</span><span lang="fr">Adresse de facturation</span></th></tr></thead><tbody><tr><td class="key">Boulangerie Démo</td><td>120, rue de la Fiction<br>Laval QC H7X 1A1</td></tr></tbody></table></div>
+<div class="drop">
+<label for="customers-file"><span lang="en">Drop your CSV or Excel file here</span><span lang="fr">Déposez votre fichier CSV ou Excel ici</span></label>
+<p class="hint"><span lang="en">or click to choose it</span><span lang="fr">ou cliquez pour le choisir</span></p>
+<input type="file" id="customers-file" accept=".xlsx,.xlsm,.csv,.tsv,.txt">
+<p class="status" id="customers-status" role="status"></p>
+</div>
+<div id="customers-sheet-field" hidden>
+<label for="customers-sheet"><span lang="en">Sheet to use</span><span lang="fr">Feuille à utiliser</span></label>
+<select id="customers-sheet"></select>
+</div>
+<details>
+<summary><span lang="en">Or paste the rows from a spreadsheet</span><span lang="fr">Ou coller les lignes d'un tableur</span></summary>
+<label for="customers-paste"><span lang="en">Copy the cells, headers included, and paste them here</span><span lang="fr">Copiez les cellules, en-têtes compris, et collez-les ici</span></label>
+<textarea id="customers-paste" rows="5" spellcheck="false"></textarea>
+<p><button type="button" class="secondary" id="customers-paste-use"><span lang="en">Use these rows</span><span lang="fr">Utiliser ces lignes</span></button></p>
+</details>
+<details>
+<summary><span lang="en">Where do I find this file?</span><span lang="fr">Où trouver ce fichier?</span></summary>
+<dl>
+<dt>QuickBooks Online</dt><dd><span lang="en">Reports, Customer Contact List. With Customize, add the columns Bill street, Bill city, Billing province, Billing postal code, Bill country and Currency, then Export to Excel. Without them, QuickBooks puts the street and the city together, and you separate them by hand.</span><span lang="fr">Rapports, coordonnées des clients (Customer Contact List). Avec Personnaliser, ajoutez les colonnes de la rue, de la ville, de la province, du code postal et du pays de facturation, et celle de la devise, puis Exporter vers Excel. Sans elles, QuickBooks met la rue et la ville ensemble, et vous les séparez à la main.</span></dd>
+</dl>
+</details>
+</div>
+<div class="source">
+<h3><span lang="en">Products and services</span><span lang="fr">Produits et services</span></h3>
+<p class="need"><span lang="en">Must have: the name, and a price or an income account.</span><span lang="fr">Obligatoire : le nom, et un prix ou un compte de revenus.</span></p>
+<p class="note"><span lang="en">Helpful: the description for your invoices.</span><span lang="fr">Utile : la description pour vos factures.</span></p>
+<div class="scroll"><table class="mini"><caption><span lang="en">Looks something like this</span><span lang="fr">Ressemble à ceci</span></caption><thead><tr><th scope="col" class="key"><span lang="en">Product/Service name</span><span lang="fr">Nom du produit/service</span></th><th scope="col"><span lang="en">Sales price</span><span lang="fr">Prix de vente</span></th></tr></thead><tbody><tr><td class="key"><span lang="en">Annual visit</span><span lang="fr">Visite annuelle</span></td><td><span lang="en">185.00</span><span lang="fr">185,00</span></td></tr></tbody></table></div>
+<div class="drop">
+<label for="products-file"><span lang="en">Drop your CSV or Excel file here</span><span lang="fr">Déposez votre fichier CSV ou Excel ici</span></label>
+<p class="hint"><span lang="en">or click to choose it</span><span lang="fr">ou cliquez pour le choisir</span></p>
+<input type="file" id="products-file" accept=".xlsx,.xlsm,.csv,.tsv,.txt">
+<p class="status" id="products-status" role="status"></p>
+</div>
+<div id="products-sheet-field" hidden>
+<label for="products-sheet"><span lang="en">Sheet to use</span><span lang="fr">Feuille à utiliser</span></label>
+<select id="products-sheet"></select>
+</div>
+<details>
+<summary><span lang="en">Or paste the rows from a spreadsheet</span><span lang="fr">Ou coller les lignes d'un tableur</span></summary>
+<label for="products-paste"><span lang="en">Copy the cells, headers included, and paste them here</span><span lang="fr">Copiez les cellules, en-têtes compris, et collez-les ici</span></label>
+<textarea id="products-paste" rows="5" spellcheck="false"></textarea>
+<p><button type="button" class="secondary" id="products-paste-use"><span lang="en">Use these rows</span><span lang="fr">Utiliser ces lignes</span></button></p>
+</details>
+<details>
+<summary><span lang="en">Where do I find this file?</span><span lang="fr">Où trouver ce fichier?</span></summary>
+<dl>
+<dt>QuickBooks Online</dt><dd><span lang="en">Open Products and services, then the Export to Excel icon above the list.</span><span lang="fr">Ouvrez Produits et services, puis l'icône Exporter vers Excel au-dessus de la liste.</span></dd>
+</dl>
+</details>
+</div>
+<div class="source">
+<h3><span lang="en">Opening balances</span><span lang="fr">Soldes d'ouverture</span></h3>
+<p class="need"><span lang="en">Must have: one row per account, with a debit and a credit.</span><span lang="fr">Obligatoire : une ligne par compte, avec un débit et un crédit.</span></p>
+<p class="note"><span lang="en">Take the date just before you start in Wave.</span><span lang="fr">Prenez la date juste avant de commencer dans Wave.</span></p>
+<div class="scroll"><table class="mini"><caption><span lang="en">Looks something like this</span><span lang="fr">Ressemble à ceci</span></caption><thead><tr><th scope="col" class="key"><span lang="en">Account</span><span lang="fr">Compte</span></th><th scope="col" class="key"><span lang="en">Debit</span><span lang="fr">Débit</span></th><th scope="col" class="key"><span lang="en">Credit</span><span lang="fr">Crédit</span></th></tr></thead><tbody><tr><td class="key"><span lang="en">Chequing</span><span lang="fr">Compte chèques</span></td><td class="key"><span lang="en">18,240.55</span><span lang="fr">18&nbsp;240,55</span></td><td class="key"></td></tr></tbody></table></div>
+<div class="drop">
+<label for="balances-file"><span lang="en">Drop your CSV or Excel file here</span><span lang="fr">Déposez votre fichier CSV ou Excel ici</span></label>
+<p class="hint"><span lang="en">or click to choose it</span><span lang="fr">ou cliquez pour le choisir</span></p>
+<input type="file" id="balances-file" accept=".xlsx,.xlsm,.csv,.tsv,.txt">
+<p class="status" id="balances-status" role="status"></p>
+</div>
+<div id="balances-sheet-field" hidden>
+<label for="balances-sheet"><span lang="en">Sheet to use</span><span lang="fr">Feuille à utiliser</span></label>
+<select id="balances-sheet"></select>
+</div>
+<details>
+<summary><span lang="en">Or paste the rows from a spreadsheet</span><span lang="fr">Ou coller les lignes d'un tableur</span></summary>
+<label for="balances-paste"><span lang="en">Copy the cells, headers included, and paste them here</span><span lang="fr">Copiez les cellules, en-têtes compris, et collez-les ici</span></label>
+<textarea id="balances-paste" rows="5" spellcheck="false"></textarea>
+<p><button type="button" class="secondary" id="balances-paste-use"><span lang="en">Use these rows</span><span lang="fr">Utiliser ces lignes</span></button></p>
+</details>
+<details>
+<summary><span lang="en">Where do I find this file?</span><span lang="fr">Où trouver ce fichier?</span></summary>
+<dl>
+<dt>QuickBooks Online</dt><dd><span lang="en">Reports, Trial Balance, choose the date, then Export to Excel.</span><span lang="fr">Rapports, balance de vérification (Trial Balance), choisissez la date, puis Exporter vers Excel.</span></dd>
+</dl>
+</details>
+</div>
+</div>
+</section>
+
+<section class="card" id="results" aria-labelledby="result-title" tabindex="-1" hidden>
+<h2 id="result-title"><span lang="en">Your result</span><span lang="fr">Votre résultat</span></h2>
+<p class="example" id="example-note" hidden><span lang="en">This is an example with a made-up company.</span><span lang="fr">Ceci est un exemple avec une entreprise fictive.</span> <button type="button" class="secondary" id="clear"><span lang="en">Clear it and use my own files</span><span lang="fr">L'effacer et utiliser mes fichiers</span></button></p>
+<div class="warning" id="warning" role="status" hidden></div>
+<div class="panel">
+<p class="headline-label"><span lang="en">Lines you won't have to retype</span><span lang="fr">Lignes que vous n'aurez pas à retaper</span></p>
+<p class="headline" id="headline"></p>
+<dl class="totals" id="totals"></dl>
+<p class="summary" id="verdict"><span lang="en">Debits and credits are equal, to the cent.</span><span lang="fr">Les débits et les crédits sont égaux, au cent près.</span></p>
+</div>
+
+<section id="customers-result" aria-labelledby="customers-title" hidden>
+<div class="part-head">
+<div>
+<h3 id="customers-title"><span lang="en">Customers</span><span lang="fr">Clients</span></h3>
+<p><strong id="customers-count"></strong></p>
+<p class="note"><span lang="en">In Wave, open Sales &amp; Payments, Customers, Import or export, then Import from CSV, and choose this file. Wave shows you a preview before it adds anyone.</span><span lang="fr">Dans Wave, ouvrez Sales &amp; Payments, Customers, Import or export, puis Import from CSV, et choisissez ce fichier. Wave montre un aperçu avant d'ajouter qui que ce soit.</span></p>
+</div>
+<p><button type="button" id="download-customers"><span lang="en">Download the customers</span><span lang="fr">Télécharger les clients</span></button></p>
+</div>
+<ul class="pairs" id="customer-list"></ul>
+<div id="to-check">
+<h4><span lang="en">To finish by hand</span><span lang="fr">À terminer à la main</span></h4>
+<ul class="to-check" id="to-check-list"></ul>
+</div>
+</section>
+
+<section id="products-result" aria-labelledby="products-title" hidden>
+<div class="part-head">
+<div>
+<h3 id="products-title"><span lang="en">Products and services</span><span lang="fr">Produits et services</span></h3>
+<p><strong id="products-count"></strong></p>
+<p class="note"><span lang="en">In Google Sheets, open Wave Connect, choose to upload products and prepare the input sheet. Copy these columns under its headings.</span><span lang="fr">Dans Google Sheets, ouvrez Wave Connect, choisissez de téléverser des produits et préparez la feuille. Copiez ces colonnes sous ses en-têtes.</span></p>
+</div>
+<p><button type="button" id="download-products"><span lang="en">Download the products</span><span lang="fr">Télécharger les produits</span></button></p>
+</div>
+<div class="scroll" id="products-table"></div>
+</section>
+
+<section id="balances-result" aria-labelledby="balances-title" hidden>
+<div class="part-head">
+<div>
+<h3 id="balances-title"><span lang="en">Opening balances</span><span lang="fr">Soldes d'ouverture</span></h3>
+<p class="note"><span lang="en">Create your accounts and sales taxes in Wave first. Then open Accounting, Transactions, and add one journal entry with these amounts, dated just before your first day in Wave.</span><span lang="fr">Créez d'abord vos comptes et vos taxes de vente dans Wave. Ouvrez ensuite Accounting, Transactions, et ajoutez une écriture de journal avec ces montants, datée juste avant votre premier jour dans Wave.</span></p>
+</div>
+<p><button type="button" id="download-balances"><span lang="en">Download the opening balances</span><span lang="fr">Télécharger les soldes d'ouverture</span></button></p>
+</div>
+<div class="scroll" id="balances-table"></div>
+</section>
+</section>
+</div>
+</main>
+<footer>
+<div class="wrap">
+<p class="cta"><span lang="en">Moving more than lists? We move whole systems, history and connections included. <a href="https://calendly.com/sjnsols/30-minute-intro-call?utm_source=labs&amp;utm_medium=tool&amp;utm_campaign=quickbooks-to-wave">Book a free 30-minute call</a> with <a href="https://sjnsols.com/?utm_source=labs&amp;utm_medium=tool&amp;utm_campaign=quickbooks-to-wave">SJN Solutions</a>.</span><span lang="fr">Plus que des listes à déménager? Nous migrons des systèmes complets, avec l'historique et les connexions. <a href="https://calendly.com/sjnsols/30-minute-intro-call?utm_source=labs&amp;utm_medium=tool&amp;utm_campaign=quickbooks-to-wave">Réservez un appel gratuit de 30 minutes</a> avec <a href="https://sjnsols.com/?utm_source=labs&amp;utm_medium=tool&amp;utm_campaign=quickbooks-to-wave">Solutions SJN</a>.</span></p>
+<p><span lang="en"><a href="https://github.com/sjnsols/open-tools/tree/main/site/quickbooks-to-wave">Source on GitHub</a> (MIT)</span><span lang="fr"><a href="https://github.com/sjnsols/open-tools/tree/main/site/quickbooks-to-wave">Code sur GitHub</a> (MIT)</span></p>
+</div>
+</footer>
+<script src="../hub.js?v=8642dec1"></script>
+</body>
+</html>

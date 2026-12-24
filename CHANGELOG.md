@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-24, QuickBooks to Wave converter
+
+- New tool: QuickBooks to Wave converter (De QuickBooks à Wave). Turns three exports of QuickBooks Online into what Wave takes: the customer list in the 11 columns Wave's import asks for, with addresses and phones taken apart; products and services; and the trial balance as an opening journal entry, checked to the cent. Tried with real exports of December 2026 and Wave's import preview.
+
 ## 2026-12-23
 
 - Fixed: on screens wider than about 1,150 px, the hub's list of tools sat against the left edge instead of under its heading.
