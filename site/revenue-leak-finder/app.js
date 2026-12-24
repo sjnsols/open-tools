@@ -72,8 +72,9 @@ const count = (n, lang) => n.toLocaleString(lang === 'fr' ? 'fr-CA' : 'en-CA');
  */
 const money = (cents, lang) =>
   (cents / 100).toLocaleString(lang === 'fr' ? 'fr-CA' : 'en-CA', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
+    style: 'currency',
+    currency: 'CAD',
+    currencyDisplay: 'narrowSymbol',
   });
 
 /**

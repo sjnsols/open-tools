@@ -4,6 +4,13 @@
 
 - New tool: QuickBooks to Wave converter (De QuickBooks à Wave). Turns three exports of QuickBooks Online into what Wave takes: the customer list in the columns of Wave's own file, with addresses and phones taken apart; products and services; and the trial balance as an opening journal entry, checked to the cent.
 
+## 2026-12-23
+
+- Fixed: on screens wider than about 1,150 px, the hub's list of tools sat against the left edge instead of under its heading.
+- The hub's heading says what the tools are for.
+- A link can open any page in a language (`?lang=fr`), so visitors coming from the French side of sjnsols.com land in French.
+- Revenue leak finder: amounts now show the dollar sign, as in the other tools.
+
 ## 2026-12-22, Bank CSV converter
 
 - New tool: Bank CSV converter (Convertisseur de fichiers bancaires). Turns the CSV or Excel file of a Canadian bank into the file QuickBooks Online or Wave accepts: one file per account, the right columns, dates and signs, and parts of 1,000 lines for QuickBooks. When the bank gives balances, every amount is checked against them.
